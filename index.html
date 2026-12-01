@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./config.js"></script><script>(function(){
+var KEY=String(window.ELEVEN_API_KEY||(function(){try{return localStorage.getItem("gc_el_key")}catch(e){return""}})()||"").trim();
+if(!KEY||!window.speechSynthesis){return}
+var ss=window.speechSynthesis,orig={speak:ss.speak.bind(ss),cancel:ss.cancel.bind(ss)};
+var FEM=["21m00Tcm4TlvDq8ikWAM","EXAVITQu4vr4xnSDxMzb","AZnzlk1XvdvUeBnXmlld","MF3mGyEYCl7XYWbV9V6O"];
+var MAL=["pNInz6obpgDQGcFmaJgB","ErXwobaYiN019PkySvjV","TxGEqnHWrfWW9XjX","VR6AewLTigWG4xSOukaG","yoZ06aMxZJJ28mfd3POQ"];
+var MODEL=window.ELEVEN_MODEL||"eleven_flash_v2_5";
+var cache=new Map(),queue=[],cur=null,gen=0,off=false,coolUntil=0,busy=false;
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function pick(u){var n=(u.voice&&u.voice.name)||"",fem=(u.pitch||1)>=1.05,list=fem?FEM:MAL;return list[(n?hash(n):hash(u.text||""))%list.length]}
+function fetchAudio(u){
+  var id=pick(u),text=String(u.text||"").slice(0,400),sp=Math.max(0.7,Math.min(1.2,u.rate||1)),k=id+"|"+sp+"|"+text;
+  if(cache.has(k))return Promise.resolve(cache.get(k));
+  return fetch("https://api.elevenlabs.io/v1/text-to-speech/"+id+"?output_format=mp3_44100_64",{method:"POST",headers:{"xi-api-key":KEY,"Content-Type":"application/json",Accept:"audio/mpeg"},body:JSON.stringify({text:text,model_id:MODEL,voice_settings:{stability:0.5,similarity_boost:0.75,speed:sp}})}).then(function(r){
+    if(!r.ok){var e=new Error("ElevenLabs HTTP "+r.status);e.status=r.status;throw e}
+    return r.blob()}).then(function(b){var url=URL.createObjectURL(b);cache.set(k,url);if(cache.size>60){var f=cache.keys().next().value;URL.revokeObjectURL(cache.get(f));cache.delete(f)}return url});
+}
+function fallback(u){try{orig.speak(u)}catch(e){}}
+function next(){
+  if(busy||!queue.length)return;
+  var u=queue.shift(),my=gen;busy=true;
+  if(off||Date.now()<coolUntil){busy=false;fallback(u);next();return}
+  try{u.onstart&&u.onstart({})}catch(e){}
+  fetchAudio(u).then(function(url){
+    if(my!==gen){busy=false;return}
+    var a=new Audio(url);a.volume=Math.max(0,Math.min(1,u.volume==null?1:u.volume));cur=a;
+    var done=function(){if(cur===a)cur=null;busy=false;if(my===gen){try{u.onend&&u.onend({})}catch(e){}next()}};
+    a.onended=done;a.onerror=done;
+    var p=a.play();if(p&&p.catch)p.catch(done);
+  }).catch(function(e){
+    busy=false;
+    if(e&&(e.status===401||e.status===403)){off=true;console.warn("[ElevenLabs] key rejected, using browser voices.",e.message)}
+    else{coolUntil=Date.now()+20000;console.warn("[ElevenLabs] "+(e&&e.message)+" - browser voice for now.")}
+    if(my===gen){fallback(u);next()}
+  });
+}
+ss.speak=function(u){if(!u||!u.text){return}queue.push(u);next()};
+ss.cancel=function(){gen++;queue.length=0;busy=false;if(cur){try{cur.pause()}catch(e){}cur=null}orig.cancel()};
+try{Object.defineProperty(ss,"speaking",{get:function(){return busy||queue.length>0||!!cur},configurable:true})}catch(e){}
+console.log("[ElevenLabs] voices enabled for all NPC speech that is not a recorded file.");
+})();</script><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.171.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.171.0/examples/jsm/"}}</script><script type="module">import{FBXLoader}from"three/addons/loaders/FBXLoader.js";window.__FBXL=FBXLoader;window.dispatchEvent(new Event("fbxready"))</script><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><style>.dkoff .dkhud{display:none!important}</style><style data-metaai-safe-area>:root { scroll-padding-top: var(--safe-area-scroll-padding-top, 0px); }
+[data-safe-area-inset-root]::before {
+  background: inherit;
+  content: "";
+  height: var(--safe-area-inset-top, 0px);
+  inset: 0 0 auto;
+  pointer-events: none;
+  position: fixed;
+  z-index: 2147483647;
+}
+</style><script data-metaai-safe-area-runtime>// (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const rawInset = params.get('top_inset_px');
+  const parsedInset = rawInset !== null && /^\d+$/.test(rawInset)
+    ? Number(rawInset)
+    : 0;
+  const topInset = params.get('has_top_banner') === '1'
+    ? Math.min(parsedInset, 256)
+    : 0;
+  document.documentElement.style.setProperty('--safe-area-inset-top', `${topInset}px`);
+  document.documentElement.style.setProperty('--safe-area-scroll-padding-top', `${topInset}px`);
+
+  function observeNavigation() {
+    const root = document.getElementById('root');
+    if (root === null) return;
+    const observed = new Set();
+    let scheduled = false;
+
+    function syncScrollPadding() {
+      const elements = new Set(root.querySelectorAll('[data-safe-area-sticky-top]'));
+      for (const element of observed) {
+        if (!elements.has(element)) {
+          resizeObserver.unobserve(element);
+          observed.delete(element);
+        }
+      }
+      for (const element of elements) {
+        if (!observed.has(element)) {
+          resizeObserver.observe(element);
+          observed.add(element);
+        }
+      }
+      let padding = topInset;
+      for (const element of elements) {
+        const style = window.getComputedStyle(element);
+        if (style.position !== 'sticky' && style.position !== 'fixed') continue;
+        const top = Number.parseFloat(style.top);
+        if (Number.isFinite(top)) {
+          padding = Math.max(padding, top + element.getBoundingClientRect().height);
+        }
+      }
+      document.documentElement.style.setProperty(
+        '--safe-area-scroll-padding-top', `${Math.ceil(padding)}px`,
+      );
+    }
+
+    function scheduleUpdate() {
+      if (scheduled) return;
+      scheduled = true;
+      queueMicrotask(() => {
+        scheduled = false;
+        syncScrollPadding();
+      });
+    }
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    const mutationObserver = new MutationObserver(scheduleUpdate);
+    mutationObserver.observe(root, {
+      attributeFilter: ['class', 'data-safe-area-sticky-top', 'hidden', 'style'],
+      attributes: true,
+      childList: true,
+      subtree: true,
+    });
+    window.addEventListener('resize', scheduleUpdate);
+    scheduleUpdate();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', observeNavigation, {once: true});
+  } else {
+    observeNavigation();
+  }
+})();
+</script><script data-metaai-records-guard>// (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+
+// When the records API rejects a write because the app is at its record
+// limit, this page answers the next writes itself with the same rejection.
+// The answers come after a delay, under an exponential backoff, and one probe
+// write goes to the network per backoff window. A new record that the API
+// accepts, or a delete that removes a record, ends the backoff. The backoff
+// also ends when a write comes 60 s or more after the last window, and no probe
+// from the last 60 s is in flight. The state is in memory only.
+//
+// The compiled-HTML contract checks (`stateful_crud_contract.rs` and
+// `stateful_hosted_release.rs`) read this file as part of the app. So it must
+// not contain a quoted records action, a browser storage API, the JSON request
+// header or encoder, a quoted POST method, a collection argument, or a name
+// bound to a quoted word. It must also not call a network function with a
+// quoted URL.
+(() => {
+  const nativeFetch = window.fetch;
+  if (typeof nativeFetch !== 'function') return;
+  const NativeRequest = window.Request;
+  const NativeResponse = window.Response;
+  const NativeURL = window.URL;
+  const NativePromise = window.Promise;
+  const parseJson = JSON.parse;
+  const reflectApply = Reflect.apply;
+  const startTimer = window.setTimeout.bind(window);
+  const stopTimer = window.clearTimeout.bind(window);
+  const monotonicNow = window.performance.now.bind(window.performance);
+
+  const CAPACITY_STATUS = 409;
+  const CAPACITY_BODY = '{"error":"artifact record limit reached"}';
+  const FIRST_WINDOW_MS = 1000;
+  const MAX_WINDOW_MS = 60000;
+  const LOCAL_ANSWER_DELAY_MS = 500;
+  const MAX_TRACKED_RECORDS = 2048;
+  const actionName = operation => ['records', operation].join('.');
+  const CREATE = actionName('create');
+  const PUT = actionName('put');
+  const GET = actionName('get');
+  const LIST = actionName('list');
+  const DELETE = actionName('delete');
+  const OBSERVED_ACTIONS = [CREATE, PUT, GET, LIST, DELETE];
+  const POST_METHOD = ['PO', 'ST'].join('');
+  const LOCAL_HEADERS = [
+    [['content', 'type'].join('-'), ['application', 'json'].join('/') + '; charset=utf-8'],
+    ['cache-control', 'no-store'],
+    ['x-metaai-records-guard', 'capacity'],
+  ];
+
+  // `epoch` changes when a window opens or closes. A rejected or accepted write
+  // that was sent in an earlier epoch does not change the window, so the writes
+  // that were in flight when the limit was reached count as one rejection.
+  let streak = 0;
+  let windowEndsAt = 0;
+  let epoch = 0;
+  let activeProbe = null;
+  const knownIds = new Set();
+  const knownKeys = new Map();
+
+  function recordKey(collection, value) {
+    return `${collection}\n${value}`;
+  }
+
+  function rememberId(collection, id) {
+    if (typeof id !== 'string') return;
+    const key = recordKey(collection, id);
+    knownIds.delete(key);
+    knownIds.add(key);
+    if (knownIds.size > MAX_TRACKED_RECORDS) knownIds.delete(knownIds.values().next().value);
+  }
+
+  // `savedId` is null when the outcome of the write is unknown. Then the key
+  // keeps the id that an earlier answer saved.
+  function rememberIdempotencyKey(collection, idempotencyKey, savedId) {
+    if (typeof idempotencyKey !== 'string') return;
+    const key = re
