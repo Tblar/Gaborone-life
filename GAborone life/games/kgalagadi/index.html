@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#ad6236">
+<title>Kgalagadi Dune Rush | GABZ</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<main id="game" aria-label="Kgalagadi Dune Rush game">
+<canvas id="world" aria-label="3D endless sandboarding course"></canvas>
+<div class="vignette"></div>
+<div id="flash"></div>
+<header class="topbar">
+  <div class="brand"><div class="mark"><span></span><span></span><span></span></div><div><b>KGALAGADI</b><small>DUNE RUSH</small></div></div>
+  <div class="run-stats"><div><span>DISTANCE</span><b id="distance">0<span> m</span></b></div><i></i><div><span>BEST RUN</span><b id="best">0<span> m</span></b></div></div>
+  <div class="tools"><button id="sound" class="icon-btn" aria-label="Toggle sound" title="Sound">♪</button><button id="pause" class="icon-btn" aria-label="Pause game" title="Pause">Ⅱ</button></div>
+</header>
+<div class="board hud" id="leaderboard">
+  <div class="panel-title"><span>LIVE RACE</span><strong id="position">4<span>/4</span></strong></div>
+  <div class="race-list" id="ranks"></div>
+</div>
+<div class="region"><span class="dot"></span> KGALAGADI • BOTSWANA</div>
+<div class="stage-hud hud" aria-label="Stage objectives">
+ <div class="stage-top"><span>STAGE <b id="stageNumber">1</b></span><strong id="stageName">RED DUNES</strong></div>
+ <div class="stage-track" role="progressbar" aria-label="Stage distance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stageProgress"><div id="stageFill"></div></div>
+ <div class="stage-task"><span id="stageDistance">0 / 180 m</span><span id="stageKOs">0 / 1 KO</span></div>
+ <div class="stage-hint" id="stageHint">Bump rivals at speed to win</div>
+</div>
+<div id="notify" role="status"></div>
+<div id="countdown"></div>
+<div id="ride-state" hidden role="status"><strong id="rideLabel"></strong><span id="rideDetail"></span><div class="turn-track" id="turnTrack" hidden><div id="turnFill"></div></div></div>
+<div class="status hud">
+  <div class="speedometer"><div class="speed-ring"><div class="speed-label"><strong id="speed">0</strong><small>KM/H</small></div></div></div>
+  <div class="meters"><div class="meter-label"><span>CONDITION</span><b id="healthNumber">100%</b></div><div class="track"><div id="health" class="health-fill"></div></div><div class="meter-label boost-label"><span>BOOST</span><b id="boostNumber">0%</b></div><div class="track"><div id="boost" class="boost-fill"></div></div><div class="scoreline"><span>◈ <b id="coins">0</b></span><span>POINTS <b id="score">0</b></span></div></div>
+</div>
+<div class="controls hud">
+  <div class="control-group"><button class="drive" data-key="ArrowLeft" aria-label="Steer left"><span>←</span><small>LEFT</small></button><button class="drive" data-key="ArrowRight" aria-label="Steer right"><span>→</span><small>RIGHT</small></button></div>
+  <div class="control-group"><button class="drive jump" data-key="Space" aria-label="Jump"><span>↥</span><small>JUMP</small></button><button class="drive turbo" data-key="ShiftLeft" aria-label="Boost"><span>⚡</span><small>BOOST</small></button><button class="drive brake" data-key="ArrowDown" aria-label="Slow down"><span>↓</span><small>BRAKE</small></button><button class="drive accel" data-key="ArrowUp" aria-label="Accelerate"><span>↑</span><small>ACCEL</small></button></div>
+</div>
+<div class="overlay" id="overlay">
+  <section class="menu" id="startMenu">
+    <div class="eyebrow"><span></span> BOTSWANA • THE KALAHARI EXPERIENCE</div>
+    <h1>KGALAGADI<br><em>DUNE RUSH</em></h1>
+    <p>Carve the red dunes, launch off steep drops, hit speed strips and knock out rivals to clear each stage.</p>
+    <button class="primary" id="start">START RIDING <span>▶</span></button>
+    <div class="quick-controls"><div><kbd>←</kbd><kbd>→</kbd><span>Steer</span></div><div><kbd>↑</kbd><span>Accelerate</span></div><div><kbd>SPACE</kbd><span>Jump</span></div><div><kbd>SHIFT</kbd><span>Boost</span></div></div>
+    <div class="ride-tip">Gold strips boost speed. Brake at traffic crossings — hitting a car ends your run.</div>
+    <small class="mobile-hint">Hold the on-screen arrows to steer and accelerate.</small>
+    <a class="gabz-back" href="../../index.html">Back to GABZ</a>
+  </section>
+  <section class="menu compact" id="pauseMenu" hidden>
+    <div class="eyebrow"><span></span> TAKE A BREATHER</div><h2>PAUSED</h2><button class="primary" id="resume">RESUME RIDE <span>▶</span></button><button class="secondary" id="restart">RESTART RUN</button><button class="secondary" id="home">MAIN MENU</button><a class="gabz-back" href="../../index.html">Back to GABZ</a>
+  </section>
+  <section class="menu compact stage-clear-menu" id="stageMenu" hidden>
+    <div class="eyebrow" id="stageClearLabel"><span></span> STAGE 1 COMPLETE</div>
+    <h2 id="stageClearTitle">STAGE <em>CLEARED!</em></h2>
+    <p id="stageClearMessage">The next dune awaits.</p>
+    <div class="results"><div><span>KNOCKOUTS</span><b id="stageResultKOs">0</b></div><div><span>DISTANCE</span><b id="stageResultDistance">0 m</b></div><div><span>REWARD</span><b id="stageReward">+350</b></div></div>
+    <button class="primary" id="nextStage">NEXT STAGE <span>▶</span></button>
+    <button class="secondary" id="stageHome">MAIN MENU</button>
+  </section>
+  <section class="menu compact" id="endMenu" hidden>
+    <div class="eyebrow" id="endLabel"><span></span> RUN COMPLETE</div><h2 id="endTitle">DUNE<br><em>DUSTED!</em></h2><p id="endMessage">The desert wins this time.</p><div class="results"><div><span>DISTANCE</span><b id="resultDist">0 m</b></div><div><span>SCORE</span><b id="resultScore">0</b></div><div><span>STAGES</span><b id="resultStages">0</b></div><div><span>BEST</span><b id="resultBest">0 m</b></div></div><button class="primary" id="retry">RIDE AGAIN <span>▶</span></button><button class="secondary" id="endHome">MAIN MENU</button><a class="gabz-back" href="../../index.html">Back to GABZ</a>
+  </section>
+</div>
+<div id="help" class="help">← → STEER &nbsp; · &nbsp; ↑ GAS &nbsp; · &nbsp; SPACE JUMP &nbsp; · &nbsp; SHIFT BOOST &nbsp; · &nbsp; ESC PAUSE</div>
+<div id="error" hidden><h2>3D graphics unavailable</h2><p>Enable hardware acceleration in your browser or use another device to ride.</p></div>
+</main>
+<script type="module" src="game.js?v=5"></script>
+</body>
+</html>
