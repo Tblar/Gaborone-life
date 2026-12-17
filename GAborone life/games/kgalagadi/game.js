@@ -287,19 +287,20 @@ function rock(o,s,y,z){let scale=o.size;shadow(o.x,s,scale*.9,scale*.75);ellipso
 function shrub(o,s,y,z){let scale=o.size;shadow(o.x,s,scale*.75,scale*.65);for(let i=0;i<5;i++){let a=o.seed+i*2.4,dx=Math.cos(a)*scale*.46,dz=Math.sin(a)*scale*.4,tip=[o.x+dx,y+scale*(.45+.12*Math.sin(i)),z+dz];limb([o.x,y+.02,z],tip,.028*scale,.014*scale,col.bark,4);ellipsoid(tip,[scale*.33,scale*.29,scale*.36],i%2?rgb('828451'):rgb('666d43'),a,rockMesh)}}
 function tree(o,s,y,z){let sz=o.size,x=o.x,seed=o.seed;shadow(x+sz*.35,s,sz*1.3,sz*.85,.9);let a=[x,y,z],b=[x+sz*.09,y+1.25*sz,z+sz*.05],c=[x-sz*.07,y+2.05*sz,z];limb(a,b,.17*sz,.105*sz,col.bark,7);limb(b,c,.105*sz,.06*sz,col.bark,6);for(let i=0;i<5;i++){let theta=seed+i*TAU/5,rr=sz*(.65+.17*Math.sin(i+seed)),tip=[x+Math.cos(theta)*rr,y+(2.02+.28*Math.cos(theta*1.4))*sz,z+Math.sin(theta)*rr];limb(i%2?b:c,tip,.067*sz,.025*sz,col.bark,5);ellipsoid([tip[0],tip[1]+.12*sz,tip[2]],[.68*sz,.33*sz,.55*sz],i%2?rgb('6d7948'):rgb('828453'),theta,rockMesh);if(i%2)ellipsoid([tip[0]+.2*sz,tip[1]+.25*sz,tip[2]],[.49*sz,.25*sz,.47*sz],rgb('93965b'),theta,rockMesh)}}
 function log(o,s,y,z){let a=[o.x-o.size,y+.18,z-.22],b=[o.x+o.size,y+.23,z+.22];shadow(o.x,s,o.size*1.15,.49);limb(a,b,.20,.15,col.bark,7);limb([o.x-.18,y+.26,z], [o.x+.38,y+.75,z+.27],.09,.045,col.bark,5);ellipsoid(a,[.12,.19,.19],rgb('c09661'),0,rockMesh)}
-// Faceted floating gold crystal, with an overhead sparkle for distant visibility.
+function diamond(o,s,y,z,time){let a=time*2+o.seed,x=o.x,cy=y+.82+.15*Math.sin(time*3+o.seed),top=[x,cy+.34,z],bottom=[x,cy-.34,z],ring=[];for(let i=0;i<4;i++){let b=a+i*PI/2;ring.push([x+.25*Math.cos(b),cy,z+.25*Math.sin(b)])}for(let i=0;i<4;i++){let j=(i+1)%4;tri(top,ring[i],ring[j],i%2?rgb('ffe591'):rgb('ffb443'),1);tri(bottom,ring[j],ring[i],rgb('f2a32d'),1)}shadow(x,s,.25,.25,1.08)}
+// Faceted floating turquoise energy crystal, with an overhead sparkle for distant visibility.
 function drawEnergyCrystal(o,s){
  const x=o.x,z=-s,y=ground(x,s),a=time*1.8+o.seed,cy=y+1.02+.16*Math.sin(time*3+o.seed);
  const top=[x,cy+.85,z],bottom=[x,cy-.68,z],ring=[];
  for(let i=0;i<6;i++){let b=a+i*TAU/6;ring.push([x+.52*Math.cos(b),cy,z+.52*Math.sin(b)])}
- const faces=[rgb('fff6ba'),rgb('ffcf3d'),rgb('db860e'),rgb('fff0a0'),rgb('f9b923'),rgb('e69a23')];
+ const faces=[rgb('d3fff7'),rgb('38e8ef'),rgb('168cbb'),rgb('9afff5'),rgb('20d4dc'),rgb('1aa5c8')];
  for(let i=0;i<6;i++){let k=(i+1)%6;tri(top,ring[i],ring[k],faces[i],1);tri(bottom,ring[k],ring[i],faces[(i+2)%6],1)}
  shadow(x,s,.66,.66,1.04);
- const sy=cy+1.24,pulse=.24+.10*Math.sin(time*5+o.seed),gold=rgb('fff5cc');
- tri([x-pulse,sy,z],[x,sy+.34,z],[x+pulse,sy,z],gold,1,[0,0,1]);
- tri([x+pulse,sy,z],[x,sy-.34,z],[x-pulse,sy,z],gold,1,[0,0,1]);
+ const sy=cy+1.24,pulse=.24+.10*Math.sin(time*5+o.seed),glow=rgb('d9fffa');
+ tri([x-pulse,sy,z],[x,sy+.34,z],[x+pulse,sy,z],glow,1,[0,0,1]);
+ tri([x+pulse,sy,z],[x,sy-.34,z],[x-pulse,sy,z],glow,1,[0,0,1]);
  for(let i=0;i<3;i++){const t=a+i*TAU/3,xx=x+Math.cos(t)*.78,zz=z+Math.sin(t)*.78,yy=cy+.12*Math.sin(t*2);
- tri([xx-.11,yy,zz],[xx,yy+.20,zz],[xx+.11,yy,zz],gold,1,[0,0,1]);tri([xx+.11,yy,zz],[xx,yy-.20,zz],[xx-.11,yy,zz],gold,1,[0,0,1])}
+ tri([xx-.11,yy,zz],[xx,yy+.20,zz],[xx+.11,yy,zz],glow,1,[0,0,1]);tri([xx+.11,yy,zz],[xx,yy-.20,zz],[xx-.11,yy,zz],glow,1,[0,0,1])}
 }
 const obstacles=[],particles=[],riders=[],pads=[],crossings=[];
 const LOW_ENERGY=30,CRYSTAL_REFILL=45,START_ENERGY=55;
@@ -323,6 +324,8 @@ function buildAhead(){
  }
  for(let i=pads.length-1;i>=0;i--)if(pads[i].end<travel-40)pads.splice(i,1);
  while(nextRow<travel+212){let difficulty=clamp(travel/1600+(stageNumber-1)*.11,0,1),safe=rand(-13,13),count=1+Math.floor(rand(0,2.7+difficulty*1.6));let used=[];for(let i=0;i<count;i++){let x=rand(-16,16);if(Math.abs(x-safe)<3.1||used.some(q=>Math.abs(q-x)<3)||pads.some(p=>nextRow>p.start-3&&nextRow<p.end+4&&Math.abs(x-p.x)<p.width+2))continue;used.push(x);let r=Math.random(),type=r<.34?'shrub':r<.57?'rock':r<.78?'tree':'log';obstacle(type,x,nextRow+rand(-2,2))}
+ // A visible winding line of usable collectibles, never hidden inside the same row.
+ if(Math.random()<.84){for(let j=0;j<3+Math.random()*2;j++)obstacle('gem',safe+Math.sin(j*.6)*.65,nextRow+4+j*2.8)}
  nextRow+=rand(18,27)-difficulty*5}
  while(nextScenery<travel+240){let side=Math.random()<.5?-1:1;obstacle(Math.random()<.36?'tree':Math.random()<.75?'shrub':'rock',side*rand(21,55),nextScenery,true);nextScenery+=rand(5,12)}
 }
@@ -341,7 +344,8 @@ function chooseEnergyCrystal(playerX,at,velocity,props,roads,strips,rng=Math.ran
    if(phase>=51&&phase<=80)continue;
    if(roads.some(r=>Math.abs(r.s-s)<ROAD_HALF_WIDTH+12))continue;
    if(strips.some(p=>s>p.start-3&&s<p.end+4&&Math.abs(x-p.x)<p.width+1.35))continue;
-   const nearby=props.filter(o=>!o.scenery&&!o.hit&&Math.abs(o.s-s)<10);
+   if(props.some(o=>o.type==='gem'&&!o.hit&&Math.hypot(o.x-x,o.s-s)<3))continue;
+   const nearby=props.filter(o=>o.type!=='gem'&&!o.scenery&&!o.hit&&Math.abs(o.s-s)<10);
    if(nearby.some(o=>Math.abs(o.s-s)<3.2&&Math.abs(o.x-x)<o.r+1.6))continue;
    const gap=Math.min(20,...nearby.map(o=>Math.hypot(o.x-x,o.s-s)-o.r));
    const nearHazard=gap>=2.4&&gap<8.5,cliffApproach=phase>=40&&phase<51;
@@ -360,8 +364,8 @@ function updateEnergyCrystal(oldX,oldS,oldH){
  if(boost>LOW_ENERGY){energyCrystal=null;crystalRetryAt=0;return}
  if(energyCrystal){
   if(wipeoutTime<=0&&crystalContact(energyCrystal,oldX,oldS,oldH,px,travel,jump)){
-   energyCrystal=null;boost=Math.min(100,boost+CRYSTAL_REFILL);coins++;score+=100;
-   message('GOLD CRYSTAL! +'+CRYSTAL_REFILL+'% ENERGY',1.6);soundEffect(820,.22);percussion(true);return;
+   energyCrystal=null;boost=Math.min(100,boost+CRYSTAL_REFILL);score+=100;
+   message('ENERGY CRYSTAL! +'+CRYSTAL_REFILL+'% BOOST',1.6);soundEffect(820,.22);percussion(true);return;
   }
   if(energyCrystal.s<travel-2){energyCrystal=null;crystalRetryAt=travel+4}
  }
@@ -381,7 +385,7 @@ function spawnRivals(){
 }
 function setup(){energyCrystal=null;crystalRetryAt=0;crossings.length=0;nextRoad=FIRST_ROAD;roadIndex=0;carCrash=false;resetFlight(flight);stripTime=turnLoad=wipeoutTime=stripLock=boostDust=0;onStrip=false;nextPad=28;pads.length=0;stageNumber=1;stage=stageSpec(1);stageStart=0;stageKOs=stagesCleared=totalKOs=0;bumpCooldown=0;lastKnockAt=-Infinity;stageHintShown=false;lastCount=0;travel=0;px=0;base=height(0,0);camX=0;camY=0;lean=jump=vy=steer=0;speed=0;health=100;boost=START_ENERGY;coins=score=0;rank=4;inv=flash=0;runTime=0;lastMilestone=0;boosting=false;noticeUntil=0;keys.clear();updateButtons();particles.length=obstacles.length=riders.length=0;nextRow=32;nextScenery=0;
 spawnRivals();
-obstacle('shrub',-6,18);obstacle('rock',6,24);obstacle('tree',-12,38);obstacle('tree',14,45);buildAhead();hud(true);$('countdown').textContent='';$('notify').style.opacity=0}
+obstacle('shrub',-6,18);obstacle('rock',6,24);obstacle('tree',-12,38);obstacle('tree',14,45);obstacle('gem',0,18);obstacle('gem',0,21);obstacle('gem',0,24);buildAhead();hud(true);$('countdown').textContent='';$('notify').style.opacity=0}
 function message(msg,dur=1.3){$('notify').textContent=msg;$('notify').style.opacity=1;noticeUntil=time+dur}
 function showMenu(menu){$('overlay').classList.remove('off');for(let id of ['startMenu','pauseMenu','stageMenu','endMenu'])$(id).hidden=id!==menu}
 function hideMenu(){$('overlay').classList.add('off')}
@@ -409,7 +413,7 @@ function continueStage(){
  bumpCooldown=0;lastKnockAt=-Infinity;inv=jump=vy=lean=steer=flash=0;rank=4;speed=0;boosting=false;px=clamp(px,-13,13);
  keys.clear();updateButtons();particles.length=0;
  // A clean starting zone prevents newly spawned riders from landing inside a prop.
- for(let i=obstacles.length-1;i>=0;i--)if(!obstacles[i].scenery&&obstacles[i].s>travel-2&&obstacles[i].s<travel+24)obstacles.splice(i,1);
+ for(let i=obstacles.length-1;i>=0;i--)if(!obstacles[i].scenery&&obstacles[i].type!=='gem'&&obstacles[i].s>travel-2&&obstacles[i].s<travel+24)obstacles.splice(i,1);
  spawnRivals();buildAhead();hud(true);beginCountdown();
 }
 function pause(){if(mode==='run'||mode==='count'){keys.clear();updateButtons();setMode('pause');$('countdown').textContent='';showMenu('pauseMenu')}else if(mode==='pause'){resume()}}
@@ -560,7 +564,7 @@ function simulate(dt){
   r.choose-=dt;
   if(r.choose<=0){
    r.choose=.55+Math.random()*.45;
-   let threat=obstacles.find(o=>!o.scenery&&o.s>r.s&&o.s<r.s+19&&Math.abs(o.x-r.x)<o.r+1.15);
+   let threat=obstacles.find(o=>o.type!=='gem'&&!o.scenery&&o.s>r.s&&o.s<r.s+19&&Math.abs(o.x-r.x)<o.r+1.15);
    if(threat){let l=clamp(threat.x-3.1,-15,15),rr=clamp(threat.x+3.1,-15,15);r.target=Math.abs(l-r.x)<Math.abs(rr-r.x)?l:rr}
    else {
     let weave=Math.sin(r.s*.032+r.seed)*(stageNumber>1?3.8:2.7);
@@ -580,7 +584,7 @@ function simulate(dt){
   r.turnLoad=turnStress(r.turnLoad,rv/6,r.speed,r.padTime>0,r.flight.airborne,dt);
   if(r.turnLoad>=WIPEOUT_THRESHOLD){r.stumble=1.0;r.crashDir=Math.sign(rv)||1;r.turnLoad=0;r.padTime=0;r.speed*=.48;dust(r.x,r.s-travel,rv,14,1.9);continue}
 
-  for(let o of obstacles)if(r.flight.height<.6&&!o.scenery&&Math.abs(r.s-o.s)<.55&&Math.abs(r.x-o.x)<o.r+.24)r.slow=.55;
+  for(let o of obstacles)if(r.flight.height<.6&&o.type!=='gem'&&!o.scenery&&Math.abs(r.s-o.s)<.55&&Math.abs(r.x-o.x)<o.r+.24)r.slow=.55;
   if(!r.flight.airborne&&delta<140&&delta>-12&&Math.random()<dt*(r.padTime>0?26:13))dust(r.x,r.s-travel,rv,r.padTime>0?3:1,r.padTime>0?1.65:1);
   const player={oldX:oldPx,oldS:old,x:px,s:travel,jump,cooldown:wipeoutTime>0?1:bumpCooldown,speed,steer,boosting:boosting||stripTime>0};
   const rival={oldX:prevX,oldS:prevS,x:r.x,s:r.s,out:r.out,cooldown:r.cooldown,speed:r.speed,jump:r.flight.height};
@@ -601,8 +605,9 @@ function simulate(dt){
     }
   }
  }
- for(let o of obstacles){if(o.hit||o.scenery||wipeoutTime>0)continue;let dz=o.s-travel,dx=Math.abs(o.x-px);if(o.s>=old-.65&&dz<=.95&&dz>=-1.5){if(dx<o.r+.34&&(jump<(o.type==='tree'?2.45:o.type==='log'?.75:o.type==='rock'?.78:.68))&&inv<=0){o.hit=true;let damage={tree:40,rock:29,shrub:16,log:24}[o.type];health=Math.max(0,health-damage);speed*=.48;inv=1.15;flash=.72;dust(px,0,0,12);message(o.type==='tree'?'TREE COLLISION!':o.type==='rock'?'ROCK STRIKE!':o.type==='log'?'WATCH THE LOGS!':'SHRUB HIT!');soundEffect(85,.22,'triangle');if(health<=0){finish();return}}
- else if(dz<0&&dx>=o.r+.35&&dx<o.r+1.55){o.hit=true;score+=35;boost=Math.min(100,boost+3);message('NEAR MISS! +35',.72);}
+ for(let o of obstacles){if(o.hit||o.scenery||wipeoutTime>0)continue;let dz=o.s-travel,dx=Math.abs(o.x-px);if(o.s>=old-.65&&dz<=.95&&dz>=-1.5){if(o.type==='gem'&&dx<1.0&&jump<1.3){o.hit=true;coins++;score+=75;boost=Math.min(100,boost+12);soundEffect(680+coins%4*90,.11);if(coins%5===0){message('+'+75+' • BOOST CHARGED!');percussion(false)}}
+ else if(o.type!=='gem'&&dx<o.r+.34&&(jump<(o.type==='tree'?2.45:o.type==='log'?.75:o.type==='rock'?.78:.68))&&inv<=0){o.hit=true;let damage={tree:40,rock:29,shrub:16,log:24}[o.type];health=Math.max(0,health-damage);speed*=.48;inv=1.15;flash=.72;dust(px,0,0,12);message(o.type==='tree'?'TREE COLLISION!':o.type==='rock'?'ROCK STRIKE!':o.type==='log'?'WATCH THE LOGS!':'SHRUB HIT!');soundEffect(85,.22,'triangle');if(health<=0){finish();return}}
+ else if(o.type!=='gem'&&dz<0&&dx>=o.r+.35&&dx<o.r+1.55){o.hit=true;score+=35;boost=Math.min(100,boost+3);message('NEAR MISS! +35',.72);}
  }}
  while(obstacles.length&&obstacles[0].s<travel-30)obstacles.shift();for(let i=obstacles.length-1;i>=0;i--)if(obstacles[i].s<travel-35)obstacles.splice(i,1);
  if(travel>=lastMilestone+250){lastMilestone+=250;boost=Math.min(100,boost+15);health=Math.min(100,health+10);score+=150;message(lastMilestone+' M • CHECKPOINT +150',2);soundEffect(450,.3);percussion(true)}
@@ -682,7 +687,7 @@ function draw(dt){
  for(let n=Math.max(0,Math.floor((travel-12)/CLIFF_INTERVAL));n<=Math.floor((travel+125)/CLIFF_INTERVAL);n++){
   let lip=n*CLIFF_INTERVAL+54-travel;if(lip>-9&&lip<125){warningPost(-15,lip);warningPost(15,lip)}
  }
- for(let o of obstacles){let s=o.s-travel;if(s<-10||s>155)continue;if(Math.abs(o.x-px)>30+s*.54)continue;let y=ground(o.x,s),z=-s;if(o.type==='rock')rock(o,s,y,z);else if(o.type==='tree')tree(o,s,y,z);else if(o.type==='shrub')shrub(o,s,y,z);else log(o,s,y,z)}
+ for(let o of obstacles){let s=o.s-travel;if(s<-10||s>155||o.type==='gem'&&o.hit)continue;if(Math.abs(o.x-px)>30+s*.54)continue;let y=ground(o.x,s),z=-s;if(o.type==='gem'){diamond(o,s,y,z,time);continue}if(o.type==='rock')rock(o,s,y,z);else if(o.type==='tree')tree(o,s,y,z);else if(o.type==='shrub')shrub(o,s,y,z);else log(o,s,y,z)}
  if(energyCrystal&&boost<=LOW_ENERGY&&mode!=='menu'&&mode!=='stage'&&mode!=='end'){
   const s=energyCrystal.s-travel;if(s>-4&&s<155)drawEnergyCrystal(energyCrystal,s)
  }
