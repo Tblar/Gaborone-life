@@ -4,6 +4,7 @@
 <body><main><h1>Gaborone Life</h1><p id="status">Loading the city…</p><a href="./game-base.html" id="fallback" hidden>Open the original game</a></main>
 <script src="./game-character-v4.js"></script>
 <script src="./game-environment-v1.js"></script>
+<script src="./game-roads-v1.js"></script>
 <script>
 (async function(){
  const status=document.getElementById("status"),fallback=document.getElementById("fallback");
@@ -15,6 +16,7 @@
   let updated=window.gabzUpgradeCharacters(original);
   if(!/FACE V[34]:/.test(updated))throw Error("Character update missing");
   try{if(typeof window.gabzUpgradeEnvironment==="function"){const env=window.gabzUpgradeEnvironment(updated);if(!env.includes("ENVIRONMENT V1:"))throw Error("Environment update missing");updated=env;}}catch(e){console.error("Gaborone environment update",e);}
+  try{if(typeof window.gabzUpgradeRoads==="function"){const roads=window.gabzUpgradeRoads(updated);if(!roads.includes("ROADS V1:"))throw Error("Road update missing");updated=roads;}}catch(e){console.error("Gaborone roads update",e);}
   document.open();document.write(updated);document.close();
  }catch(error){console.error("Gaborone Life loading",error);status.textContent="The updated game could not load. You can still play the original.";fallback.hidden=false;}
 })();
