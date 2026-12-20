@@ -1,23 +1,29 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Gaborone Life</title>
-<style>html,body{margin:0;min-height:100%;background:#162727;color:#f2f4ef;font:16px system-ui,sans-serif}body{display:grid;place-items:center;min-height:100vh}main{text-align:center;padding:24px}h1{font-size:25px;margin:0 0 10px}p{opacity:.86}a{color:#a7d9e9}</style></head>
-<body><main><h1>Gaborone Life</h1><p id="status">Loading the city…</p><a href="./game-base.html" id="fallback" hidden>Open the original game</a></main>
-<script src="./game-character-v4.js"></script>
-<script src="./game-environment-v1.js"></script>
-<script src="./game-roads-v1.js"></script>
+<style>html,body{margin:0;min-height:100%;background:#132f2b;color:#f2f4ef;font:16px/1.5 system-ui,sans-serif}body{display:grid;place-items:center;min-height:100vh}main{width:min(420px,85vw);text-align:center;padding:24px;border:1px solid #57756b;border-radius:18px;background:#1b3935}h1{font-size:27px;margin:0 0 12px}p{opacity:.94}a{display:inline-block;color:#a7d9e9;padding:7px 10px}button{background:#2d6c79;color:white;font:inherit;padding:9px 15px;border:0;border-radius:8px;cursor:pointer}.bar{height:5px;background:#45625b;border-radius:5px;overflow:hidden;margin:18px 0}.bar:before{content:"";display:block;width:35%;height:100%;background:#9ed6e0;animation:load 1.6s ease-in-out infinite alternate}@keyframes load{from{transform:translateX(-40%)}to{transform:translateX(220%)}}</style></head>
+<body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing buildings, characters and the new road network.</p><button onclick="location.href=location.pathname+'?v=road2&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./games/index.html">Back to games</a> <a href="./game-base.html">Original game</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),fallback=document.getElementById("fallback");
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="road2-20261220",params=new URLSearchParams(location.search);
+ const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the original game."},9000);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+ const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
  try{
-  const response=await fetch("./game-base.html",{cache:"no-cache",credentials:"same-origin"});
-  if(!response.ok)throw Error("Game bundle not available");
-  const original=await response.text();
-  if(typeof window.gabzUpgradeCharacters!=="function")throw Error("Character update not available");
-  let updated=window.gabzUpgradeCharacters(original);
-  if(!/FACE V[34]:/.test(updated))throw Error("Character update missing");
-  try{if(typeof window.gabzUpgradeEnvironment==="function"){const env=window.gabzUpgradeEnvironment(updated);if(!env.includes("ENVIRONMENT V1:"))throw Error("Environment update missing");updated=env;}}catch(e){console.error("Gaborone environment update",e);}
-  try{if(typeof window.gabzUpgradeRoads==="function"){const roads=window.gabzUpgradeRoads(updated);if(!roads.includes("ROADS V1:"))throw Error("Road update missing");updated=roads;}}catch(e){console.error("Gaborone roads update",e);}
-  document.open();document.write(updated);document.close();
- }catch(error){console.error("Gaborone Life loading",error);status.textContent="The updated game could not load. You can still play the original.";fallback.hidden=false;}
+  const responsePromise=fetch("./game-base.html?v="+build,{cache:"no-cache",credentials:"same-origin",signal:controller.signal});
+  const requestScripts=Promise.all(["game-character-v4.js","game-environment-v1.js","game-roads-v1.js","game-stability-v1.js"].map(loadScript));
+  const response=await responsePromise;
+  if(!response.ok)throw Error("Game bundle not available (HTTP "+response.status+")");
+  let updated=await response.text();
+  if(!updated.includes("NPCB=(top"))throw Error("The game download is incomplete");
+  await requestScripts;
+  const apply=(name,marker)=>{try{if(typeof window[name]!=="function")throw Error("Patch not available: "+name);const next=window[name](updated);if(!next.includes(marker))throw Error("Patch did not apply: "+name);updated=next;return true}catch(e){console.error("Gaborone update",e);return false}};
+  status.textContent="Starting the 3D city…";
+  const chars=apply("gabzUpgradeCharacters","FACE V");
+  const env=chars&&apply("gabzUpgradeEnvironment","ENVIRONMENT V1:");
+  if(env)apply("gabzUpgradeRoads","ROADS V1:");
+  if(!apply("gabzUpgradeStability","gabz-boot-style"))throw Error("The graphics recovery module could not load. Please retry or open the original version.");
+  clearTimeout(timer);clearTimeout(slow);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.open();document.write(updated);document.close()}));
+ }catch(error){clearTimeout(timer);clearTimeout(slow);progress.hidden=true;console.error("Gaborone Life loading",error);status.textContent="The game could not finish loading.";hint.textContent="Try lightweight graphics or open the original game. Check your connection and reload if needed."}
 })();
 </script></body></html>
