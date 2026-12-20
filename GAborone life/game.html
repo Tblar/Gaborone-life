@@ -3,6 +3,7 @@
 <style>html,body{margin:0;min-height:100%;background:#162727;color:#f2f4ef;font:16px system-ui,sans-serif}body{display:grid;place-items:center;min-height:100vh}main{text-align:center;padding:24px}h1{font-size:25px;margin:0 0 10px}p{opacity:.86}a{color:#a7d9e9}</style></head>
 <body><main><h1>Gaborone Life</h1><p id="status">Loading the city…</p><a href="./game-base.html" id="fallback" hidden>Open the original game</a></main>
 <script src="./game-character-v4.js"></script>
+<script src="./game-environment-v1.js"></script>
 <script>
 (async function(){
  const status=document.getElementById("status"),fallback=document.getElementById("fallback");
@@ -11,8 +12,9 @@
   if(!response.ok)throw Error("Game bundle not available");
   const original=await response.text();
   if(typeof window.gabzUpgradeCharacters!=="function")throw Error("Character update not available");
-  const updated=window.gabzUpgradeCharacters(original);
+  let updated=window.gabzUpgradeCharacters(original);
   if(!/FACE V[34]:/.test(updated))throw Error("Character update missing");
+  try{if(typeof window.gabzUpgradeEnvironment==="function"){const env=window.gabzUpgradeEnvironment(updated);if(!env.includes("ENVIRONMENT V1:"))throw Error("Environment update missing");updated=env;}}catch(e){console.error("Gaborone environment update",e);}
   document.open();document.write(updated);document.close();
  }catch(error){console.error("Gaborone Life loading",error);status.textContent="The updated game could not load. You can still play the original.";fallback.hidden=false;}
 })();
