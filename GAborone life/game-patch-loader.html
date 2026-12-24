@@ -4,13 +4,13 @@
 <body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing buildings, characters and the new road network.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./games/index.html">Back to games</a> <a href="./game-base.html">Original game</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="city4-20261220",params=new URLSearchParams(location.search);
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="hill5-20261223",params=new URLSearchParams(location.search);
  const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the original game."},9000);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
  try{
   const responsePromise=fetch("./game-base.html?v="+build,{cache:"no-cache",credentials:"same-origin",signal:controller.signal});
-  const requestScripts=Promise.all(["game-character-v4.js","game-environment-v1.js","game-roads-v1.js","game-stability-v1.js","game-startup-v2.js","game-city-details-v2.js"].map(loadScript));
+  const requestScripts=Promise.all(["game-character-v4.js","game-environment-v1.js","game-roads-v1.js","game-stability-v1.js","game-startup-v2.js","game-city-details-v2.js","game-cbd-hill-v1.js"].map(loadScript));
   const response=await responsePromise;
   if(!response.ok)throw Error("Game bundle not available (HTTP "+response.status+")");
   let updated=await response.text();
@@ -24,6 +24,7 @@
   if(!apply("gabzUpgradeStability","gabz-boot-style"))throw Error("The graphics recovery module could not load. Please retry or open the original version.");
   if(!apply("gabzUpgradeStartup","Starting the local game engine"))throw Error("Startup patch unavailable");
   apply("gabzUpgradeCityDetails","VEHICLES V2:");
+  apply("gabzUpgradeCBDHill","CBD HILL V1:");
   clearTimeout(timer);clearTimeout(slow);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{document.open();document.write(updated);document.close()}));
  }catch(error){clearTimeout(timer);clearTimeout(slow);progress.hidden=true;console.error("Gaborone Life loading",error);status.textContent="The game could not finish loading.";hint.textContent="Try lightweight graphics or open the original game. Check your connection and reload if needed."}
