@@ -2439,7 +2439,7 @@ body {
 #gabz-boot .loadbar{height:5px;border-radius:5px;overflow:hidden;background:#40615d;margin:18px 0}#gabz-boot .loadbar:before{content:"";display:block;height:100%;width:35%;background:#86cdda;animation:gabzLoad 1.6s ease-in-out infinite alternate}
 @keyframes gabzLoad{from{transform:translateX(-40%)}to{transform:translateX(220%)}}#gabz-boot.failed .loadbar{display:none}
 </style>
-<div id="gabz-boot" role="status" aria-live="polite"><section><h1>Gaborone Life</h1><p id="gabz-boot-msg">Preparing the city and road network…</p><div class="loadbar" aria-hidden="true"></div><p id="gabz-boot-hint">The 3D city may take a moment to load.</p><div id="gabz-boot-actions"><a id="gabz-boot-lite" href="?v=traffic6&amp;quality=low">Use lightweight graphics</a> <a class="secondary" href="./games/index.html">Back to games</a></div></section></div>
+<div id="gabz-boot" role="status" aria-live="polite"><section><h1>Gaborone Life</h1><p id="gabz-boot-msg">Preparing the city and road network…</p><div class="loadbar" aria-hidden="true"></div><p id="gabz-boot-hint">The 3D city may take a moment to load.</p><div id="gabz-boot-actions"><a id="gabz-boot-lite" href="?v=woman7&amp;quality=low">Use lightweight graphics</a> <a class="secondary" href="./games/index.html">Back to games</a></div></section></div>
 <script>(function(){
 var params=new URLSearchParams(location.search),preset=params.get("quality"),mobile=matchMedia("(pointer: coarse)").matches||navigator.deviceMemory>0&&navigator.deviceMemory<=4;
 window.__gabzQuality=preset==="high"?"high":preset==="balanced"&&!mobile?"balanced":"low";
@@ -2447,7 +2447,7 @@ var panel=document.getElementById("gabz-boot"),msg=document.getElementById("gabz
 function set(msgText,hintText){if(!done){msg.textContent=msgText;if(hintText)hint.textContent=hintText}}function stage(next,detail){stageName=next;lastStage=performance.now();set(next,detail);console.info("GABZ boot: "+next)}
 function link(label,href){var a=document.createElement("a");a.className="secondary";a.href=href;a.textContent=label;actions.append(a)}
 function reveal(){if(!panel.isConnected)document.body.append(panel);panel.style.display="grid"}
-function fail(reason){done=false;reveal();panel.classList.add("failed");set("The 3D city could not start.",reason||"Try lightweight graphics, or reopen the older build.");if(!actions.querySelector("[data-retry]")){var a=document.createElement("a");a.href=location.pathname+"?v=traffic6&quality=low&retry="+Date.now();a.textContent="Retry in lightweight mode";a.dataset.retry="1";actions.querySelector("#gabz-boot-lite")?.remove();actions.prepend(a);link("Original game","./game-base.html");}timers.forEach(clearTimeout)}
+function fail(reason){done=false;reveal();panel.classList.add("failed");set("The 3D city could not start.",reason||"Try lightweight graphics, or reopen the older build.");if(!actions.querySelector("[data-retry]")){var a=document.createElement("a");a.href=location.pathname+"?v=woman7&quality=low&retry="+Date.now();a.textContent="Retry in lightweight mode";a.dataset.retry="1";actions.querySelector("#gabz-boot-lite")?.remove();actions.prepend(a);link("Original game","./game-base.html");}timers.forEach(clearTimeout)}
 window.__gabzBoot={stage:stage,fail:fail,ready:function(){if(done||window.__gabzRenderLost)return;done=true;timers.forEach(clearTimeout);panel.remove();console.info("GABZ ready: "+window.__gabzQuality+" graphics, "+Math.round(performance.now()-start)+"ms");}};
 timers.push(setTimeout(function(){if(!done)set(stageName,"The city is still loading. You do not need to sign in to play.");},15000));
 timers.push(setTimeout(function(){if(!done){fail("Startup stalled at: "+stageName+". "+(lastError?lastError+" ":"")+"Try closing other 3D tabs, or open the original game.");}},85000));
@@ -6954,12 +6954,70 @@ let AP={g:null,a:0},PMU=(dt)=>{PM.forEach((p2)=>{let x=p2.x,tg=x.dancing||x.alwa
 FBXP=(url)=>new Promise((res)=>{let go=()=>{try{new window.__FBXL().load(encodeURI(url),(o)=>{try{RLIMPORT(o)}catch(e){console.warn('Character materials left unchanged',e)}res(o)},void 0,()=>res(null))}catch{res(null)}};if(window.__FBXL)go();else window.addEventListener("fbxready",go,{once:!0}),setTimeout(()=>{if(!window.__FBXL)res(null)},12000)}),GLBP=(url)=>new Promise((res)=>{try{dL.load(encodeURI(url),(g)=>{try{RLIMPORT(g.scene)}catch(e){console.warn('Character materials left unchanged',e)}res(g)},void 0,()=>res(null))}catch{res(null)}}),NPS={ready:!1,chars:[],anim:{},pastor:null},CSRC=[],SING={perf:null,perf0:null,k:-1,sw:14},DNF=["Breakdance Uprock Var 1","House Dancing 1","House Dancing","Samba Dancing","Silly Dancing","Swing Dancing","Thriller dance Part 3"],SGF=["Belly Dance","Salsa Dancing","Hip Hop Dancing","Dancing Twerk","Dancing","Shuffling","Breakdance Ready","Female Dance Pose"],WNF=["rp_nathan_animated_003_walking","Pastor","Start Walking","Strut Walking","Dismissing Gesture","Dismissing Gesture (1)","Jumping Down","Right Turn W_ Briefcase","Right Turn W_ Briefcase (1)","Shoved Reaction With Spin"],ACTL=["Dismissing Gesture","Dismissing Gesture (1)","Jumping Down","Right Turn W_ Briefcase","Right Turn W_ Briefcase (1)","Shoved Reaction With Spin"],HASM=(o)=>{let h=!1;o.traverse((m)=>{if(m.isSkinnedMesh)h=!0});return h},NRM=(n)=>String(n).toLowerCase().replace(/^mixamorig/,"").replace(/[^a-z0-9]/g,""),RT=(clip,root)=>{let mp={};root.traverse((o)=>{mp[NRM(o.name)]=o.name});let ts=[],tot=0,ok=0;clip.tracks.forEach((tr)=>{tot++;let i=tr.name.indexOf("."),node=tr.name.slice(0,i),prop=tr.name.slice(i),tn=mp[NRM(node)];if(tn!==void 0){let nt=tr.clone();nt.name=tn+prop,ts.push(nt),ok++}});return{clip:new clip.constructor(clip.name,clip.duration,ts),f:tot?ok/tot:0}},COMPAT=(clip,root)=>{let nm=new Set();root.traverse((q)=>nm.add(q.name));let tot=0,ok=0;clip.tracks.forEach((tr)=>{tot++;if(nm.has(tr.name.split(".")[0]))ok++});return tot?ok/tot:0},INPLACE=(c)=>{let ts=[];c.tracks.forEach((tr)=>{if(/\.position$/.test(tr.name)){if(!/hips|pelvis|root/i.test(tr.name))return;let nt=tr.clone(),vv=nt.values;for(let i=0;i+2<vv.length;i+=3)vv[i]=vv[0],vv[i+2]=vv[2];ts.push(nt)}else ts.push(tr)});return new c.constructor(c.name,c.duration,ts)},INC2=new Map(),INP=(c)=>{let r2=INC2.get(c.uuid);if(!r2)r2=INPLACE(c),INC2.set(c.uuid,r2);return r2},CLEAN=(c)=>new c.constructor(c.name,c.duration,c.tracks.filter((tr)=>!/\.position$/.test(tr.name)&&!/(^|[^a-z])hips[^.]*\.quaternion$/i.test(tr.name))),CLPS=(np,name)=>{let c=NPS.anim[name];return c&&COMPAT(c,np.f.o)>=0.6?c:null},CLP=(np,name)=>CLPS(np,name)||(np.ch.o.animations&&np.ch.o.animations[0]?INP(np.ch.o.animations[0]):null),NPPLAY=(np,name,op)=>{op=op||{};let c=op.strict?CLPS(np,name):CLP(np,name);if(!c)return 0;let a=np.mix.clipAction(c);a.reset(),a.setLoop(op.once?2200:2201,op.once?1:1/0),a.clampWhenFinished=!!op.once,a.timeScale=op.ts||1;if(np.cur&&np.cur!==a)a.crossFadeFrom(np.cur,0.35,!1);a.play(),np.cur=a;return c.duration||1},CNP=[],NPMK=(ci,h)=>{let ch=NPS.chars[ci%NPS.chars.length],f=FIT(ch.o,"h",h);return{ch,f,w:f.w,mix:new aY(f.o)}},SINGSONG=()=>{let P=SING.perf;if(!P||!P.length)return;let k=SING.k;if(P.length>1)while(k===SING.k)k=Math.floor(Math.random()*P.length);else k=0;SING.k=k,P.forEach((np,i)=>{np.w.visible=i===k});let np=P[k];np.w.position.y=0.6,np.gt=0.35,np.cur&&np.cur.reset().play()},NPU=(dt)=>{CNP.forEach((np)=>{if(np.type==="singer"&&!np.w.visible)return;np.mix.update(dt);if(np.f)LOCKROOT(np.f.o);if(np.type==="dance"){let p=np.w.position;np.w.rotation.y=ANG(np.w.rotation.y,Math.atan2(KX-p.x,KZ-p.z),dt*4)}else if(np.type==="singer"){np.gt=(np.gt||0)+dt;if(np.gt>0.4){np.gt=0;let b=BBX(np.w),dy=0.6-b.mn.y;if(dy>0.03)np.w.position.y+=Math.min(dy,2)}}}),SING.sw-=dt;if(SING.sw<=0)SING.sw=12+Math.random()*10,SINGSONG()},NPLOAD=Promise.all([Promise.all(WNF.map((n)=>FBXP("./walkingnpc/"+n+".fbx").then((o)=>o||(n==="Pastor"?FBXP("./walkingnpc/pastor.fbx"):null)).then((o)=>({n,o})))),Promise.all(DNF.map((n)=>FBXP("./crowddancingnpc/"+n+".fbx").then((o)=>({n,o})))),Promise.all(["dancing","excited"].map((n)=>GLBP("./crowddancingnpc/"+n+".glb").then((g)=>({n,g})))),Promise.all(SGF.map((n)=>FBXP("./singernpc/"+n+".fbx").then((o)=>({n,o}))))]).then(([wk,cd,cg,sg])=>{let reg=(n,o)=>{let c=o.animations&&o.animations[0];if(c){let k=INPLACE(c);k.name=n,NPS.anim[n]=k}};wk.forEach(({n,o})=>{if(!o)return;reg(n,o);if(HASM(o)){if(/pastor/i.test(n))NPS.pastor={n,o};NPS.chars.push({n,o})}});NPS.chars=NPS.chars.filter((q)=>!/pastor/i.test(q.n)||NPS.chars.length<2).slice(0,6);cd.forEach(({n,o})=>{if(!o)return;reg(n,o);if(HASM(o)&&o.animations&&o.animations[0])CSRC.push({n,o,clip:INPLACE(o.animations[0])})});cg.forEach(({n,g})=>{if(g&&g.scene&&g.animations&&g.animations[0])CSRC.push({n:"glb "+n,o:g.scene,clip:INPLACE(g.animations[0])})});SING.perf0=sg.filter(({o})=>o&&HASM(o)&&o.animations&&o.animations[0]);NPS.ready=NPS.chars.length>0,console.log("[NPC] walkers:",NPS.chars.map((q)=>q.n).join(", ")||"none","| crowd models:",CSRC.length,"| singer performers:",SING.perf0.map((q)=>q.n).join(", ")||"none")});
 NPLOAD.then(()=>{hU.forEach((e)=>{if(!e.sitting)NORMRF(e.group)});u.current&&u.current.forEach((x)=>NORMRF(x.group));});
 let LDTK=0,LOADDN=(id)=>{let dr=window.__dnraw;if(dr)Object.values(dr).forEach((q)=>{if(q.fb)B9.remove(q.fb.o)});window.__dnraw={};let tk=++LDTK,spec=id==="woman"?[["dance","./mainwomannpc/Swing Dancing.fbx"],["excited","./mainwomannpc/Excited.fbx"],["thriller","./mainwomannpc/Thriller Part 3.fbx"]]:[["dance","./mainmannpc/Dancing.fbx"],["excited","./mainmannpc/Excited.fbx"]];Promise.all(spec.map(([k,u])=>FBXP(u).then((o)=>[k,o]))).then((rs)=>{if(tk!==LDTK)return;let d={};rs.forEach(([k,o])=>{if(o&&o.animations&&o.animations[0])d[k]={o,clip:o.animations[0]}}),window.__dnraw=d})},DNCFG=(mode)=>{let raw=window.__dnraw&&window.__dnraw[mode];if(!raw)return null;let gm=G.current;if(gm){gm.userData.dn=gm.userData.dn||{};if(gm.userData.dn[mode]===void 0){let r2=RT(CLEAN(raw.clip),gm);gm.userData.dn[mode]=r2.f>=0.6?{clip:r2.clip,retarget:!0}:null}if(gm.userData.dn[mode])return gm.userData.dn[mode]}if(!raw.fb){let f=FIT(raw.o,"h",3.8);f.w.visible=!1,B9.add(f.w);let m=new aY(f.o);m.clipAction(INPLACE(raw.clip)).play(),raw.fb={o:f.w,m}}return raw.fb};
+/* MAIN WOMAN ASSET V1: use the owner's optimized GLB or source FBX for the playable woman. */
 let charRequest=0;
-window.__chooseChar=(id)=>{const token=++charRequest;window.__cur=id;window.__want=id;
-const clear=()=>{if(G.current)B9.remove(G.current);G.current=null;V.current=!1;_.current=null;D.current=[];for(const key in dE)delete dE[key];F.current=null;window.__dact=null;PL.mode="strut";window.__dance=null;if(window.__fbk)window.__fbk.forEach(c=>B9.remove(c));window.__fbk=null;};
-clear();if(window.__proceduralHero)B9.remove(window.__proceduralHero);k.current=null;IF();ok(X6.current);LOADDN(id);
-const paths=id==="woman"?["./models/npc_tara.glb","./mainwomannpc/woman.glb"]:id==="man"?["./mainmannpc/man.glb","./models/npc_malik.glb"]:id==="player"?["./mainmannpc/player_character.glb","./player_character.glb","./models/npc_malik.glb"]:["./mainmannpc/strut.glb","./assets_rigged/strut.glb","./models/npc_malik.glb"];
-const load=i=>{if(token!==charRequest||i>=paths.length)return;dL.load(paths[i],S=>{if(token!==charRequest)return;try{const model=S.scene;let meshes=0;model.traverse(o=>{if(o.isMesh&&o.geometry)meshes++});if(!meshes||!S.animations?.length){load(i+1);return;}const bounds=BBX(model),height=bounds.mx.y-bounds.mn.y;if(!Number.isFinite(height)||height<=.01){load(i+1);return;}clear();S.__f=!0;PLOK(S);if(window.__proceduralHero)B9.remove(window.__proceduralHero);k.current=null;}catch(e){console.warn("Character load failed",e);clear();IF();ok(X6.current);load(i+1);}},undefined,()=>load(i+1));};load(0);};window.__cur===void 0&&(window.__cur="strut");
+async function GABZMainWomanExists(url){
+ try{let r=await fetch(encodeURI(url),{method:"HEAD",cache:"no-cache",credentials:"same-origin"});if(r.status===405||r.status===501)return true;return r.ok&&!/text\/html/i.test(r.headers.get("content-type")||"")}
+ catch{return false}
+}
+function GABZMainWomanClips(model,original){
+ const clips=(original||[]).filter(c=>c&&c.tracks?.length&&Number.isFinite(c.duration)&&c.duration>0).map(c=>c.clone());
+ const named=(re)=>clips.find(c=>re.test(c.name.toLowerCase()));
+ const add=(c,name)=>{if(c&&!clips.some(x=>x.name.toLowerCase()===name)){let copy=c.clone();copy.name=name;clips.push(copy)}};
+ add(named(/idle|standing|breathing/),"idle");add(named(/walk|strut|locomotion/),"walk");add(named(/run|jog|sprint/),"run");
+ // Rigs with no movement clips get a conservative walking cycle from their own bind pose.
+ // Never try to bind unrelated characters' bone names to this asset.
+ let bones=[];model.traverse(o=>{if(o.isBone&&o.name)bones.push(o)});
+ let pick=(re)=>bones.find(b=>re.test(b.name.toLowerCase().replace(/[^a-z0-9]/g,"")));
+ let parts=[
+  [/(?:left|l)upleg$|leftthigh$|thighl$/i,.39,1],[/(?:right|r)upleg$|rightthigh$|thighr$/i,.39,-1],
+  [/leftleg$|leftshin$|leftcalf$|calfl$/i,.46,1],[/rightleg$|rightshin$|rightcalf$|calfr$/i,.46,-1],
+  [/leftarm$|leftupperarm$|upperarml$/i,.25,-1],[/rightarm$|rightupperarm$|upperarmr$/i,.25,1],
+  [/leftforearm$|leftlowerarm$|forearml$/i,.15,-1],[/rightforearm$|rightlowerarm$|forearmr$/i,.15,1]
+ ].map(([re,amp,sign],i)=>({bone:pick(re),amp,sign,i})).filter(x=>x.bone);
+ let hasLegs=parts.some(x=>x.i===0)&&parts.some(x=>x.i===1);
+ if(hasLegs){
+  model.updateMatrixWorld(true);
+  for(let name of ["idle","walk","run"]){if(clips.some(c=>c.name.toLowerCase()===name))continue;let duration=name==="idle"?1.6:name==="walk"?1.05:.7,ts=[0,duration*.25,duration*.5,duration*.75,duration],tracks=[];
+   for(let p of parts){let b=p.bone,axis=new l(1,0,0),worldQ=new q6();if(b.parent){b.parent.getWorldQuaternion(worldQ);axis.applyQuaternion(worldQ.invert()).normalize()}let rest=b.quaternion.clone(),values=[];let amplitude=name==="idle"?0:p.amp*(name==="run"?1.32:1);
+    for(let t of ts){let wave=Math.sin(t/duration*Math.PI*2)*p.sign;if(p.i===2||p.i===3)wave=Math.max(0,-wave);let rot=new q6().setFromAxisAngle(axis,wave*amplitude).multiply(rest);values.push(rot.x,rot.y,rot.z,rot.w)}
+    tracks.push(new Q7(b.name+".quaternion",ts,values));
+   }if(tracks.length)clips.push(new iQ(name,duration,tracks));
+  }
+ }
+ // For a model with one embedded clip, allow walking/running with that clip
+ // and freeze its first frame for idle rather than looping while standing still.
+ if(clips.length){let walk=named(/walk|strut|locomotion|run|jog/)||clips[0];add(walk,"walk");add(walk,"run");if(!clips.some(c=>c.name.toLowerCase()==="idle")){try{let hold=walk.tracks.map(t=>{let n=t.getValueSize(),v=Array.from(t.values.slice(0,n));return new t.constructor(t.name,[0,.7],v.concat(v))});clips.push(new iQ("idle",.7,hold))}catch{add(walk,"idle")}}}
+ return clips;
+}
+function GABZMainWomanWrap(model,animations){
+ model.updateMatrixWorld(true);let b=BBX(model),height=b.mx.y-b.mn.y;if(!Number.isFinite(height)||height<=.00001)return null;
+ let size=3.8/height,outer=new b1,fit=new b1;
+ // Preserve the original FBX unit conversion, rotations and materials inside a scaled parent.
+ let clips=GABZMainWomanClips(model,animations);
+ fit.add(model);fit.scale.setScalar(size);fit.position.set(-(b.mx.x+b.mn.x)*.5*size,-b.mn.y*size,-(b.mx.z+b.mn.z)*.5*size);outer.add(fit);outer.updateMatrixWorld(true);
+ return {scene:outer,animations:clips,__f:true,noTint:true};
+}
+window.__chooseChar=(id)=>{
+ const token=++charRequest;window.__cur=id;window.__want=id;
+ const clear=()=>{if(G.current)B9.remove(G.current);G.current=null;V.current=!1;_.current=null;D.current=[];for(const key in dE)delete dE[key];F.current=null;window.__dact=null;PL.mode="strut";window.__dance=null;if(window.__fbk)window.__fbk.forEach(c=>B9.remove(c));window.__fbk=null;};
+ clear();if(window.__proceduralHero)B9.remove(window.__proceduralHero);k.current=null;IF();ok(X6.current);LOADDN(id);
+ const fallback=id==="woman"?["./models/npc_tara.glb","./mainwomannpc/woman.glb"]:id==="man"?["./mainmannpc/man.glb","./models/npc_malik.glb"]:id==="player"?["./mainmannpc/player_character.glb","./player_character.glb","./models/npc_malik.glb"]:["./mainmannpc/strut.glb","./assets_rigged/strut.glb","./models/npc_malik.glb"];
+ const custom=id==="woman"?["./mainwoman.glb","./mainwoman.fbx","./mainwomannpc/mainwoman.glb","./mainwomannpc/mainwoman.fbx"]:[],paths=[...custom,...fallback];
+ window.__gabzWomanModel=null;
+ const load=async i=>{
+  if(token!==charRequest||i>=paths.length)return;const url=paths[i],dedicated=i<custom.length;
+  try{
+   if(dedicated&&!(await GABZMainWomanExists(url))){if(token===charRequest)load(i+1);return}
+   const S=await Promise.race([url.toLowerCase().endsWith(".fbx")?FBXP(url).then(o=>o?{scene:o,animations:o.animations||[]}:null):GLBP(url),new Promise(r=>setTimeout(()=>r(null),24000))]);
+   if(token!==charRequest)return;const model=S?.scene;if(!model){load(i+1);return}let meshes=0;model.traverse(o=>{if(o.isMesh&&o.geometry)meshes++});if(!meshes||(!dedicated&&!S.animations?.length)){load(i+1);return;}
+   const bounds=BBX(model),height=bounds.mx.y-bounds.mn.y;if(!Number.isFinite(height)||height<=.00001){load(i+1);return;}
+   const packet=dedicated?GABZMainWomanWrap(model,S.animations):S;if(!packet){load(i+1);return}clear();packet.__f=!0;PLOK(packet);
+   if(window.__proceduralHero)B9.remove(window.__proceduralHero);k.current=null;if(id==="woman")window.__gabzWomanModel={url,custom:dedicated,clips:packet.animations?.length||0};
+  }catch(e){if(token!==charRequest)return;console.warn("Character load failed",url,e);clear();IF();ok(X6.current);load(i+1)}
+ };
+ load(0);
+};window.__cur===void 0&&(window.__cur="strut");
 
 /* Vehicle geometry is self-contained; never replace all vehicles with one optional GLB. */
 let TOK=(x,y)=>{if(Math.abs(y+30)<12||Math.abs(y+160)<12||Math.abs(x+120)<12||Math.abs(x-140)<12)return!1;if(Math.abs(x)<18&&y>-106&&y<-26)return!1;if(Math.abs(y+96)<9&&x<0)return!1;if(Math.abs(y+102)<9&&x>35)return!1;if(Math.abs(x-71)<9&&y>-106&&y<-26)return!1;if(x>-8&&x<92&&y>-36&&y<66)return!1;if(x>-118&&x<-30&&y>-68&&y<-36)return!1;if(Math.abs(x-TVX)<14&&Math.abs(y-TVZ)<12)return!1;for(let T of I1){if(Math.abs(x-T.x)<T.hw+5&&Math.abs(y-T.z)<T.hd+5)return!1}return!0};for(let i=0;i<(window.__gabzQuality==="high"?1000:window.__gabzQuality==="low"?350:650);i++){let x=-135+U7(i+6000)*280,y=-172+U7(i+6700)*202;if(!TOK(x,y))continue;let tr=new r(new $8(0.25,0.38,3,7),_0(7029286));tr.position.set(x,1.5,y),tr.castShadow=!0,z.add(tr);let cn=new r(new d1(2.8+U7(i+9)*1.2,10,8),_0(5601848));cn.position.set(x,4.1,y),cn.scale.y=0.36,cn.castShadow=!0,z.add(cn),M1.push(cn),TREEPOS.push({x,z:y,a:tr,b:cn,w:0})}
