@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Gaborone Life</title>
 <style>html,body{margin:0;min-height:100%;background:#132f2b;color:#f2f4ef;font:16px/1.5 system-ui,sans-serif}body{display:grid;place-items:center;min-height:100vh}main{width:min(420px,85vw);text-align:center;padding:24px;border:1px solid #57756b;border-radius:18px;background:#1b3935}h1{font-size:27px;margin:0 0 12px}p{opacity:.94}a{display:inline-block;color:#a7d9e9;padding:7px 10px}button{background:#2d6c79;color:white;font:inherit;padding:9px 15px;border:0;border-radius:8px;cursor:pointer}.bar{height:5px;background:#45625b;border-radius:5px;overflow:hidden;margin:18px 0}.bar:before{content:"";display:block;width:35%;height:100%;background:#9ed6e0;animation:load 1.6s ease-in-out infinite alternate}@keyframes load{from{transform:translateX(-40%)}to{transform:translateX(220%)}}</style></head>
-<body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing buildings, characters and the new road network.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=voice14">Updated game</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
+<body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing buildings, characters and the new road network.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=seat15">Updated game</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="voice14-20261225",params=new URLSearchParams(location.search);
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="seat15-20261225",params=new URLSearchParams(location.search);
  const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the updated game."},9000);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
  try{
   const responsePromise=fetch("./game-base.html?v="+build,{cache:"no-cache",credentials:"same-origin",signal:controller.signal});
-  const requestScripts=Promise.all(["game-character-v4.js","game-environment-v1.js","game-roads-v1.js","game-stability-v1.js","game-startup-v2.js","game-city-details-v2.js","game-cbd-hill-v1.js","game-traffic-response-v1.js","game-main-woman-v1.js","game-main-woman-v2.js","game-wardrobe-v3.js","game-foot-contact.js","game-city-models-11.js","game-room-12.js","game-mobile-13.js","game-voice-14.js"].map(loadScript));
+  const requestScripts=Promise.all(["game-character-v4.js","game-environment-v1.js","game-roads-v1.js","game-stability-v1.js","game-startup-v2.js","game-city-details-v2.js","game-cbd-hill-v1.js","game-traffic-response-v1.js","game-main-woman-v1.js","game-main-woman-v2.js","game-wardrobe-v3.js","game-foot-contact.js","game-city-models-11.js","game-room-12.js","game-mobile-13.js","game-voice-14.js","game-seat-tree-15.js"].map(loadScript));
   const response=await responsePromise;
   if(!response.ok)throw Error("Game bundle not available (HTTP "+response.status+")");
   let updated=await response.text();
@@ -34,6 +34,7 @@
   if(!apply("gabzRoom12","GABZ ROOM 12"))throw Error("Room update unavailable");
   apply("gabzMobile13","gabz-mobile13");
   if(!apply("gabzVoice14","GABZ VOICE 14:"))throw Error("Voice update unavailable");
+  if(!apply("gabzSeatTree15","GABZ SEAT AND TREE 15:"))throw Error("Sitting and vegetation update unavailable");
   clearTimeout(timer);clearTimeout(slow);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{document.open();document.write(updated);document.close()}));
  }catch(error){clearTimeout(timer);clearTimeout(slow);progress.hidden=true;console.error("Gaborone Life loading",error);status.textContent="The game could not finish loading.";hint.textContent="Try lightweight graphics or open the updated game. Check your connection and reload if needed."}
