@@ -1,5 +1,6 @@
+import {sprint} from './live.js?v=8';
 import {terrainHeight as height,altitude,newFlight,resetFlight,stepFlight,airSteer,speedPadAt,turnStress,WIPEOUT_THRESHOLD,CLIFF_INTERVAL} from './physics.js';
-import {stageSpec,stageProgress,riderContact,bumpOutcome} from './race.js';
+import {stageSpec,stageProgress,riderContact,bumpOutcome} from './race.js?v=8';
 import {FIRST_ROAD,ROAD_HALF_WIDTH,nextRoadAt,makeCrossing,carX,vehicleHit} from './traffic.js';
 const $=id=>document.getElementById(id);
 const canvas=$('world');
@@ -287,7 +288,7 @@ function rock(o,s,y,z){let scale=o.size;shadow(o.x,s,scale*.9,scale*.75);ellipso
 function shrub(o,s,y,z){let scale=o.size;shadow(o.x,s,scale*.75,scale*.65);for(let i=0;i<5;i++){let a=o.seed+i*2.4,dx=Math.cos(a)*scale*.46,dz=Math.sin(a)*scale*.4,tip=[o.x+dx,y+scale*(.45+.12*Math.sin(i)),z+dz];limb([o.x,y+.02,z],tip,.028*scale,.014*scale,col.bark,4);ellipsoid(tip,[scale*.33,scale*.29,scale*.36],i%2?rgb('828451'):rgb('666d43'),a,rockMesh)}}
 function tree(o,s,y,z){let sz=o.size,x=o.x,seed=o.seed;shadow(x+sz*.35,s,sz*1.3,sz*.85,.9);let a=[x,y,z],b=[x+sz*.09,y+1.25*sz,z+sz*.05],c=[x-sz*.07,y+2.05*sz,z];limb(a,b,.17*sz,.105*sz,col.bark,7);limb(b,c,.105*sz,.06*sz,col.bark,6);for(let i=0;i<5;i++){let theta=seed+i*TAU/5,rr=sz*(.65+.17*Math.sin(i+seed)),tip=[x+Math.cos(theta)*rr,y+(2.02+.28*Math.cos(theta*1.4))*sz,z+Math.sin(theta)*rr];limb(i%2?b:c,tip,.067*sz,.025*sz,col.bark,5);ellipsoid([tip[0],tip[1]+.12*sz,tip[2]],[.68*sz,.33*sz,.55*sz],i%2?rgb('6d7948'):rgb('828453'),theta,rockMesh);if(i%2)ellipsoid([tip[0]+.2*sz,tip[1]+.25*sz,tip[2]],[.49*sz,.25*sz,.47*sz],rgb('93965b'),theta,rockMesh)}}
 function log(o,s,y,z){let a=[o.x-o.size,y+.18,z-.22],b=[o.x+o.size,y+.23,z+.22];shadow(o.x,s,o.size*1.15,.49);limb(a,b,.20,.15,col.bark,7);limb([o.x-.18,y+.26,z], [o.x+.38,y+.75,z+.27],.09,.045,col.bark,5);ellipsoid(a,[.12,.19,.19],rgb('c09661'),0,rockMesh)}
-function diamond(o,s,y,z,time){let a=time*2+o.seed,x=o.x,cy=y+.82+.15*Math.sin(time*3+o.seed),top=[x,cy+.34,z],bottom=[x,cy-.34,z],ring=[];for(let i=0;i<4;i++){let b=a+i*PI/2;ring.push([x+.25*Math.cos(b),cy,z+.25*Math.sin(b)])}for(let i=0;i<4;i++){let j=(i+1)%4;tri(top,ring[i],ring[j],i%2?rgb('ffe591'):rgb('ffb443'),1);tri(bottom,ring[j],ring[i],rgb('f2a32d'),1)}shadow(x,s,.25,.25,1.08)}
+function diamond(o,s,y,z,time){let a=time*2+o.seed,x=o.x,cy=y+.82+.15*Math.sin(time*3+o.seed),top=[x,cy+.34,z],bottom=[x,cy-.34,z],ring=[];for(let i=0;i<4;i++){let b=a+i*PI/2;ring.push([x+.25*Math.cos(b),cy,z+.25*Math.sin(b)])}for(let i=0;i<4;i++){let j=(i+1)%4;tri(top,ring[i],ring[j],o.royal?(i%2?rgb('86ccff'):rgb('4169ff')):i%2?rgb('ffe591'):rgb('ffb443'),1);tri(bottom,ring[j],ring[i],o.royal?rgb('142bdd'):rgb('f2a32d'),1)}shadow(x,s,.25,.25,1.08)}
 // Faceted floating turquoise energy crystal, with an overhead sparkle for distant visibility.
 function drawEnergyCrystal(o,s){
  const x=o.x,z=-s,y=ground(x,s),a=time*1.8+o.seed,cy=y+1.02+.16*Math.sin(time*3+o.seed);
@@ -313,21 +314,69 @@ try{best=+(localStorage.getItem('kgalagadi-best')||0);muted=localStorage.getItem
 let stageNumber=1,stage=stageSpec(1),stageStart=0,stageKOs=0,stagesCleared=0,totalKOs=0,bumpCooldown=0,lastKnockAt=-Infinity,stageHintShown=false;
 const playerColor=rgb('2b9390');
 const riderDefs=[{name:'NALEDI',color:rgb('d66a3c'),css:'#df7952',base:19.6},{name:'KAGO',color:rgb('e7c059'),css:'#efca65',base:18.5},{name:'LEBO',color:rgb('5077b8'),css:'#7699dc',base:17.1}];
-function obstacle(type,x,s,scenery=false){if(crossings.some(r=>Math.abs(r.s-s)<8))return;let size=type==='tree'?rand(.85,1.35):type==='shrub'?rand(.75,1.35):type==='rock'?rand(.65,1.22):type==='log'?rand(.95,1.55):1;let r=type==='tree'?.78:type==='shrub'?size*.62:type==='rock'?size*.73:type==='log'?size:0.65;obstacles.push({type,x,s,size,r,scenery,seed:rand(0,TAU),tint:rgb(Math.random()<.5?'89694f':'ae805c'),hit:false})}
+let nextRoyal=0;
+const creekX=d=>5*Math.sin(d*.043)+1.2*Math.sin(d*.091);
+const dry=d=>crossings.some(c=>Math.abs(c.s-d)<6)||pads.some(p=>d>p.start-1&&d<p.end+1&&Math.abs(creekX(d)-p.x)<6);
+function creek(){
+ const colors=['087caa','0598bb','16b9cc','35cee0','a5f5ff'].map(h=>rgb(h));
+ const point=(d,i)=>{
+  const s=d-travel,x=creekX(d)+i*(.93+.09*Math.sin(d*.16));
+  return [x,ground(x,s)+.115+.026*Math.sin(d*2+i+time*4),-s];
+ };
+ for(let d=Math.floor(travel)-7;d<travel+130;d++){
+  if(dry(d+.5))continue;
+  for(let i=-3;i<3;i++){
+   const a=point(d,i),b=point(d,i+1),c=point(d+1,i+1),e=point(d+1,i);
+   const shade=Math.floor(Math.abs(i+.5))+(Math.sin(d*.8+time*3+i)> .65?1:0);
+   tri(a,b,c,colors[shade],1);tri(a,c,e,colors[shade],1);
+   if(d<travel+45&&Math.sin(d*3.4+i*9+time*4)>.82){
+    const [x,y,z]=point(d+.4,i+.5);
+    tri([x-.26,y+.04,z],[x+.27,y+.04,z],[x,y+.05,z-.08],colors[4],1);
+   }
+  }
+  if(d%6===0&&d<travel+38&&!dry(d)){
+   const dir=Math.cos(d)>0?1:-1,x=creekX(d)+dir*1.55*Math.sin(time*1.7+d),s=d-travel;
+   const y=ground(x,s)+.19,z=-s,face=dir*Math.sign(Math.cos(time*1.7+d)||1);
+   const tail=x-face*.52,wag=z+.14*Math.sin(time*12+d);
+   ellipsoid([x,y,z],[.34,.14,.15],rgb('ffae39'));
+   tri([x-face*.2,y,z],[tail,y+.16,wag],[tail,y-.09,wag+.09],rgb('ff6028'),1);
+   ellipsoid([x+face*.18,y+.065,z+.105],[.04,.04,.04],rgb('122142'));
+  }
+ }
+}
+let courseSeed=1;
+function randomCourse(){
+ courseSeed=(Math.imul(1664525,courseSeed)+1013904223)>>>0;
+ return courseSeed/4294967296;
+}
+const courseRange=(a,b)=>a+(b-a)*randomCourse();
+function obstacle(type,x,s,scenery=false){if(crossings.some(r=>Math.abs(r.s-s)<8))return;let size=type==='tree'?courseRange(.85,1.35):type==='shrub'?courseRange(.75,1.35):type==='rock'?courseRange(.65,1.22):type==='log'?courseRange(.95,1.55):1;let r=type==='tree'?.78:type==='shrub'?size*.62:type==='rock'?size*.73:type==='log'?size:0.65;obstacles.push({type,x,s,size,r,scenery,seed:courseRange(0,TAU),tint:rgb(randomCourse()<.5?'89694f':'ae805c'),hit:false})}
 function buildAhead(){
  while(nextRoad<travel+240){crossings.push(makeCrossing(nextRoad,roadIndex));nextRoad=nextRoadAt(nextRoad,roadIndex++);}
  while(crossings.length&&crossings[0].s<travel-45)crossings.shift();
- while(nextPad<travel+230){
-  const x=nextPad===28?0:rand(-9,9);
+ while(nextPad<travel+230){courseSeed=Math.floor(nextPad*1000)+317;
+  const x=nextPad===28?0:courseRange(-9,9);
   pads.push({x,width:2.8,start:nextPad,end:nextPad+23});
   nextPad+=CLIFF_INTERVAL;
  }
  for(let i=pads.length-1;i>=0;i--)if(pads[i].end<travel-40)pads.splice(i,1);
- while(nextRow<travel+212){let difficulty=clamp(travel/1600+(stageNumber-1)*.11,0,1),safe=rand(-13,13),count=1+Math.floor(rand(0,2.7+difficulty*1.6));let used=[];for(let i=0;i<count;i++){let x=rand(-16,16);if(Math.abs(x-safe)<3.1||used.some(q=>Math.abs(q-x)<3)||pads.some(p=>nextRow>p.start-3&&nextRow<p.end+4&&Math.abs(x-p.x)<p.width+2))continue;used.push(x);let r=Math.random(),type=r<.34?'shrub':r<.57?'rock':r<.78?'tree':'log';obstacle(type,x,nextRow+rand(-2,2))}
+ while(nextRow<travel+212){courseSeed=Math.floor(nextRow*1000)+317;let difficulty=clamp(nextRow/1300,0,1),safe=courseRange(-13,13),count=1+Math.floor(courseRange(0,2.7+difficulty*1.6));let used=[];for(let i=0;i<count;i++){let x=courseRange(-16,16);if(Math.abs(x-safe)<3.1||used.some(q=>Math.abs(q-x)<3)||pads.some(p=>nextRow>p.start-3&&nextRow<p.end+4&&Math.abs(x-p.x)<p.width+2))continue;used.push(x);let r=randomCourse(),type=r<.34?'shrub':r<.57?'rock':r<.78?'tree':'log';obstacle(type,x,nextRow+courseRange(-2,2))}
  // A visible winding line of usable collectibles, never hidden inside the same row.
- if(Math.random()<.84){for(let j=0;j<3+Math.random()*2;j++)obstacle('gem',safe+Math.sin(j*.6)*.65,nextRow+4+j*2.8)}
- nextRow+=rand(18,27)-difficulty*5}
- while(nextScenery<travel+240){let side=Math.random()<.5?-1:1;obstacle(Math.random()<.36?'tree':Math.random()<.75?'shrub':'rock',side*rand(21,55),nextScenery,true);nextScenery+=rand(5,12)}
+ if(randomCourse()<.84){for(let j=0;j<3+randomCourse()*2;j++)obstacle('gem',safe+Math.sin(j*.6)*.65,nextRow+4+j*2.8)}
+ nextRow+=courseRange(18,27)-difficulty*5}
+ while(nextScenery<travel+240){courseSeed=Math.floor(nextScenery*1000)+317;let side=randomCourse()<.5?-1:1;obstacle(randomCourse()<.36?'tree':randomCourse()<.75?'shrub':'rock',side*courseRange(21,55),nextScenery,true);nextScenery+=courseRange(5,12)}
+
+ if(stageNumber===3){
+  while(nextRoyal<travel+160){
+   const d=nextRoyal;nextRoyal+=11;
+   if(!dry(d)&&!dry(d-1)&&!dry(d+1))
+    obstacles.push({type:'gem',royal:true,x:creekX(d),s:d,size:1,r:.65,seed:d,hit:false});
+  }
+  for(let i=obstacles.length-1;i>=0;i--){
+   const o=obstacles[i];
+   if(o.type!=='gem'&&Math.abs(o.x-creekX(o.s))<3.5&&!dry(o.s))obstacles.splice(i,1);
+  }
+ }
 }
 // Find an edge crystal with enough approach distance to reach it.
 // Prefer hazard-adjacent spots and cliff approaches; avoid the hazards themselves.
@@ -409,7 +458,7 @@ function clearStage(){
 }
 function continueStage(){
  if(mode!=='stage')return;
- energyCrystal=null;crystalRetryAt=0;resetFlight(flight);stripTime=turnLoad=wipeoutTime=stripLock=boostDust=0;onStrip=false;stageNumber++;stage=stageSpec(stageNumber);stageStart=travel;stageKOs=0;stageHintShown=false;
+ energyCrystal=null;crystalRetryAt=0;resetFlight(flight);stripTime=turnLoad=wipeoutTime=stripLock=boostDust=0;onStrip=false;stageNumber++;nextRoyal=Math.ceil(travel)+10;for(let i=obstacles.length-1;i>=0;i--)if(obstacles[i].royal)obstacles.splice(i,1);stage=stageSpec(stageNumber);stageStart=travel;stageKOs=0;stageHintShown=false;
  bumpCooldown=0;lastKnockAt=-Infinity;inv=jump=vy=lean=steer=flash=0;rank=4;speed=0;boosting=false;px=clamp(px,-13,13);
  keys.clear();updateButtons();particles.length=0;
  // A clean starting zone prevents newly spawned riders from landing inside a prop.
@@ -605,7 +654,7 @@ function simulate(dt){
     }
   }
  }
- for(let o of obstacles){if(o.hit||o.scenery||wipeoutTime>0)continue;let dz=o.s-travel,dx=Math.abs(o.x-px);if(o.s>=old-.65&&dz<=.95&&dz>=-1.5){if(o.type==='gem'&&dx<1.0&&jump<1.3){o.hit=true;coins++;score+=75;boost=Math.min(100,boost+12);soundEffect(680+coins%4*90,.11);if(coins%5===0){message('+'+75+' • BOOST CHARGED!');percussion(false)}}
+ for(let o of obstacles){if(o.hit||o.scenery||wipeoutTime>0)continue;let dz=o.s-travel,dx=Math.abs(o.x-px);if(o.s>=old-.65&&dz<=.95&&dz>=-1.5){if(o.type==='gem'&&dx<1.0&&jump<1.3){o.hit=true;coins++;score+=o.royal?200:75;boost=Math.min(100,boost+12);soundEffect(680+coins%4*90,.11);if(o.royal)message('ROYAL +200',.55);else if(coins%5===0){message('+'+75+' • BOOST CHARGED!');percussion(false)}}
  else if(o.type!=='gem'&&dx<o.r+.34&&(jump<(o.type==='tree'?2.45:o.type==='log'?.75:o.type==='rock'?.78:.68))&&inv<=0){o.hit=true;let damage={tree:40,rock:29,shrub:16,log:24}[o.type];health=Math.max(0,health-damage);speed*=.48;inv=1.15;flash=.72;dust(px,0,0,12);message(o.type==='tree'?'TREE COLLISION!':o.type==='rock'?'ROCK STRIKE!':o.type==='log'?'WATCH THE LOGS!':'SHRUB HIT!');soundEffect(85,.22,'triangle');if(health<=0){finish();return}}
  else if(o.type!=='gem'&&dz<0&&dx>=o.r+.35&&dx<o.r+1.55){o.hit=true;score+=35;boost=Math.min(100,boost+3);message('NEAR MISS! +35',.72);}
  }}
@@ -677,6 +726,7 @@ function draw(dt){
  gl.useProgram(groundProg);gl.uniformMatrix4fv(gu.vp,false,vp);gl.uniform1f(gu.travel,travel);gl.uniform1f(gu.base,base);gl.uniform3fv(gu.eye,eye);
  gl.bindBuffer(gl.ARRAY_BUFFER,gv);gl.enableVertexAttribArray(ga);gl.vertexAttribPointer(ga,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gi);gl.drawElements(gl.TRIANGLES,terrainI.length,gl.UNSIGNED_SHORT,0);gl.disableVertexAttribArray(ga);
  bi=0;
+ if(stageNumber===3)creek();
  for(const crossing of crossings){
    const s=crossing.s-travel;if(s>-12&&s<139){
     roadSurface(crossing);
@@ -698,12 +748,18 @@ function draw(dt){
   else{rider(r.x,s,r.flight.height,r.lean,r.color);if(s>-.5&&s<42&&mode!=='menu')rivalMarker(r.x,s,r.color,r.flight.height)}
  }}
 
+ onlineRace.draw(dt,(x,s,y,t)=>{
+  const cyan=rgb('00ffec');
+  if(Math.abs(x-px)>1||Math.abs(s)>1.4)rider(x,s,y,t,cyan);
+  rivalMarker(x,s,cyan,y+.35);
+ });
  if(wipeoutTime>0)fallenRider({x:px,crashDir:wipeoutDir,color:playerColor},0);else if(inv<=0||Math.floor(time*16)%3!==0)rider(px,0,jump,lean,playerColor,true);
  for(let p of particles){let frac=1-p.age/p.life;let size=p.size*(1+p.age*1.8)*Math.sqrt(Math.max(.04,frac));ellipsoid([p.x,ground(p.x,p.s)+p.h,-p.s],[size,.045+size*.55,size*.90],col.dust,0,rockMesh,3+frac*(p.power>1.5?.75:.48))}
  gl.useProgram(objectProg);gl.uniformMatrix4fv(ou.vp,false,vp);gl.uniform3fv(ou.eye,eye);gl.bindBuffer(gl.ARRAY_BUFFER,ob);gl.bufferData(gl.ARRAY_BUFFER,batch.subarray(0,bi),gl.DYNAMIC_DRAW);
  for(let i=0;i<4;i++){gl.enableVertexAttribArray(og[i]);gl.vertexAttribPointer(og[i],i===3?1:3,gl.FLOAT,false,40,i===3?36:i*12)}
  gl.drawArrays(gl.TRIANGLES,0,bi/10);for(let a of og)gl.disableVertexAttribArray(a);
 }
-function loop(now){let raw=Math.max(0,(now-clock)/1000),dt=Math.min(.18,raw);clock=now;if(raw>.05)slowFrames++;else slowFrames=Math.max(0,slowFrames-1);if(slowFrames>22&&quality>.57){quality*=.84;slowFrames=0;resize()}time+=dt;let remain=dt;while(remain>0){let step=Math.min(.035,remain);simulate(step);remain-=step}hud();if(noticeUntil&&time>noticeUntil){$('notify').style.opacity=0;noticeUntil=0}$('flash').style.opacity=flash;draw(dt);requestAnimationFrame(loop)}
+function loop(now){let raw=Math.max(0,(now-clock)/1000),dt=Math.min(.18,raw);clock=now;if(raw>.05)slowFrames++;else slowFrames=Math.max(0,slowFrames-1);if(slowFrames>22&&quality>.57){quality*=.84;slowFrames=0;resize()}time+=dt;let remain=dt;while(remain>0){let step=Math.min(.035,remain);simulate(step);remain-=step}onlineRace.tick(mode==='run',travel,{x:px,y:jump,v:speed,tilt:lean});hud();if(noticeUntil&&time>noticeUntil){$('notify').style.opacity=0;noticeUntil=0}$('flash').style.opacity=flash;draw(dt);requestAnimationFrame(loop)}
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();$('error').hidden=false;$('error').querySelector('p').textContent='The graphics context was interrupted. Reload this page to continue.'});
+const onlineRace=sprint(document.querySelector('.region'),message);
 setup();requestAnimationFrame(loop);

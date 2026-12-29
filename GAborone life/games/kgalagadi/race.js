@@ -2,7 +2,7 @@
 const stages=[
  {name:'Red Dunes',distance:180,knockouts:1},
  {name:'Camelthorn Run',distance:280,knockouts:2},
- {name:'Dune Ridge',distance:400,knockouts:3},
+ {name:'Royal Creek',distance:400,knockouts:3},
  {name:'Sandstorm Sprint',distance:520,knockouts:3},
  {name:'Kgalagadi Crown',distance:650,knockouts:3}
 ];
