@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mhele (Morabaraba) — Gemstone Edition</title>
+  <!-- Load Tailwind CSS for clean responsive layout and UI controls -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Global aesthetic matching textured off-white paper */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f6f4ef;
+      background-image:
+        radial-gradient(rgba(180, 170, 150, 0.18) 1px, transparent 0),
+        radial-gradient(rgba(160, 150, 130, 0.12) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: #2b2623;
+      min-height: 100vh;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Tactile paper card styling */
+    .paper-card {
+      background: rgba(255, 253, 248, 0.92);
+      border: 2px solid #e6dfd3;
+      box-shadow: 0 8px 24px rgba(82, 62, 48, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Stylish game buttons with subtle depth */
+    .game-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .game-btn:hover {
+      transform: translateY(-1px);
+    }
+    .game-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Responsive canvas container preserving square aspect ratio */
+    .board-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      border-radius: 1rem;
+      touch-action: none;
+    }
+
+    /* Gemstone indicator badges */
+    .gem-badge {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25), inset 0 2px 3px rgba(255,255,255,0.65);
+    }
+    .gem-ruby {
+      background: radial-gradient(circle at 32% 30%, #ff859d 0%, #e11d48 45%, #881337 100%);
+      border: 1.5px solid #9f1239;
+    }
+    .gem-sapphire {
+      background: radial-gradient(circle at 32% 30%, #93c5fd 0%, #2563eb 45%, #1e3a8a 100%);
+      border: 1.5px solid #1d4ed8;
+    }
+
+    /* Subtle pulse for active turn status */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+    }
+    .turn-active-ruby {
+      border-color: #e11d48;
+      animation: softPulse 2s infinite;
+    }
+    @keyframes softPulseBlue {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+    }
+    .turn-active-sapphire {
+      border-color: #2563eb;
+      animation: softPulseBlue 2s infinite;
+    }
+
+    /* Modal fade transition */
+    .modal-backdrop {
+      background: rgba(36, 28, 22, 0.5);
+      backdrop-filter: blur(3px);
+    }
+  </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.86.0/dist/umd/supabase.js"></script>
+<style>
+body{background:radial-gradient(ellipse at top,#23536a,#0c2037 74%);justify-content:flex-start!important}
+.paper-card{box-shadow:0 8px 28px #00182925}
+.board-wrapper{max-width:min(600px,65svh);box-shadow:0 0 0 3px #bc9155,0 6px 0 #75522e,0 12px 20px #42281433;border-radius:18px;margin-bottom:12px}
+#tray,#online,#roomBar button{background:#123951;color:white;border-radius:12px;font-weight:700;font-size:13px;padding:10px}
+#tray{touch-action:none;user-select:none;display:flex;gap:10px;align-items:center;padding:9px 22px;cursor:grab}
+#tray:disabled{background:#536678}
+#roomBar{color:white;text-align:center;font-size:13px}
+#roomBar button{background:#fff;color:#123951;margin:2px}
+[hidden]{display:none!important}
+header button{min-height:40px}
+@media(max-width:700px){
+body{padding:7px!important}body>div,main{gap:9px!important}
+header{padding:6px!important;gap:4px!important;justify-content:center!important}
+header p,header svg,header>div:first-child>div:first-child{display:none}
+header>div:last-child{gap:3px;justify-content:center}
+header button{padding:5px!important;font-size:12px!important}
+#statusBanner{font-size:13px;padding:5px}
+aside{display:grid!important;grid-template-columns:1fr 1fr;gap:5px!important}
+aside>div:first-child{display:none}
+aside>div{padding:6px!important}
+aside>div>div:first-child>span{display:none}
+aside .grid{gap:2px}aside .grid>div{padding:1px}aside .grid>div>div:first-child{font-size:9px}
+.board-wrapper{max-width:min(100%,58svh)}
+}
+</style></head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+
+  <!-- Main App Container -->
+  <div class="w-full max-w-5xl flex flex-col gap-4">
+
+    <!-- Header Bar -->
+    <header class="paper-card rounded-2xl px-4 py-3 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center shadow-inner">
+          <svg viewBox="0 0 40 40" class="w-7 h-7" aria-hidden="true">
+            <rect x="4" y="4" width="32" height="32" fill="none" stroke="#d63031" stroke-width="2.5" rx="2"/>
+            <rect x="11" y="11" width="18" height="18" fill="none" stroke="#d63031" stroke-width="2.2" rx="1"/>
+            <line x1="20" y1="4" x2="20" y2="11" stroke="#d63031" stroke-width="2"/>
+            <line x1="20" y1="29" x2="20" y2="36" stroke="#d63031" stroke-width="2"/>
+            <line x1="4" y1="20" x2="11" y2="20" stroke="#d63031" stroke-width="2"/>
+            <line x1="29" y1="20" x2="36" y2="20" stroke="#d63031" stroke-width="2"/>
+            <line x1="4" y1="4" x2="11" y2="11" stroke="#d63031" stroke-width="2"/>
+            <line x1="36" y1="4" x2="29" y2="11" stroke="#d63031" stroke-width="2"/>
+            <line x1="4" y1="36" x2="11" y2="29" stroke="#d63031" stroke-width="2"/>
+            <line x1="36" y1="36" x2="29" y2="29" stroke="#d63031" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-stone-800 leading-tight"><a href="../index.html" style="font-size:13px;color:#226287">‹ Games</a>　Mhele <span class="text-rose-600 font-semibold text-base sm:text-lg">(Morabaraba)</span></h1>
+          <p class="text-xs sm:text-sm text-stone-500">Ruby vs. Sapphire</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-stone-200/80 p-1 border border-stone-300/60" role="group" aria-label="Game Mode">
+          <button id="modeAiBtn" class="game-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-stone-800 shadow-sm">
+            vs. AI
+          </button>
+          <button id="modePvpBtn" class="game-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900">
+            2-Player
+          </button>
+        </div>
+
+        <button id="online">Online</button><button id="soundToggleBtn" class="game-btn px-3 py-2 rounded-xl paper-card text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Toggle Sound">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline">Sound</span>
+        </button>
+
+        <button id="rulesBtn" class="game-btn px-3 py-2 rounded-xl paper-card text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold">
+          Rules
+        </button>
+
+        <button id="restartBtn" class="game-btn px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold shadow-sm border border-rose-700">
+          Restart
+        </button>
+      </div>
+    </header><div id="roomBar" hidden><span id="net"></span> <button id="invite">Copy invite</button><button id="retry" hidden>Retry</button><button id="exitRoom">Leave</button></div>
+
+    <!-- Main Content Grid: Canvas + Side Status Panel -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Game Board Column -->
+      <section class="lg:col-span-8 paper-card rounded-3xl p-2 sm:p-4 flex flex-col items-center justify-center relative">
+        <div class="board-wrapper">
+          <canvas id="mheleCanvas" aria-label="Mhele game board"></canvas>
+        </div>
+        <button id="tray"></button><!-- Inline helper message beneath canvas -->
+        <div id="statusBanner" class="mt-2 w-full max-w-md text-center px-4 py-2 rounded-xl bg-stone-100/90 border border-stone-200 text-sm font-medium text-stone-700 min-h-[40px] flex items-center justify-center">
+          Ruby's turn — Place a gemstone on any intersection.
+        </div>
+      </section>
+
+      <!-- Side Dashboard Panel -->
+      <aside class="lg:col-span-4 flex flex-col gap-3">
+
+        <!-- Current Turn & Phase Card -->
+        <div class="paper-card rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Current Turn</span>
+            <span id="phaseBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+              Placing
+            </span>
+          </div>
+          <div id="turnCard" class="flex items-center gap-3 p-3 rounded-xl bg-white border-2 turn-active-ruby transition-colors">
+            <span id="turnGemIcon" class="gem-badge gem-ruby w-7 h-7 flex-shrink-0"></span>
+            <div>
+              <div id="turnPlayerText" class="font-display text-lg font-bold text-stone-800 leading-tight">Ruby (Player 1)</div>
+              <div id="turnSubText" class="text-xs text-stone-500">Tap an empty intersection to place</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player 1 (Ruby) Stats -->
+        <div id="p1Card" class="paper-card rounded-2xl p-4 border-l-4 border-l-rose-600 transition-opacity">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="gem-badge gem-ruby"></span>
+              <span class="font-display font-bold text-stone-800">Ruby Red</span>
+            </div>
+            <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">Player 1</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200/80">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">In Hand</div>
+              <div id="p1Hand" class="font-display text-xl font-bold text-rose-600">12</div>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200/80">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">On Board</div>
+              <div id="p1Board" class="font-display text-xl font-bold text-stone-800">0</div>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200/80">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">Captured</div>
+              <div id="p1Captured" class="font-display text-xl font-bold text-blue-600">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player 2 (Sapphire) Stats -->
+        <div id="p2Card" class="paper-card rounded-2xl p-4 border-l-4 border-l-blue-600 transition-opacity">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="gem-badge gem-sapphire"></span>
+              <span id="p2Name" class="font-display font-bold text-stone-800">Sapphire AI</span>
+            </div>
+            <span id="p2Badge" class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">Computer</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200/80">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">In Hand</div>
+              <div id="p2Hand" class="font-display text-xl font-bold text-blue-600">12</div>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200/80">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">On Board</div>
+              <div id="p2Board" class="font-display text-xl font-bold text-stone-800">0</div>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200/80">
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">Captured</div>
+              <div id="p2Captured" class="font-display text-xl font-bold text-rose-600">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Legend -->
+        <div class="paper-card rounded-2xl p-3.5 text-xs text-stone-600 leading-relaxed">
+          <div class="font-bold text-stone-700 mb-1">Quick Guide:</div>
+          <ul class="space-y-1 list-disc list-inside">
+            <li>Align <strong>3 in a row</strong> along any line to form a <strong>Mill</strong> and capture an opponent's gem.</li>
+            <li>Gems inside an active Mill are <strong>protected</strong> (unless all opponent gems are in mills).</li>
+            <li>At <strong>3 gems</strong> left, your gems can <strong>fly</strong> to any empty intersection!</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="paper-card rounded-3xl max-w-lg w-full p-6 max-h-[85vh] overflow-y-auto shadow-2xl border-2 border-stone-300">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="rulesTitle" class="font-display text-2xl font-bold text-stone-800">How to Play Mhele</h2>
+        <button id="closeRulesBtn" class="game-btn w-9 h-9 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="space-y-3 text-sm text-stone-700 leading-relaxed">
+        <p><strong>Mhele</strong> (also known as <em>Morabaraba</em> or <em>Twelve Men's Morris</em>) is a classic Southern African strategy game played on 24 intersections formed by three concentric squares, corner diagonals, and midpoint lines.</p>
+        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3">
+          <h3 class="font-bold text-rose-900 mb-1">1. Placing Phase</h3>
+          <p>Players alternate placing their 12 gemstones (Ruby Red vs. Sapphire Blue) onto any empty intersection.</p>
+        </div>
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3">
+          <h3 class="font-bold text-amber-900 mb-1">2. Forming a Mill & Capturing</h3>
+          <p>Creating a straight line of <strong>3 of your own gemstones</strong> along any marked line forms a <strong>Mill</strong>. You immediately remove one opponent gemstone. You cannot capture a gemstone that is part of an opponent's active mill <em>unless</em> all of their pieces on the board are inside mills.</p>
+        </div>
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3">
+          <h3 class="font-bold text-blue-900 mb-1">3. Moving & Flying</h3>
+          <p>Once all 24 gemstones are placed, players slide one gemstone along a connecting line to an adjacent empty intersection. When a player is reduced to <strong>exactly 3 gemstones</strong>, their pieces can <strong>fly</strong> to any empty intersection on the board!</p>
+        </div>
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3">
+          <h3 class="font-bold text-emerald-900 mb-1">4. Winning</h3>
+          <p>You win by reducing your opponent to <strong>2 gemstones</strong> or blocking them so they have no legal moves left.</p>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button id="gotItRulesBtn" class="game-btn px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <div class="paper-card rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-stone-300">
+      <div id="winGemDisplay" class="w-16 h-16 mx-auto mb-3 rounded-full flex items-center justify-center bg-stone-100 border border-stone-200">
+        <span id="winGemIcon" class="gem-badge gem-ruby w-10 h-10"></span>
+      </div>
+      <h2 id="winTitle" class="font-display text-3xl font-bold text-stone-800 mb-1">Ruby Wins!</h2>
+      <p id="winReason" class="text-sm text-stone-600 mb-5">Opponent has fewer than 3 gemstones left.</p>
+      <button id="playAgainBtn" class="game-btn w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display text-lg font-bold shadow-md">
+        Play Again
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     *  MHELE (MORABARABA / TWELVE MEN'S MORRIS) — COMPLETE SINGLE-FILE ENGINE
+     *  Aesthetic: Hand-drawn red crayon board on textured paper + faceted gems
+     * =========================================================================
+     */
+
+    // --- 1. AUDIO ENGINE (Procedural Web Audio API, no external files) ---
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) ctx = new AudioContext();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration, type = 'sine', gainVal = 0.12, endFreq = null, delay = 0) {
+        if (muted) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        isMuted: () => muted,
+        toggleMute: () => { muted = !muted; return muted; },
+        place: () => {
+          // Crisp crystalline tap
+          playTone(620, 0.11, 'triangle', 0.16, 480);
+          playTone(1240, 0.08, 'sine', 0.08, 900, 0.01);
+        },
+        slide: () => {
+          // Soft stone slide
+          playTone(300, 0.12, 'sine', 0.1, 520);
+        },
+        mill: () => {
+          // Celebratory crystalline chord chime
+          playTone(523.25, 0.35, 'triangle', 0.12, null, 0);
+          playTone(659.25, 0.35, 'triangle', 0.12, null, 0.08);
+          playTone(783.99, 0.45, 'triangle', 0.14, null, 0.16);
+          playTone(1046.50, 0.55, 'sine', 0.1, null, 0.24);
+        },
+        capture: () => {
+          // Descending shimmer
+          playTone(460, 0.18, 'sawtooth', 0.07, 140);
+          playTone(220, 0.22, 'triangle', 0.12, 95, 0.05);
+        },
+        select: () => {
+          playTone(740, 0.07, 'sine', 0.07);
+        },
+        error: () => {
+          playTone(180, 0.15, 'square', 0.05, 140);
+        },
+        win: () => {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((n, i) => playTone(n, 0.5, 'triangle', 0.12, null, i * 0.11));
+        }
+      };
+    })();
+
+    // --- 2. BOARD TOPOLOGY (24 intersections, normalized 0..1 coordinates) ---
+    // Indices 0-7: Outer square (clockwise from top-left)
+    // Indices 8-15: Middle square (clockwise from top-left)
+    // Indices 16-23: Inner square (clockwise from top-left)
+    const BASE_NODES = [
+      // Outer (0..7)
+      { x: 0.10, y: 0.10 }, { x: 0.50, y: 0.10 }, { x: 0.90, y: 0.10 },
+      { x: 0.90, y: 0.50 }, { x: 0.90, y: 0.90 }, { x: 0.50, y: 0.90 },
+      { x: 0.10, y: 0.90 }, { x: 0.10, y: 0.50 },
+      // Middle (8..15)
+      { x: 0.24, y: 0.24 }, { x: 0.50, y: 0.24 }, { x: 0.76, y: 0.24 },
+      { x: 0.76, y: 0.50 }, { x: 0.76, y: 0.76 }, { x: 0.50, y: 0.76 },
+      { x: 0.24, y: 0.76 }, { x: 0.24, y: 0.50 },
+      // Inner (16..23)
+      { x: 0.38, y: 0.38 }, { x: 0.50, y: 0.38 }, { x: 0.62, y: 0.38 },
+      { x: 0.62, y: 0.50 }, { x: 0.62, y: 0.62 }, { x: 0.50, y: 0.62 },
+      { x: 0.38, y: 0.62 }, { x: 0.38, y: 0.50 }
+    ];
+
+    // All connecting line segments (edges) for drawing and adjacency
+    const EDGES = [
+      // Outer square
+      [0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],
+      // Middle square
+      [8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,8],
+      // Inner square
+      [16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,16],
+      // Midpoint cross lines
+      [1,9],[9,17], [3,11],[11,19], [5,13],[13,21], [7,15],[15,23],
+      // Corner diagonals
+      [0,8],[8,16], [2,10],[10,18], [4,12],[12,20], [6,14],[14,22]
+    ];
+
+    // Precompute adjacency list for fast move checks
+    const ADJ = Array.from({ length: 24 }, () => []);
+    for (const [a, b] of EDGES) {
+      ADJ[a].push(b);
+      ADJ[b].push(a);
+    }
+
+    // All 20 possible Mills (3 in a row along any marked line)
+    const MILLS = [
+      // Outer sides
+      [0,1,2], [2,3,4], [4,5,6], [6,7,0],
+      // Middle sides
+      [8,9,10], [10,11,12], [12,13,14], [14,15,8],
+      // Inner sides
+      [16,17,18], [18,19,20], [20,21,22], [22,23,16],
+      // Midpoint lines
+      [1,9,17], [3,11,19], [5,13,21], [7,15,23],
+      // Diagonal corner lines (unique to Morabaraba / Mhele!)
+      [0,8,16], [2,10,18], [4,12,20], [6,14,22]
+    ];
+
+    // Precompute which mills include each node index
+    const NODE_MILLS = Array.from({ length: 24 }, () => []);
+    for (const mill of MILLS) {
+      for (const idx of mill) NODE_MILLS[idx].push(mill);
+    }
+
+    // --- 3. GAME STATE ---
+    let state = {};
+    let gameMode = 'ai'; // 'ai' or 'pvp'
+    let aiTimeout = null;
+    let hoveredNode = -1;
+    let particles = [];
+    let animFrameId = null;
+
+    // Seeded pseudo-random for consistent hand-drawn crayon texture
+    const paperGrainCanvas = document.createElement('canvas');
+    const boardTextureCanvas = document.createElement('canvas');
+    let canvasSize = 600;
+    let dpr = 1;
+
+    function resetGame() {drag=flight=null;
+      if (aiTimeout) {
+        clearTimeout(aiTimeout);
+        aiTimeout = null;
+      }
+      state = {
+        board: Array(24).fill(0), // 0 = empty, 1 = Ruby (P1), 2 = Sapphire (P2)
+        currentPlayer: 1,
+        inHand: { 1: 12, 2: 12 },
+        captured: { 1: 0, 2: 0 }, // How many opponent pieces this player captured
+        phase: 'placing',         // 'placing' | 'moving' | 'flying' | 'capture' | 'gameover'
+        selectedNode: -1,
+        activeMillLines: [],      // Highlighted newly formed mill(s)
+        validTargets: [],         // Valid destinations or capture targets
+        lastMove: null,
+        winner: 0,
+        winReason: ''
+      };
+      particles = [];
+      hideWinModal();
+      updateUI();
+      updateStatusBanner("Ruby's turn — Place a gemstone on any intersection.");
+    }
+
+    // --- 4. RULE HELPERS ---
+    function countOnBoard(player, board = state.board) {
+      let count = 0;
+      for (let i = 0; i < 24; i++) if (board[i] === player) count++;
+      return count;
+    }
+
+    function isNodeInMill(idx, player, board = state.board) {
+      if (board[idx] !== player) return false;
+      for (const mill of NODE_MILLS[idx]) {
+        if (board[mill[0]] === player && board[mill[1]] === player && board[mill[2]] === player) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function getMillsFormedAt(idx, player, board = state.board) {
+      const formed = [];
+      for (const mill of NODE_MILLS[idx]) {
+        if (board[mill[0]] === player && board[mill[1]] === player && board[mill[2]] === player) {
+          formed.push(mill);
+        }
+      }
+      return formed;
+    }
+
+    function getValidCaptureTargets(opponent, board = state.board) {
+      const oppNodes = [];
+      const unprotected = [];
+      for (let i = 0; i < 24; i++) {
+        if (board[i] === opponent) {
+          oppNodes.push(i);
+          if (!isNodeInMill(i, opponent, board)) {
+            unprotected.push(i);
+          }
+        }
+      }
+      // Protection rule: if any opponent piece is NOT in a mill, only those may be captured.
+      // Otherwise (all opponent pieces are in mills), any opponent piece may be captured.
+      return unprotected.length > 0 ? unprotected : oppNodes;
+    }
+
+    function getPlayerPhase(player) {
+      if (state.inHand[player] > 0) return 'placing';
+      return countOnBoard(player) === 3 ? 'flying' : 'moving';
+    }
+
+    function getValidDestinations(fromIdx, player, board = state.board) {
+      const pPhase = state.inHand[player] > 0 ? 'placing' : (countOnBoard(player, board) === 3 ? 'flying' : 'moving');
+      if (pPhase === 'flying') {
+        const empties = [];
+        for (let i = 0; i < 24; i++) if (board[i] === 0) empties.push(i);
+        return empties;
+      }
+      return ADJ[fromIdx].filter(n => board[n] === 0);
+    }
+
+    function hasLegalMove(player) {
+      if (state.inHand[player] > 0) {
+        return state.board.some(v => v === 0);
+      }
+      const onBoard = countOnBoard(player);
+      if (onBoard < 3) return false;
+      if (onBoard === 3) return state.board.some(v => v === 0);
+      for (let i = 0; i < 24; i++) {
+        if (state.board[i] === player) {
+          if (ADJ[i].some(n => state.board[n] === 0)) return true;
+        }
+      }
+      return false;
+    }
+
+    function checkWinCondition(nextPlayer) {
+      const opponent = nextPlayer;
+      const placer = opponent === 1 ? 2 : 1;
+      // Only check piece count elimination after the opponent has placed all their pieces
+      if (state.inHand[opponent] === 0 && countOnBoard(opponent) < 3) {
+        triggerGameOver(placer, `${opponent === 1 ? 'Ruby' : 'Sapphire'} has fewer than 3 gemstones left.`);
+        return true;
+      }
+      if (!hasLegalMove(opponent)) {
+        triggerGameOver(placer, `${opponent === 1 ? 'Ruby' : 'Sapphire'} has no legal moves remaining.`);
+        return true;
+      }
+      return false;
+    }
+
+    function triggerGameOver(winner, reason) {
+      state.phase = 'gameover';
+      state.winner = winner;
+      state.winReason = reason;
+      state.validTargets = [];
+      state.selectedNode = -1;
+      SoundFX.win();
+      spawnConfetti();
+      updateUI();
+      showWinModal(winner, reason);
+    }
+
+    // --- 5. GAME ACTIONS ---
+    function handleNodeClick(idx) {
+      if (state.phase === 'gameover') return;
+      // Ignore clicks when it's AI's turn
+      if (gameMode === 'ai' && state.currentPlayer === 2) return;
+
+      processInteraction(idx);
+    }
+
+    function processInteraction(idx) {
+      const p = state.currentPlayer;
+      const opp = p === 1 ? 2 : 1;
+
+      if (state.phase === 'capture') {
+        if (state.validTargets.includes(idx)) {
+          executeCapture(idx, p, opp);
+        } else {
+          SoundFX.error();
+          updateStatusBanner(
+            state.board[idx] === opp
+              ? 'Protected! That gemstone is inside an active Mill.'
+              : 'Tap a pulsing opponent gemstone to capture it.'
+          );
+        }
+        return;
+      }
+
+      if (state.phase === 'placing') {
+        if (state.board[idx] === 0) {
+          executePlace(idx, p);
+        } else {
+          SoundFX.error();
+        }
+        return;
+      }
+
+      if (state.phase === 'moving' || state.phase === 'flying') {
+        if (state.board[idx] === p) {
+          // Select or switch selected piece
+          state.selectedNode = idx;
+          state.validTargets = getValidDestinations(idx, p);
+          SoundFX.select();
+          updateStatusBanner(
+            state.validTargets.length > 0
+              ? `${p === 1 ? 'Ruby' : 'Sapphire'} selected — tap a highlighted empty spot.`
+              : 'No empty adjacent spots for that gemstone. Pick another.'
+          );
+          updateUI();
+        } else if (state.selectedNode !== -1 && state.validTargets.includes(idx)) {
+          executeMove(state.selectedNode, idx, p);
+        } else {
+          SoundFX.error();
+        }
+      }
+    }
+
+    function executePlace(idx, p) {
+      state.board[idx] = p;
+      state.inHand[p]--;
+      state.lastMove = idx;flight={from:-1,to:idx,start:performance.now()};
+      state.activeMillLines = [];
+      spawnBurst(idx, p === 1 ? '#e11d48' : '#2563eb', 14);
+      SoundFX.place();
+
+      const formed = getMillsFormedAt(idx, p);
+      if (formed.length > 0) {
+        enterCapturePhase(p, formed);
+      } else {
+        endTurn();
+      }
+    }
+
+    function executeMove(fromIdx, toIdx, p) {
+      state.board[fromIdx] = 0;
+      state.board[toIdx] = p;
+      state.selectedNode = -1;
+      state.validTargets = [];
+      state.lastMove = toIdx;flight={from:fromIdx,to:toIdx,start:performance.now()};
+      state.activeMillLines = [];
+      spawnBurst(toIdx, p === 1 ? '#e11d48' : '#2563eb', 12);
+      SoundFX.slide();
+
+      const formed = getMillsFormedAt(toIdx, p);
+      if (formed.length > 0) {
+        enterCapturePhase(p, formed);
+      } else {
+        endTurn();
+      }
+    }
+
+    function enterCapturePhase(p, formedMills) {
+      const opp = p === 1 ? 2 : 1;
+      state.activeMillLines = formedMills;
+      state.phase = 'capture';
+      state.validTargets = getValidCaptureTargets(opp);
+      SoundFX.mill();
+      // Sparkle along the formed mill line
+      for (const mill of formedMills) {
+        for (const n of mill) spawnBurst(n, '#fbbf24', 10);
+      }
+      updateUI();
+      updateStatusBanner(
+        `MILL formed! ${p === 1 ? 'Ruby' : 'Sapphire'}, tap a pulsing ${opp === 1 ? 'Ruby' : 'Sapphire'} gemstone to capture!`
+      );
+
+      // If AI formed a mill, schedule its capture
+      if (gameMode === 'ai' && p === 2) {
+        aiTimeout = setTimeout(() => aiPerformCapture(), 650);
+      }
+    }
+
+    function executeCapture(idx, p, opp) {
+      spawnBurst(idx, opp === 1 ? '#e11d48' : '#2563eb', 22);
+      state.board[idx] = 0;
+      state.captured[p]++;
+      state.validTargets = [];
+      state.activeMillLines = [];
+      SoundFX.capture();
+      endTurn();
+    }
+
+    function endTurn() {
+      const next = state.currentPlayer === 1 ? 2 : 1;
+      state.currentPlayer = next;
+      state.selectedNode = -1;
+      state.validTargets = [];
+      state.phase = getPlayerPhase(next);
+
+      if (checkWinCondition(next)) return;
+
+      updateUI();
+      const name = next === 1 ? 'Ruby' : (gameMode === 'ai' ? 'Sapphire AI' : 'Sapphire');
+      if (state.phase === 'placing') {
+        updateStatusBanner(`${name}'s turn — Place a gemstone on any intersection.`);
+      } else if (state.phase === 'flying') {
+        updateStatusBanner(`${name}'s turn (FLYING!) — Select a gemstone to jump anywhere.`);
+      } else {
+        updateStatusBanner(`${name}'s turn — Select a gemstone to slide along a line.`);
+      }
+
+      if (gameMode === 'ai' && next === 2) {
+        aiTimeout = setTimeout(() => aiTakeTurn(), 550);
+      }
+    }
+
+    // --- 6. SIMPLE SMART AI (Player 2: Sapphire) ---
+    function aiTakeTurn() {
+      if (state.phase === 'gameover' || state.currentPlayer !== 2) return;
+
+      if (state.phase === 'placing') {
+        const idx = chooseBestPlacement();
+        if (idx !== -1) executePlace(idx, 2);
+      } else {
+        const move = chooseBestMove();
+        if (move) executeMove(move.from, move.to, 2);
+      }
+    }
+
+    function aiPerformCapture() {
+      if (state.phase !== 'capture' || state.currentPlayer !== 2) return;
+      const targets = state.validTargets;
+      if (targets.length === 0) {
+        endTurn();
+        return;
+      }
+      // Prioritize capturing a piece that helps Ruby form a mill (2 in a row)
+      let best = targets[0];
+      let bestScore = -1;
+      for (const idx of targets) {
+        let score = ADJ[idx].length * 2; // slight preference for central/high-degree nodes
+        for (const mill of NODE_MILLS[idx]) {
+          const rCount = mill.filter(n => state.board[n] === 1).length;
+          const emptyCount = mill.filter(n => state.board[n] === 0).length;
+          if (rCount === 2 && emptyCount === 1) score += 50;
+          else if (rCount === 2) score += 20;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = idx;
+        }
+      }
+      executeCapture(best, 2, 1);
+    }
+
+    function chooseBestPlacement() {
+      const empties = [];
+      for (let i = 0; i < 24; i++) if (state.board[i] === 0) empties.push(i);
+      if (empties.length === 0) return -1;
+
+      let bestScore = -Infinity;
+      let candidates = [];
+
+      for (const idx of empties) {
+        let score = Math.random() * 2; // light variety
+        // 1. Can AI form a mill right now?
+        const sim = state.board.slice();
+        sim[idx] = 2;
+        if (getMillsFormedAt(idx, 2, sim).length > 0) score += 1000;
+
+        // 2. Does this block an opponent's immediate mill?
+        sim[idx] = 1;
+        if (getMillsFormedAt(idx, 1, sim).length > 0) score += 500;
+
+        // 3. Double-mill setup potential
+        for (const mill of NODE_MILLS[idx]) {
+          const aiCount = mill.filter(n => state.board[n] === 2).length;
+          const oppCount = mill.filter(n => state.board[n] === 1).length;
+          if (aiCount === 1 && oppCount === 0) score += 18;
+          if (oppCount === 1 && aiCount === 0) score += 10;
+        }
+
+        // 4. Favor high-connectivity intersections (middle square!)
+        score += ADJ[idx].length * 3;
+
+        if (score > bestScore + 0.01) {
+          bestScore = score;
+          candidates = [idx];
+        } else if (Math.abs(score - bestScore) <= 0.01) {
+          candidates.push(idx);
+        }
+      }
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function chooseBestMove() {
+      const moves = [];
+      const isFlying = countOnBoard(2) === 3;
+      for (let i = 0; i < 24; i++) {
+        if (state.board[i] !== 2) continue;
+        const dests = isFlying
+          ? state.board.map((v, idx) => v === 0 ? idx : -1).filter(idx => idx !== -1)
+          : ADJ[i].filter(n => state.board[n] === 0);
+        for (const to of dests) {
+          let score = Math.random() * 2;
+          const sim = state.board.slice();
+          sim[i] = 0;
+          sim[to] = 2;
+          // Form mill!
+          if (getMillsFormedAt(to, 2, sim).length > 0) score += 1000;
+          // Block opponent mill!
+          const simOpp = state.board.slice();
+          simOpp[to] = 1;
+          if (getMillsFormedAt(to, 1, simOpp).length > 0) score += 400;
+          // Keep options open
+          score += ADJ[to].length * 2;
+          moves.push({ from: i, to, score });
+        }
+      }
+      if (moves.length === 0) return null;
+      moves.sort((a, b) => b.score - a.score);
+      return moves[0];
+    }
+
+    // --- 7. PARTICLES FOR JUICY FEEDBACK ---
+    function spawnBurst(nodeIdx, color, count = 12) {
+      const pt = BASE_NODES[nodeIdx];
+      const cx = pt.x * canvasSize;
+      const cy = pt.y * canvasSize;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 1.4 + Math.random() * 2.8;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 2 + Math.random() * 3,
+          color,
+          life: 1,
+          decay: 0.025 + Math.random() * 0.025
+        });
+      }
+    }
+
+    function spawnConfetti() {
+      const colors = ['#e11d48', '#2563eb', '#fbbf24', '#10b981', '#f43f5e'];
+      for (let i = 0; i < 70; i++) {
+        particles.push({
+          x: canvasSize * 0.5 + (Math.random() - 0.5) * canvasSize * 0.4,
+          y: canvasSize * 0.45,
+          vx: (Math.random() - 0.5) * 7,
+          vy: -3 - Math.random() * 5,
+          r: 3 + Math.random() * 4,
+          color: colors[i % colors.length],
+          life: 1,
+          decay: 0.008 + Math.random() * 0.008,
+          gravity: 0.12
+        });
+      }
+    }
+
+    // --- 8. HAND-DRAWN CRAYON BOARD RENDERING (Cached for crisp 60fps) ---
+    function hashRand(seed) {
+      const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    function buildBoardTexture() {
+      boardTextureCanvas.width = canvasSize * dpr;
+      boardTextureCanvas.height = canvasSize * dpr;
+      const bctx = boardTextureCanvas.getContext('2d');
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 1. Off-white textured paper background
+      bctx.fillStyle = '#faf8f3';
+      bctx.fillRect(0, 0, canvasSize, canvasSize);
+
+      // Soft paper vignette
+      const vig = bctx.createRadialGradient(
+        canvasSize * 0.5, canvasSize * 0.5, canvasSize * 0.25,
+        canvasSize * 0.5, canvasSize * 0.5, canvasSize * 0.72
+      );
+      vig.addColorStop(0, 'rgba(255,255,255,0)');
+      vig.addColorStop(1, 'rgba(180,165,145,0.16)');
+      bctx.fillStyle = vig;
+      bctx.fillRect(0, 0, canvasSize, canvasSize);
+
+      // Subtle paper fiber speckles
+      for (let i = 0; i < 650; i++) {
+        const px = hashRand(i * 1.3) * canvasSize;
+        const py = hashRand(i * 2.7) * canvasSize;
+        const alpha = 0.025 + hashRand(i * 4.1) * 0.04;
+        bctx.fillStyle = i % 2 === 0 ? `rgba(120,105,90,${alpha})` : `rgba(255,255,255,${alpha * 2})`;
+        bctx.fillRect(px, py, 2, 2);
+      }
+
+      // 2. Hand-drawn red crayon edges
+      const lineWidth = Math.max(7, canvasSize * 0.017);
+      EDGES.forEach(([aIdx, bIdx], edgeIndex) => {
+        const a = BASE_NODES[aIdx];
+        const b = BASE_NODES[bIdx];
+        const x1 = a.x * canvasSize;
+        const y1 = a.y * canvasSize;
+        const x2 = b.x * canvasSize;
+        const y2 = b.y * canvasSize;
+        drawCrayonLine(bctx, x1, y1, x2, y2, lineWidth, edgeIndex);
+      });
+
+      // Soft intersection dots so empty spots are crystal clear
+      for (let i = 0; i < 24; i++) {
+        const pt = BASE_NODES[i];
+        bctx.beginPath();
+        bctx.arc(pt.x * canvasSize, pt.y * canvasSize, Math.max(4, canvasSize * 0.008), 0, Math.PI * 2);
+        bctx.fillStyle = 'rgba(180, 28, 28, 0.25)';
+        bctx.fill();
+      }
+    }
+
+    function drawCrayonLine(ctx, x1, y1, x2, y2, width, seedBase) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      const steps = Math.max(12, Math.floor(len / 3));
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Solid warm-red crayon core pass
+      ctx.strokeStyle = 'rgba(214, 38, 42, 0.88)';
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      for (let i = 0; i <= 6; i++) {
+        const t = i / 6;
+        const wob = (hashRand(seedBase * 17 + i * 3.1) - 0.5) * 2.2;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const px = x1 + dx * t + nx * wob;
+        const py = y1 + dy * t + ny * wob;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Secondary dry-brush chalky texture dots along the stroke
+      for (let i = 0; i < steps; i++) {
+        const t = i / steps;
+        const r1 = hashRand(seedBase * 91 + i * 5.7) - 0.5;
+        const r2 = hashRand(seedBase * 43 + i * 7.3) - 0.5;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const px = x1 + dx * t + nx * r1 * width * 0.9;
+        const py = y1 + dy * t + ny * r1 * width * 0.9;
+        const sz = 1.5 + Math.abs(r2) * (width * 0.35);
+        ctx.fillStyle = r2 > 0
+          ? 'rgba(235, 65, 68, 0.35)'
+          : 'rgba(185, 22, 28, 0.25)';
+        ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
+      }
+
+      // Faint white paper tooth specks showing through crayon
+      for (let i = 0; i < Math.floor(steps * 0.55); i++) {
+        const t = hashRand(seedBase * 131 + i * 11.1);
+        const off = (hashRand(seedBase * 67 + i * 13.7) - 0.5) * width * 0.78;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const px = x1 + dx * t + nx * off;
+        const py = y1 + dy * t + ny * off;
+        ctx.fillStyle = 'rgba(250, 248, 243, 0.42)';
+        ctx.fillRect(px, py, 2, 1.5);
+      }
+
+      ctx.restore();
+    }
+
+    // --- 9. FACETED GEMSTONE RENDERER ---
+    function drawGemstone(ctx, x, y, radius, player, isSelected, isTarget, time) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Gentle scale bounce if selected or capture target
+      let scale = 1;
+      if (isSelected) scale = 1.16 + Math.sin(time * 0.008) * 0.05;
+      else if (isTarget) scale = 1.05 + Math.sin(time * 0.01) * 0.08;
+      ctx.scale(scale, scale);
+
+      // Soft drop shadow on paper
+      ctx.beginPath();
+      ctx.arc(0, radius * 0.16, radius * 0.96, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(40, 24, 20, 0.28)';
+      ctx.fill();
+
+      // Highlight halo for selected piece or capture target
+      if (isSelected) {
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 1.24, 0, Math.PI * 2);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+      } else if (isTarget) {
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 1.28, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(245, 158, 11, ${0.55 + Math.sin(time * 0.012) * 0.4})`;
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([6, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      const sides = 8; // Cushion / octagon gemstone silhouette
+      const isRuby = player === 1;
+      const outerPath = () => {
+        ctx.beginPath();
+        for (let i = 0; i < sides; i++) {
+          const ang = (Math.PI * 2 * i) / sides + Math.PI / 8;
+          const px = Math.cos(ang) * radius;
+          const py = Math.sin(ang) * radius;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      };
+
+      // Base radial gradient body
+      outerPath();
+      const grad = ctx.createRadialGradient(-radius * 0.25, -radius * 0.25, radius * 0.1, 0, 0, radius);
+      if (isRuby) {
+        grad.addColorStop(0, '#ff9cb0');
+        grad.addColorStop(0.38, '#e11d48');
+        grad.addColorStop(0.8, '#9f1239');
+        grad.addColorStop(1, '#680823');
+      } else {
+        grad.addColorStop(0, '#bfdbfe');
+        grad.addColorStop(0.38, '#2563eb');
+        grad.addColorStop(0.8, '#1e40af');
+        grad.addColorStop(1, '#11225e');
+      }
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Facet edges connecting outer ring to inner table
+      const tableR = radius * 0.56;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < sides; i++) {
+        const ang1 = (Math.PI * 2 * i) / sides + Math.PI / 8;
+        const ang2 = (Math.PI * 2 * ((i + 1) % sides)) / sides + Math.PI / 8;
+        const ox1 = Math.cos(ang1) * radius;
+        const oy1 = Math.sin(ang1) * radius;
+        const ox2 = Math.cos(ang2) * radius;
+        const oy2 = Math.sin(ang2) * radius;
+        const ix1 = Math.cos(ang1) * tableR;
+        const iy1 = Math.sin(ang1) * tableR;
+        const ix2 = Math.cos(ang2) * tableR;
+        const iy2 = Math.sin(ang2) * tableR;
+
+        ctx.beginPath();
+        ctx.moveTo(ox1, oy1);
+        ctx.lineTo(ox2, oy2);
+        ctx.lineTo(ix2, iy2);
+        ctx.lineTo(ix1, iy1);
+        ctx.closePath();
+
+        // Alternate light/dark facets for realistic sparkle
+        const facetLight = (i === 5 || i === 6 || i === 7);
+        const facetMid = (i === 0 || i === 4);
+        if (facetLight) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        } else if (facetMid) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        } else {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+        }
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.stroke();
+      }
+
+      // Inner crystal table polygon
+      ctx.beginPath();
+      for (let i = 0; i < sides; i++) {
+        const ang = (Math.PI * 2 * i) / sides + Math.PI / 8;
+        const ix = Math.cos(ang) * tableR;
+        const iy = Math.sin(ang) * tableR;
+        if (i === 0) ctx.moveTo(ix, iy);
+        else ctx.lineTo(ix, iy);
+      }
+      ctx.closePath();
+      const tGrad = ctx.createLinearGradient(-tableR, -tableR, tableR, tableR);
+      tGrad.addColorStop(0, 'rgba(255,255,255,0.42)');
+      tGrad.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+      tGrad.addColorStop(1, 'rgba(0,0,0,0.12)');
+      ctx.fillStyle = tGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.stroke();
+
+      // Specular glint highlight
+      ctx.beginPath();
+      ctx.arc(-radius * 0.24, -radius * 0.26, radius * 0.13, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.fill();
+
+      // Crisp outer rim
+      outerPath();
+      ctx.strokeStyle = isRuby ? 'rgba(95, 10, 32, 0.8)' : 'rgba(15, 32, 95, 0.8)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // --- 10. MAIN RENDER LOOP ---
+    const canvas = document.getElementById('mheleCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const wrapper = canvas.parentElement;
+      const rect = wrapper.getBoundingClientRect();
+      canvasSize = Math.max(260, Math.floor(rect.width));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = canvasSize * dpr;
+      canvas.height = canvasSize * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildBoardTexture();
+    }
+
+    function render(time = 0) {
+      ctx.clearRect(0, 0, canvasSize, canvasSize);
+
+      // Draw cached hand-drawn red crayon board
+      ctx.drawImage(boardTextureCanvas, 0, 0, canvasSize, canvasSize);
+
+      // Highlight newly formed mill line(s)
+      if (state.activeMillLines.length > 0) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(251, 191, 36, ${0.65 + Math.sin(time * 0.01) * 0.3})`;
+        ctx.lineWidth = Math.max(12, canvasSize * 0.03);
+        ctx.lineCap = 'round';
+        for (const mill of state.activeMillLines) {
+          const a = BASE_NODES[mill[0]];
+          const c = BASE_NODES[mill[2]];
+          ctx.beginPath();
+          ctx.moveTo(a.x * canvasSize, a.y * canvasSize);
+          ctx.lineTo(c.x * canvasSize, c.y * canvasSize);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      const gemRadius = Math.max(13, canvasSize * 0.038);
+
+      // Draw valid empty destination markers when moving or flying
+      if ((state.phase === 'moving' || state.phase === 'flying') && state.selectedNode !== -1) {
+        for (const targetIdx of state.validTargets) {
+          const pt = BASE_NODES[targetIdx];
+          const px = pt.x * canvasSize;
+          const py = pt.y * canvasSize;
+          const pulse = 0.65 + Math.sin(time * 0.008) * 0.25;
+          ctx.beginPath();
+          ctx.arc(px, py, gemRadius * 0.56, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(16, 185, 129, ${pulse * 0.38})`;
+          ctx.fill();
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+      }
+
+      // Draw hover ghost indicator on empty intersection during Placing phase
+      if (
+        hoveredNode !== -1 &&
+        state.board[hoveredNode] === 0 &&
+        state.phase === 'placing' &&
+        !(gameMode === 'ai' && state.currentPlayer === 2)
+      ) {
+        const pt = BASE_NODES[hoveredNode];
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(pt.x * canvasSize, pt.y * canvasSize, gemRadius * 0.78, 0, Math.PI * 2);
+        ctx.fillStyle = state.currentPlayer === 1
+          ? 'rgba(225, 29, 72, 0.25)'
+          : 'rgba(37, 99, 235, 0.25)';
+        ctx.fill();
+        ctx.strokeStyle = state.currentPlayer === 1 ? '#e11d48' : '#2563eb';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw all placed gemstones
+      for (let i = 0; i < 24; i++) {
+        const owner = state.board[i];
+        if (owner === 0) continue;
+        const pt = BASE_NODES[i];
+        const isSelected = state.selectedNode === i;
+        const isCaptureTarget = state.phase === 'capture' && state.validTargets.includes(i);
+        if(drag?.live&&drag.from===i)continue;
+ let x=pt.x,y=pt.y,scale=1;
+ if(flight?.to===i&&!reduced){
+ const t=Math.min(1,Math.max(0,(time-flight.start)/240)),a=BASE_NODES[flight.from];
+ if(a){x+=(a.x-x)*(1-t)**3;y+=(a.y-y)*(1-t)**3}
+ scale=1+.19*Math.sin(t*Math.PI)-(a?0:.55*(1-t)**3)
+ }
+ drawGemstone(ctx,x*canvasSize,y*canvasSize,gemRadius*scale,owner, isSelected, isCaptureTarget, time);
+      }
+
+      if(drag?.live){
+ const b=canvas.getBoundingClientRect();
+ drawGemstone(ctx,drag.x-b.left,drag.y-b.top,gemRadius*1.23,state.currentPlayer,true,false,time)
+ }
+ // Draw particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.gravity) p.vy += p.gravity;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      animFrameId = requestAnimationFrame(render);
+    }
+
+    // --- 11. POINTER & TOUCH HIT DETECTION ---
+    function getNearestNode(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const threshold = Math.max(22, canvasSize * 0.068);
+      let best = -1;
+      let bestDist = threshold;
+      for (let i = 0; i < 24; i++) {
+        const nx = BASE_NODES[i].x * rect.width;
+        const ny = BASE_NODES[i].y * rect.height;
+        const d = Math.hypot(x - nx, y - ny);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      return best;
+    }
+
+const $=id=>document.getElementById(id), tray=$('tray'), roomBar=$('roomBar');
+let drag=null, flight=null, room=null, db;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function allowed(){
+ return state.phase!=='gameover' && (room ? room.ready && room.side===state.currentPlayer && !room.pending : gameMode!=='ai'||state.currentPlayer===1)
+}
+function paint(){
+ tray.disabled=!allowed()||state.phase!=='placing';
+ tray.innerHTML='<i class="gem-badge '+(state.currentPlayer===1?'gem-ruby':'gem-sapphire')+'"></i> '+(state.phase==='placing'?'Drag to place · '+state.inHand[state.currentPlayer]:state.phase==='capture'?'Tap to capture':'Drag to move');
+ if(room){
+ const r=room;
+ $('net').textContent=(r.side===1?'Ruby':'Sapphire')+' · '+(r.error||(!r.connected?'Connecting…':!r.ready?(r.side===1?'Waiting for friend':'Waiting for host'):r.pending?'Sending…':state.currentPlayer===r.side?'Your turn':'Friend’s turn'));
+ }
+}
+function act(i){
+ if(!allowed()||i<0)return;
+ const moving=['moving','flying'].includes(state.phase);
+ if(moving&&state.board[i]===state.currentPlayer){processInteraction(i);return}
+ if(state.phase==='placing'?state.board[i]!==0:!state.validTargets.includes(i)){SoundFX.error();return}
+ if(room?.side===2){
+ room.pending={type:'move',i,from:state.selectedNode,v:room.v};send(room.pending)
+ }else{processInteraction(i);if(room){room.v++;sync()}}
+ paint()
+}
+for(const el of [tray,canvas]){
+ el.onpointerdown=e=>{
+ if(!allowed()||drag||e.button!==0)return;
+ const i=el===tray?-1:getNearestNode(e.clientX,e.clientY);
+ if(i<0&&el!==tray)return;
+ const own=['moving','flying'].includes(state.phase)&&state.board[i]===state.currentPlayer;
+ if(own)act(i);
+ el.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,from:i,live:own||el===tray||state.phase==='placing'&&state.board[i]===0,x:e.clientX,y:e.clientY};
+ };
+ el.onpointermove=e=>{
+ hoveredNode=getNearestNode(e.clientX,e.clientY);
+ if(drag?.id===e.pointerId){drag.x=e.clientX;drag.y=e.clientY}
+ };
+ el.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const d=drag;drag=null;hoveredNode=-1;
+ const i=getNearestNode(e.clientX,e.clientY);
+ if(i>=0&&(d.live||i===d.from))act(i)
+ };
+ el.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+ el.onpointerleave=()=>hoveredNode=-1
+}
+function send(data){
+ const r=room;if(!r?.connected)return;
+ r.ch.send({type:'broadcast',event:'play',payload:{...data,id:r.id}}).catch(()=>{})
+}
+function sync(){
+ if(room?.side===1&&room.peer)send({type:'board',to:room.peer,v:room.v,state,msg:statusBanner.textContent})
+}
+function receive(r,m){
+ if(room!==r||!m||typeof m.id!=='string')return;
+ if(r.side===1){
+ if(!r.peer&&m.type==='hello')r.peer=m.id;
+ if(r.peer!==m.id){send({type:'full',to:m.id});return}
+ r.last=Date.now();r.ready=true;
+ if(m.type==='move'&&m.v===r.v&&state.currentPlayer===2&&Number.isInteger(m.i)&&m.i>=0&&m.i<24){
+ if(['moving','flying'].includes(state.phase)){
+ if(!Number.isInteger(m.from)||state.board[m.from]!==2||!getValidDestinations(m.from,2).includes(m.i))return;
+ processInteraction(m.from)
+ }else if(state.phase==='placing'?state.board[m.i]!==0:state.phase!=='capture'||!state.validTargets.includes(m.i))return;
+ processInteraction(m.i);r.v++
+ }
+ sync()
+ }else if(m.to===r.id){
+ if(m.type==='full'){r.error='Room full';paint();return}
+ if(m.type!=='board'||m.v<r.v||r.peer&&r.peer!==m.id)return;
+ r.peer=m.id;r.last=Date.now();r.ready=true;r.error='';
+ if(m.v>r.v){
+ const old=state;state=m.state;r.v=m.v;r.pending=null;drag=null;
+ if(state.currentPlayer===1&&state.phase!=='capture'){state.selectedNode=-1;state.validTargets=[]}
+ if(state.lastMove!=null&&old.board[state.lastMove]!==state.board[state.lastMove]){
+ flight={to:state.lastMove,from:old.board.findIndex((p,i)=>p&& !state.board[i]),start:performance.now()};SoundFX.place()
+ }
+ updateUI();updateStatusBanner(m.msg);hideWinModal();
+ if(state.winner){showWinModal(state.winner,state.winReason);spawnConfetti()}
+ }
+ }
+ paint()
+}
+function leave(){
+ if(!room)return;
+ const r=room;room=null;clearInterval(r.timer);db.removeChannel(r.ch);
+ roomBar.hidden=true;history.replaceState(null,'',location.pathname+location.search);
+ $('restartBtn').hidden=false;$('playAgainBtn').textContent='Play again'
+}
+function startRoom(code,side){
+ if(!window.supabase){alert('Online play needs a connection. Reload and try again.');return}
+ if(room)return;
+ db??=supabase.createClient('https://hmxnpwzyhbpvoqqozped.supabase.co','sb_publishable_EKJbsmzJI3-UC52qCILvDg_xJKScZhw',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ setMode('online');
+ const key='mhele-'+code;
+ const r=room={side,id:sessionStorage.getItem(key)||crypto.randomUUID(),v:side===1?0:-1,ch:db.channel(key),last:0};
+ sessionStorage.setItem(key,r.id);
+ roomBar.hidden=false;$('invite').hidden=side!==1;$('restartBtn').hidden=true;
+ $('invite').textContent='Copy invite';$('playAgainBtn').textContent=side===1?'Rematch':'Leave match';
+ $('invite').onclick=async()=>{
+ const link=location.href.split('#')[0]+'#join='+code;
+ try{await navigator.clipboard.writeText(link);$('invite').textContent='Copied!'}catch{prompt('Share this link',link)}
+ };
+ function tick(){
+ if(room!==r)return;
+ if(Date.now()-r.last>12500)r.ready=false;
+ if(side===2)send(r.pending||{type:'hello'});
+ paint()
+ }
+ r.timer=setInterval(tick,4000);
+ function connect(){r.ch.on('broadcast',{event:'play'},({payload})=>receive(r,payload)).subscribe(r.subscribe=s=>{
+ if(room!==r)return;
+ r.connected=s==='SUBSCRIBED';r.error=r.connected?'':'Disconnected · retry';
+ $('retry').hidden=r.connected;
+ if(!r.connected)r.ready=false;tick()
+ });}r.connect=connect;connect();
+ paint()
+}
+$('retry').onclick=()=>{const r=room;db.removeChannel(r.ch).then(()=>{if(room===r){r.ch=db.channel(r.ch.topic.replace(/^realtime:/,""));r.connect()}})};
+$('online').onclick=()=>{if(!room)startRoom(crypto.randomUUID(),1)};
+$('exitRoom').onclick=()=>setMode('pvp');
+    // --- 12. UI UPDATES & CONTROLS ---
+    const statusBanner = document.getElementById('statusBanner');
+    const phaseBadge = document.getElementById('phaseBadge');
+    const turnCard = document.getElementById('turnCard');
+    const turnGemIcon = document.getElementById('turnGemIcon');
+    const turnPlayerText = document.getElementById('turnPlayerText');
+    const turnSubText = document.getElementById('turnSubText');
+
+    function updateStatusBanner(msg) {
+      statusBanner.textContent = msg;
+    }
+
+    function updateUI() {paint();
+      // Counts
+      document.getElementById('p1Hand').textContent = state.inHand[1];
+      document.getElementById('p1Board').textContent = countOnBoard(1);
+      document.getElementById('p1Captured').textContent = state.captured[1];
+
+      document.getElementById('p2Hand').textContent = state.inHand[2];
+      document.getElementById('p2Board').textContent = countOnBoard(2);
+      document.getElementById('p2Captured').textContent = state.captured[2];
+
+      document.getElementById('p2Name').textContent = gameMode === 'ai' ? 'Sapphire AI' : 'Sapphire Blue';
+      document.getElementById('p2Badge').textContent = gameMode === 'ai' ? 'Computer' : 'Player 2';
+
+      // Phase badge styling
+      const phaseMap = {
+        placing: { label: 'Placing', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+        moving: { label: 'Moving', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+        flying: { label: 'Flying!', cls: 'bg-purple-100 text-purple-800 border-purple-200' },
+        capture: { label: 'Capture!', cls: 'bg-rose-100 text-rose-800 border-rose-300' },
+        gameover: { label: 'Game Over', cls: 'bg-stone-200 text-stone-700 border-stone-300' }
+      };
+      const pInfo = phaseMap[state.phase] || phaseMap.placing;
+      phaseBadge.textContent = pInfo.label;
+      phaseBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold border ${pInfo.cls}`;
+
+      // Turn card styling
+      const isP1 = state.currentPlayer === 1;
+      turnGemIcon.className = `gem-badge w-7 h-7 flex-shrink-0 ${isP1 ? 'gem-ruby' : 'gem-sapphire'}`;
+      turnCard.className = `flex items-center gap-3 p-3 rounded-xl bg-white border-2 transition-colors ${isP1 ? 'turn-active-ruby' : 'turn-active-sapphire'}`;
+      turnPlayerText.textContent = isP1
+        ? 'Ruby (Player 1)'
+        : (gameMode === 'ai' ? 'Sapphire AI' : 'Sapphire (Player 2)');
+
+      if (state.phase === 'capture') {
+        turnSubText.textContent = 'Click a pulsing opponent gem to remove it';
+      } else if (state.phase === 'placing') {
+        turnSubText.textContent = 'Tap an empty intersection to place';
+      } else if (state.phase === 'flying') {
+        turnSubText.textContent = 'Jump any gem to any empty intersection';
+      } else if (state.phase === 'moving') {
+        turnSubText.textContent = 'Slide a gem to an adjacent empty spot';
+      } else {
+        turnSubText.textContent = 'Match complete!';
+      }
+
+      // Dim inactive player card gently
+      document.getElementById('p1Card').style.opacity = isP1 ? '1' : '0.72';
+      document.getElementById('p2Card').style.opacity = !isP1 ? '1' : '0.72';
+    }
+
+    // Mode toggle buttons
+    const modeAiBtn = document.getElementById('modeAiBtn');
+    const modePvpBtn = document.getElementById('modePvpBtn');
+
+    function setMode(mode) {
+      leave();gameMode = mode;
+      if (mode === 'ai') {
+        modeAiBtn.className = 'game-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-stone-800 shadow-sm';
+        modePvpBtn.className = 'game-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900';
+      } else {
+        modePvpBtn.className = 'game-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-stone-800 shadow-sm';
+        modeAiBtn.className = 'game-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900';
+      }
+      resetGame();
+    }
+
+    modeAiBtn.addEventListener('click', () => setMode('ai'));
+    modePvpBtn.addEventListener('click', () => setMode('pvp'));
+    document.getElementById('restartBtn').addEventListener('click', resetGame);
+    document.getElementById('playAgainBtn').addEventListener('click',()=>{if(room?.side===2)return setMode('pvp');resetGame();if(room){room.v++;sync()}});
+
+    // Sound toggle
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      const muted = SoundFX.toggleMute();
+      document.getElementById('soundIcon').textContent = muted ? '🔇' : '🔊';
+    });
+
+    // Rules modal
+    const rulesModal = document.getElementById('rulesModal');
+    const openRules = () => { rulesModal.classList.remove('hidden'); rulesModal.classList.add('flex'); };
+    const closeRules = () => { rulesModal.classList.add('hidden'); rulesModal.classList.remove('flex'); };
+    document.getElementById('rulesBtn').addEventListener('click', openRules);
+    document.getElementById('closeRulesBtn').addEventListener('click', closeRules);
+    document.getElementById('gotItRulesBtn').addEventListener('click', closeRules);
+    rulesModal.addEventListener('click', (e) => { if (e.target === rulesModal) closeRules(); });
+
+    // Win modal
+    const winModal = document.getElementById('winModal');
+    function showWinModal(winner, reason) {
+      document.getElementById('winGemIcon').className = `gem-badge w-10 h-10 ${winner === 1 ? 'gem-ruby' : 'gem-sapphire'}`;
+      document.getElementById('winTitle').textContent = winner === 1
+        ? 'Ruby Wins!'
+        : (gameMode === 'ai' ? 'Sapphire AI Wins!' : 'Sapphire Wins!');
+      document.getElementById('winReason').textContent = reason;
+      winModal.classList.remove('hidden');
+      winModal.classList.add('flex');
+    }
+    function hideWinModal() {
+      winModal.classList.add('hidden');
+      winModal.classList.remove('flex');
+    }
+
+    // --- 13. INITIALIZATION ---
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      resizeCanvas();resetGame();
+ const match=location.hash.match(/^#join=([a-f0-9-]{36})$/);
+ if(match)startRoom(match[1],2);
+      animFrameId = requestAnimationFrame(render);
+    };
+  </script>
+</body>
+</html>
