@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Gaborone Life</title>
 <style>html,body{margin:0;min-height:100%;background:#132f2b;color:#f2f4ef;font:16px/1.5 system-ui,sans-serif}body{display:grid;place-items:center;min-height:100vh}main{width:min(420px,85vw);text-align:center;padding:24px;border:1px solid #57756b;border-radius:18px;background:#1b3935}h1{font-size:27px;margin:0 0 12px}p{opacity:.94}a{display:inline-block;color:#a7d9e9;padding:7px 10px}button{background:#2d6c79;color:white;font:inherit;padding:9px 15px;border:0;border-radius:8px;cursor:pointer}.bar{height:5px;background:#45625b;border-radius:5px;overflow:hidden;margin:18px 0}.bar:before{content:"";display:block;width:35%;height:100%;background:#9ed6e0;animation:load 1.6s ease-in-out infinite alternate}@keyframes load{from{transform:translateX(-40%)}to{transform:translateX(220%)}}</style></head>
-<body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing the city and rare character encounters.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./city-lite.html">Play 2D Taxi Lite</a><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=drive16">Previous version</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
+<body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing the city and rare character encounters.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=drive16">Previous version</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="classic26",params=new URLSearchParams(location.search);
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="rare17-20261227",params=new URLSearchParams(location.search);
  const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the previous version."},9000);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
@@ -37,141 +37,8 @@
   if(!apply("gabzSeatTree15","GABZ SEAT AND TREE 15:"))throw Error("Sitting and vegetation update unavailable");
   if(!apply("gabzVehiclesXP16","GABZ VEHICLES AND XP 16:"))throw Error("Vehicle and wallet update unavailable");
   if(!apply("gabzRareNPC17","GABZ RARE NPC 17:"))throw Error("Rare NPC update unavailable");
-  // Only the concert lead changes. Keep original performer until the optional module succeeds.
-  // Seat and transport actions stay independent of the scrolling interaction list.
-  {
-    const change=(a,b)=>{if(!updated.includes(a))throw Error("City interaction missing: "+a.slice(0,36));updated=updated.replace(a,()=>b)};
-    change('desk(x,q),OFP(x,q+2.5','desk(x,q),ri===1&&ci===2?null:OFP(x,q+2.5');
-    change('SEATS=[{x:-78','SEATS=[{site:"office",x:OFX,z:OFZ+9.5,y:1.325,r:Math.PI,floor:.1},{x:-78');
-    change('let b=null,bd=3.4;SEATS.forEach','let b=null,bd=window.__sitT?5.5:5;SEATS.forEach');
-    change('Math.abs((JMP.y+1)-(s2.y||0))<2.4','Math.abs(JMP.y-seatFloor(s2))<1.9');
-    change('window.__sit=window.__sitT,window.__dance=null','window.__sit={...window.__sitT,approach:{x:$.current.x,z:$.current.z}},setSitT("stand"),window.__dance=null');
-    change('window.__seatExit=(st)=>{for','window.__seatExit=(st)=>{if(st.approach)return st.approach;for');
-    change('sitT&&Y7===null&&T("button",{onClick:SITTOGGLE,children:sitT==="sit"?"Sit down":"Stand up"}),','');
-    change('AW&&T("div",{className:"gabz-toast",role:"status",children:AW},AW),',`AW&&T("div",{className:"gabz-toast",role:"status",children:AW},AW),
-      y&&!fade&&!pickOpen&&!voiceOpen&&!jobOpen&&!EL&&!clothOpen&&!eM&&!QL&&!$L&&!JL&&!HU&&!r0&&Y7===null&&sitT&&n("div",{className:"city-actions23",children:[
-        sitT&&T("button",{onClick:SITTOGGLE,children:sitT==="sit"?"Sit down":"Stand up"}),
-      ]}),`);
-    change('window.__sitT=b};','window.__sitT!==b&&setSitT(b?"sit":null);window.__sitT=b};');
-    change('U7(i*13+j*7+k)<0.72','k!==0&&U7(i*13+j*7+k)<0.72');
-    change('M0.x+=(v0*G0+F1*H0)*d0,M0.z+=(n0*G0+R1*H0)*d0;if(!window.__interior&&!window.__sit)for(let car of [...vU,...sW])carBlock(M0,car);',`if(!window.__sit){
-      const dx=(v0*G0+F1*H0)*d0,dz=(n0*G0+R1*H0)*d0;
-      const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.18)),range=steps*.18+3;
-      const solids=[],vehicles=[];
-      function solid(x,z,w,d){
-        if(Math.abs(x-M0.x)<w+range&&Math.abs(z-M0.z)<d+range)solids.push({x,z,w,d})
-      }
-      function person(g){if(g?.visible&&Math.abs(g.position.y-JMP.y)<2)solid(g.position.x,g.position.z,.73,.73)}
-      if(dx||dz){
-        for(const b of I1)if(JMP.y<(b.h??99)-.15)solid(b.x,b.z,b.hw+.9,b.hd+.9);
-        for(const b of SEATS)if((b.site||null)===(window.__interior?window.__site:null)&&JMP.y<seatFloor(b)+.65)solid(b.x,b.z,1,1);
-        for(const a of DKA)if(a.site===(window.__interior?window.__site:null))person(a.p?.g);
-        if(!window.__interior){
-          for(const t of TREEPOS)if(t.a.visible)solid(t.x,t.z,.87,.87);
-          for(const t of nM)solid(t.x,t.z,.67,.67);
-          for(const a of hU)person(a.group);
-          for(const a of CRW)person(a.g);
-        }
-      }
-      if(!window.__interior)vehicles.push(...vU,...sW,PC);
-      // Slide along each face. A player already overlapping can back out.
-      function slide(axis,other,delta){
-        if(!delta)return;
-        const start=M0[axis],dir=Math.sign(delta);
-        let end=start+delta;
-        for(const b of solids){
-          if(Math.abs(M0[other]-b[other])>=(axis==="x"?b.d:b.w)-1e-6)continue;
-          const face=b[axis]-dir*(axis==="x"?b.w:b.d);
-          if((start-face)*dir<=1e-6&&(end-face)*dir>0)end=face
-        }
-        M0[axis]=end
-      }
-      for(let i=0;i<steps;i++){
-        slide("x","z",dx/steps);slide("z","x",dz/steps);
-        for(const car of vehicles)carBlock(M0,car)
-      }
-    }`);
-    change('let n=2+(sd%2),face=th+Math.PI;',`let n=2+(sd%2),face=th+Math.PI;
-      const [seatX,seatZ]=WL(sx,sz,th,-1.15,.7);
-      SEATS.push({x:seatX,z:seatZ,y:.97,r:face,floor:GKH(seatX,seatZ)});`);
-    change('if(gm?.userData.mainMan&&mode==="strut"&&!sit&&!window.__sleeping&&w.current===null)groundMainMan(gm);',`if(mode==="strut"&&!sit&&!window.__sleeping&&w.current===null){
-      const road23=window.__interior?null:GRroadAt(M0.x,M0.z,2.35);
-      const surface23=window.__interior?.105:road23?(road23.d>road23.s.o.w*.5?.165:.116):.015;
-      const target23=JMP.y+(JMP.y<.25?surface23:.015);
-      if(gm){
-        B9.updateMatrixWorld(true);
-        let bottom=Infinity;
-        for(const pair of seatRigBones(gm))bottom=Math.min(bottom,seatSole(pair));
-        if(Number.isFinite(bottom)&&Math.abs(target23-bottom)<3){seatRaise(gm,target23-bottom);gm.updateMatrixWorld(true)}
-        else if(gm.__soleCache){groundMainMan(gm);seatRaise(gm,target23-B9.position.y)}
-      }else if(k.current?.ftL&&k.current.ftR){
-        B9.updateWorldMatrix(true,true);
-        const bottom=Math.min(BBX(k.current.ftL).mn.y,BBX(k.current.ftR).mn.y);
-        if(Number.isFinite(bottom)&&Math.abs(bottom-JMP.y)<3)B9.position.y+=target23-bottom;
-      }
-    }`);
-    change('</head>',`<style>
-    .city-actions23{display:flex;gap:6px;justify-content:center;position:fixed;left:50%;transform:translateX(-50%);bottom:26%;width:max-content;max-width:96vw;z-index:1000;pointer-events:auto;padding-bottom:4px}
-    .city-actions23 button{background:#104f45;color:#fff;border-radius:14px;border:2px solid #a2f3d8;padding:10px 15px;font-size:15px;font-weight:800;min-height:44px;box-shadow:0 3px 8px #0004}
-    @media(max-width:760px){.city-actions23{flex-wrap:wrap;gap:4px}.city-actions23 button{padding:6px 7px;font-size:12px;min-height:44px}}
-    </style></head>`);
-  }
-  // Keep model size and collision scale together. Never substitute a miniature for a full car.
-  updated=updated.replace("j.scale.setScalar(1.25);j.userData.tall","j.scale.setScalar(big?1.25:hatch?1.64:1.56);j.userData.tall")
-    .replace('j.scale.setScalar(1.25);j.userData={vehicleType:"police pickup"','j.scale.setScalar(1.50);j.userData={vehicleType:"police pickup"')
-    .replace('car.scale.multiplyScalar((car.userData.tall?3.5:2.6)/height)', 'car.scale.setScalar(Math.max(car.scale.x*(car.userData.tall?3.5:2.6)/height,car.userData.tall?1.34:car.userData.vehicleType==="hatch"?1.64:car.userData.isPolice?1.5:1.56))')
-    .replace("const box=BBX(body);if(!(box.mx.y>.25&&box.mx.y<7))continue;",`const box=BBX(body);
-      const length22=box.mx.z-box.mn.z,width22=box.mx.x-box.mn.x;
-      if(!(box.mx.y>=1.20&&box.mx.y<7&&width22>=1.51&&length22>=.87*(hit.front+hit.back)))continue;
-      if(name==="bus"&&length22<7)continue;`)
-    .replace(/phoneView\.matches\?`Dumela, [^`]*`:`[^`]*walking tires you out!`/i,()=> '`Dumela, ${X6.current.name}! Follow a pink marker.`')
-    .replace('C("Pedestrian collision! Drive carefully.")','if(car===sW[w.current])C("Pedestrian collision! Drive carefully.")')
-    .replace('setTimeout(()=>C(""),4500)','setTimeout(()=>C(""),3200)')
-    .replace('window.__copNear=best?best.p:null;', 'window.__copNear=best&&bd<4?best.p:null;')
-    .replace('onClick:COPHELP,children:"Ask the officer for help"', 'onClick:COPHELP,className:"officer22",title:"Ask the officer for help","aria-label":"Ask the officer for help",children:T("span",{children:"Ask the officer for help"})')
-    .replace('</head>',`<style>
-      @keyframes clear22{from{opacity:1}to{opacity:0;visibility:hidden}}
-      body .gabz-toast{animation:clear22 .28s 2.85s forwards!important;pointer-events:none!important;max-width:min(92vw,540px)!important}
-      .officer22:before{content:"👮";font-size:19px}
-      .officer22 span{margin-left:6px;animation:shrink22 .2s 3s forwards}
-      @keyframes shrink22{to{font-size:0;margin:0;visibility:hidden}}
-      body .gc-action-buttons button.officer22:only-child{width:fit-content!important;min-width:42px!important;flex:none!important;margin:auto}
-      body .gc-action-dock:has(.gc-action-buttons > .officer22:only-child){background:transparent!important;box-shadow:none!important}
-      canvas[aria-label="Minimap of the explorable city"]+p{animation:clear22 .25s 6s forwards}
-    </style></head>`);
-  const stage21=`
-  let vocalist21=null,pending21=false,closed21=false,failed21=false;
-  function concert21(v,on,d){
-    if(closed21||failed21||d>80||!Y.current)return;
-    if(!vocalist21&&!pending21){
-      pending21=true;
-      import("./main-mall-singer.js?v=22").then(({makeSinger})=>{
-        if(closed21)return;
-        const lead=makeSinger({V8,u1,b1,TY,S1,rJ,r,t0,d1,RLmobile},window.__ctx?.());
-        const mount=new b1();mount.position.set(KX+.5,.6,KZ);mount.scale.setScalar(1.25);mount.rotation.y=Math.PI/2;
-        mount.add(lead.group);z.add(mount);vocalist21={lead,mount};AR.group.visible=false;
-      }).catch(e=>{failed21=true;console.warn("Using original concert singer",e)});
-    }
-    if(vocalist21)try{vocalist21.lead.update(v,on&&CSS.cur===CM,CM)}catch(e){
-      failed21=true;AR.group.visible=true;vocalist21.mount.visible=false;
-    }
-  }
-  `;
-  if(updated.includes("let AR=RF(16727170")&&updated.includes("DJU(v,on,d);if(d>80||!AR.group.visible)return;")){
-    updated=updated.replace("let AR=RF(16727170",()=>stage21+"let AR=RF(16727170")
-    .replace("DJU(v,on,d);if(d>80||!AR.group.visible)return;","DJU(v,on,d);concert21(v,on,d);if(d>80)return;")
-    .replace("rare17.closed=true;rareDrop17();","closed21=true;vocalist21?.lead.dispose();rare17.closed=true;rareDrop17();");
-  }
-  // Mount the interface synchronously even if React's scheduled task is delayed.
-  const mount='sM.createRoot(document.getElementById("root")).render(T(oM.default.StrictMode,{children:T(Bk,{})}));';
-  updated=updated.replace(mount,()=> 'const mountCity20=()=>{'+mount+'};typeof MD().flushSync==="function"?MD().flushSync(mountCity20):mountCity20();');
-  const rescue='<script>(function(){let finished=false;function fallback(){if(!finished){finished=true;location.replace("./city-lite.html")}}window.cityFallback20=fallback;const timer=setTimeout(fallback,45000);window.cityReady20=function(){finished=true;clearTimeout(timer)}})();<'+ '/script>';
-  updated=updated.replace(/<head[^>]*>/i,tag=>tag+rescue)
-    .replace('function fail(reason){done=false;', 'function fail(reason){if(!done&&window.cityFallback20){window.cityFallback20();return}done=false;')
-    .replace('done=true;timers.forEach(clearTimeout);panel.remove()', 'done=true;window.cityReady20();timers.forEach(clearTimeout);panel.remove()')
-    .replace('<a id="gabz-boot-lite"', '<a href="./city-lite.html">Play 2D Taxi Lite</a> <a id="gabz-boot-lite"');
   clearTimeout(timer);clearTimeout(slow);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{document.open();document.write(updated);document.close()}));
- }catch(error){clearTimeout(timer);clearTimeout(slow);location.replace("./city-lite.html");progress.hidden=true;console.error("Gaborone Life loading",error);status.textContent="The game could not finish loading.";hint.textContent="Try lightweight graphics or open the previous version. Check your connection and reload if needed."}
+ }catch(error){clearTimeout(timer);clearTimeout(slow);progress.hidden=true;console.error("Gaborone Life loading",error);status.textContent="The game could not finish loading.";hint.textContent="Try lightweight graphics or open the previous version. Check your connection and reload if needed."}
 })();
 </script></body></html>
