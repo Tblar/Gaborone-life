@@ -4,7 +4,7 @@
 <body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing the city and rare character encounters.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./city-lite.html">Play 2D Taxi Lite</a><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=drive16">Previous version</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="doors25",params=new URLSearchParams(location.search);
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="classic26",params=new URLSearchParams(location.search);
  const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the previous version."},9000);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
@@ -45,51 +45,12 @@
     change('SEATS=[{x:-78','SEATS=[{site:"office",x:OFX,z:OFZ+9.5,y:1.325,r:Math.PI,floor:.1},{x:-78');
     change('let b=null,bd=3.4;SEATS.forEach','let b=null,bd=window.__sitT?5.5:5;SEATS.forEach');
     change('Math.abs((JMP.y+1)-(s2.y||0))<2.4','Math.abs(JMP.y-seatFloor(s2))<1.9');
-    change('let s=oW(16775920,{minibus:!0,taxi:!0});s.group.position.set(S,0,v)','let s=oW(16775920,{taxi:true,style:"sedan"});s.group.position.set(S,0,v)');
-    change('C("Travel is paid. Walk to a landmark or transport stop to book.")',`{
-      const p=$.current;
-      const nearest=[...(window.__stops23||[]),...nM].map(stop=>({stop,d:Math.hypot(p.x-stop.x,p.z-stop.z)})).sort((a,b)=>a.d-b.d)[0];
-      const stop=nearest.stop,dir=["N","NE","E","SE","S","SW","W","NW"][(Math.round(Math.atan2(stop.x-p.x,p.z-stop.z)*4/Math.PI)+8)%8];
-      C(window.__interior?"Go outside to find a stop.":window.__sit?"Stand up to book a ride.":(stop.name||stop.mode.toUpperCase())+" stop · "+Math.round(nearest.d)+" m "+dir)
-    }`);
     change('window.__sit=window.__sitT,window.__dance=null','window.__sit={...window.__sitT,approach:{x:$.current.x,z:$.current.z}},setSitT("stand"),window.__dance=null');
     change('window.__seatExit=(st)=>{for','window.__seatExit=(st)=>{if(st.approach)return st.approach;for');
     change('sitT&&Y7===null&&T("button",{onClick:SITTOGGLE,children:sitT==="sit"?"Sit down":"Stand up"}),','');
-    change('PATCHSTOP()&&T("button",{onClick:()=>GU(!0),children:"Paid Taxi / Combi / Bus"}),','');
-    change('!inOff&&Y7===null&&enterT&&T("button",{onClick:()=>ENTERINT(window.__enterT),children:enterT}),','');
-    change('!inOff&&Y7===null&&!enterT&&N9&&T("button",{onClick:IL,children:N9==="office"?"Enter office / Jobs":N9==="home"?"Enter home":jL}),','');
-    change('let b=null,bd=4.6;EN.forEach','let b=null,bd=6;EN.forEach');
-    change('if(d<bd)bd=d,b=e}),window.__enterT=b','if(d<bd&&(!e.face25||(px-e.x)*e.face25.x+(pz-e.z)*e.face25.z> -1.2))bd=d,b=e}),window.__enterT=b');
-    change('window.__patchCars=sW;',`
-      // Keep the door, interaction point and return point on the same facade.
-      const panel25=new t0(1,1,1),frame25=MPC(0xffc85a),glass25=MPC(0x103c50);
-      for(const e of EN){
-        if(!SITES[e.kind]||["bus","minibus"].includes(e.kind))continue;
-        let x=e.x,q=e.z,nx=0,nz=1;
-        if(e.kind==="tower"){nx=x<0?1:-1;nz=0;x+=nx*11;q-=13.6}
-        else if(e.kind==="police"||e.kind==="club"){nx=-1;nz=0;x+=1.8}
-        else if(e.kind==="grocery"){nz=-1;q=11}
-        else q-=({airport:3.8,university:2,hospital:2,church:1.5,house:.25,clothes:.6}[e.kind]||0);
-        const base=GKH(x,q),depth=e.kind==="grocery"?2:3;
-        Object.assign(e,{x:x+nx,z:q+nz,rx:x+depth*nx,rz:q+depth*nz,face25:{x:nx,z:nz}});
-        function piece(mat,w,h,y,out,side=0){
-          const m=new r(panel25,mat);
-          m.scale.set(nx?.12:w,h,nx?w:.12);
-          m.position.set(x+nx*out+nz*side,base+y,q+nz*out-nx*side);z.add(m)
-        }
-        piece(frame25,2.1,3.35,1.675,.15);
-        piece(glass25,1.78,3.05,1.525,.26);
-        piece(frame25,.11,.8,1.48,.37,.58)
-      }
-      window.__patchCars=sW;`);
     change('AW&&T("div",{className:"gabz-toast",role:"status",children:AW},AW),',`AW&&T("div",{className:"gabz-toast",role:"status",children:AW},AW),
-      y&&!fade&&!pickOpen&&!voiceOpen&&!jobOpen&&!EL&&!clothOpen&&!eM&&!QL&&!$L&&!JL&&!HU&&!r0&&Y7===null&&(sitT||PATCHSTOP()||(!inOff&&(enterT||N9)&&!window.__sit))&&n("div",{className:"city-actions23",children:[
-        !inOff&&!window.__sit&&enterT&&T("button",{onClick:()=>ENTERINT(window.__enterT),children:enterT}),
-        !inOff&&!window.__sit&&!enterT&&N9&&T("button",{onClick:IL,children:N9==="office"?"Enter office / Jobs":N9==="home"?"Enter home":jL}),
+      y&&!fade&&!pickOpen&&!voiceOpen&&!jobOpen&&!EL&&!clothOpen&&!eM&&!QL&&!$L&&!JL&&!HU&&!r0&&Y7===null&&sitT&&n("div",{className:"city-actions23",children:[
         sitT&&T("button",{onClick:SITTOGGLE,children:sitT==="sit"?"Sit down":"Stand up"}),
-        PATCHSTOP()&&T("button",{className:"taxi24",onClick:()=>{setTravelMode("taxi");GU(!0)},children:"Take taxi"}),
-        PATCHSTOP()&&T("button",{onClick:()=>{setTravelMode("combi");GU(!0)},children:"Combi"}),
-        PATCHSTOP()&&T("button",{onClick:()=>{setTravelMode("bus");GU(!0)},children:"Bus"})
       ]}),`);
     change('window.__sitT=b};','window.__sitT!==b&&setSitT(b?"sit":null);window.__sitT=b};');
     change('U7(i*13+j*7+k)<0.72','k!==0&&U7(i*13+j*7+k)<0.72');
@@ -112,7 +73,7 @@
           for(const a of CRW)person(a.g);
         }
       }
-      if(!window.__interior)vehicles.push(...vU,...sW,PC,...TAXIG.map(group=>({group})));
+      if(!window.__interior)vehicles.push(...vU,...sW,PC);
       // Slide along each face. A player already overlapping can back out.
       function slide(axis,other,delta){
         if(!delta)return;
@@ -130,30 +91,9 @@
         for(const car of vehicles)carBlock(M0,car)
       }
     }`);
-    change('function PATCHSTOP(){let p=$.current;if(window.__interior||Y7!==null)return false;return nM.some(d=>Math.hypot(p.x-d.x,p.z-d.z)<12)||(window.__EN||[]).some(e=>["bus","minibus"].includes(e.kind)&&Math.hypot(p.x-e.x,p.z-e.z)<6)}',`function PATCHSTOP(){
-      if(window.__interior||window.__sit||Y7!==null)return null;
-      const p=$.current;let nearest=null,dist=Infinity;
-      for(const d of [...(window.__stops23||[]),...nM]){
-        const delta=Math.hypot(p.x-d.x,p.z-d.z);
-        if(delta<(d.mode==="taxi"?11:d.mode?8:12)&&delta<dist){nearest=d;dist=delta}
-      }
-      return nearest
-    }`);
-    change('if(PATCHSTOP())GU(!0);','if(PATCHSTOP()){setTravelMode(PATCHSTOP()?.mode||"taxi");GU(!0)}');
-    change('let DKSTOP=(bx,bz,dx,dz,kind,col,sd)=>{','window.__stops23=[{x:-18,z:-70,mode:"taxi"}];let DKSTOP=(bx,bz,dx,dz,kind,col,sd)=>{');
     change('let n=2+(sd%2),face=th+Math.PI;',`let n=2+(sd%2),face=th+Math.PI;
-      window.__stops23.push({x:sx,z:sz,mode:bus?"bus":"combi"});
       const [seatX,seatZ]=WL(sx,sz,th,-1.15,.7);
       SEATS.push({x:seatX,z:seatZ,y:.97,r:face,floor:GKH(seatX,seatZ)});`);
-    change('for(let stop of nM){let m=',`for(const vehicle of TAXIG){
-      const {x,z:q}=vehicle.position;
-      const sign=o1("TAXI • P20+");sign.position.set(x,5.3,q);sign.scale.set(5,1.25,1);z.add(sign);
-      window.__stops23.push({x,z:q,mode:"taxi"});
-    }
-    for(let stop of nM){let m=`);
-    change('let sign=o1("TRANSIT • "+stop.name);sign.position.set(stop.x,4.8,stop.z);sign.scale.set(8,2,1);z.add(sign)',`const level=GKH(stop.x,stop.z);m.position.y+=level;
-      const sign=o1("TAXI • COMBI • BUS");sign.position.set(stop.x,4.5+level,stop.z);sign.scale.set(7,1.65,1);z.add(sign);
-      for(let i=0;i<3;i++){const band=new r(new $8(.19,.19,.42,8),MPC([0xf8c436,0x32bb8b,0x2395ed][i]));band.position.set(stop.x,level+3.23-i*.46,stop.z);z.add(band)}`);
     change('if(gm?.userData.mainMan&&mode==="strut"&&!sit&&!window.__sleeping&&w.current===null)groundMainMan(gm);',`if(mode==="strut"&&!sit&&!window.__sleeping&&w.current===null){
       const road23=window.__interior?null:GRroadAt(M0.x,M0.z,2.35);
       const surface23=window.__interior?.105:road23?(road23.d>road23.s.o.w*.5?.165:.116):.015;
@@ -173,7 +113,6 @@
     change('</head>',`<style>
     .city-actions23{display:flex;gap:6px;justify-content:center;position:fixed;left:50%;transform:translateX(-50%);bottom:26%;width:max-content;max-width:96vw;z-index:1000;pointer-events:auto;padding-bottom:4px}
     .city-actions23 button{background:#104f45;color:#fff;border-radius:14px;border:2px solid #a2f3d8;padding:10px 15px;font-size:15px;font-weight:800;min-height:44px;box-shadow:0 3px 8px #0004}
-    .city-actions23 button.taxi24{background:#ffcf43;color:#182532;border-color:#fff0ad}
     @media(max-width:760px){.city-actions23{flex-wrap:wrap;gap:4px}.city-actions23 button{padding:6px 7px;font-size:12px;min-height:44px}}
     </style></head>`);
   }
