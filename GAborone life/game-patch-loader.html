@@ -4,7 +4,7 @@
 <body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing the city and rare character encounters.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./city-lite.html">Play 2D Taxi Lite</a><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=drive16">Previous version</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="walk24",params=new URLSearchParams(location.search);
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="doors25",params=new URLSearchParams(location.search);
  const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the previous version."},9000);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
@@ -56,11 +56,40 @@
     change('window.__seatExit=(st)=>{for','window.__seatExit=(st)=>{if(st.approach)return st.approach;for');
     change('sitT&&Y7===null&&T("button",{onClick:SITTOGGLE,children:sitT==="sit"?"Sit down":"Stand up"}),','');
     change('PATCHSTOP()&&T("button",{onClick:()=>GU(!0),children:"Paid Taxi / Combi / Bus"}),','');
+    change('!inOff&&Y7===null&&enterT&&T("button",{onClick:()=>ENTERINT(window.__enterT),children:enterT}),','');
+    change('!inOff&&Y7===null&&!enterT&&N9&&T("button",{onClick:IL,children:N9==="office"?"Enter office / Jobs":N9==="home"?"Enter home":jL}),','');
+    change('let b=null,bd=4.6;EN.forEach','let b=null,bd=6;EN.forEach');
+    change('if(d<bd)bd=d,b=e}),window.__enterT=b','if(d<bd&&(!e.face25||(px-e.x)*e.face25.x+(pz-e.z)*e.face25.z> -1.2))bd=d,b=e}),window.__enterT=b');
+    change('window.__patchCars=sW;',`
+      // Keep the door, interaction point and return point on the same facade.
+      const panel25=new t0(1,1,1),frame25=MPC(0xffc85a),glass25=MPC(0x103c50);
+      for(const e of EN){
+        if(!SITES[e.kind]||["bus","minibus"].includes(e.kind))continue;
+        let x=e.x,q=e.z,nx=0,nz=1;
+        if(e.kind==="tower"){nx=x<0?1:-1;nz=0;x+=nx*11;q-=13.6}
+        else if(e.kind==="police"||e.kind==="club"){nx=-1;nz=0;x+=1.8}
+        else if(e.kind==="grocery"){nz=-1;q=11}
+        else q-=({airport:3.8,university:2,hospital:2,church:1.5,house:.25,clothes:.6}[e.kind]||0);
+        const base=GKH(x,q),depth=e.kind==="grocery"?2:3;
+        Object.assign(e,{x:x+nx,z:q+nz,rx:x+depth*nx,rz:q+depth*nz,face25:{x:nx,z:nz}});
+        function piece(mat,w,h,y,out,side=0){
+          const m=new r(panel25,mat);
+          m.scale.set(nx?.12:w,h,nx?w:.12);
+          m.position.set(x+nx*out+nz*side,base+y,q+nz*out-nx*side);z.add(m)
+        }
+        piece(frame25,2.1,3.35,1.675,.15);
+        piece(glass25,1.78,3.05,1.525,.26);
+        piece(frame25,.11,.8,1.48,.37,.58)
+      }
+      window.__patchCars=sW;`);
     change('AW&&T("div",{className:"gabz-toast",role:"status",children:AW},AW),',`AW&&T("div",{className:"gabz-toast",role:"status",children:AW},AW),
-      y&&!fade&&!pickOpen&&!voiceOpen&&!jobOpen&&!EL&&!clothOpen&&!eM&&!QL&&!$L&&!JL&&!HU&&!r0&&Y7===null&&(sitT||PATCHSTOP())&&n("div",{className:"city-actions23",children:[
+      y&&!fade&&!pickOpen&&!voiceOpen&&!jobOpen&&!EL&&!clothOpen&&!eM&&!QL&&!$L&&!JL&&!HU&&!r0&&Y7===null&&(sitT||PATCHSTOP()||(!inOff&&(enterT||N9)&&!window.__sit))&&n("div",{className:"city-actions23",children:[
+        !inOff&&!window.__sit&&enterT&&T("button",{onClick:()=>ENTERINT(window.__enterT),children:enterT}),
+        !inOff&&!window.__sit&&!enterT&&N9&&T("button",{onClick:IL,children:N9==="office"?"Enter office / Jobs":N9==="home"?"Enter home":jL}),
         sitT&&T("button",{onClick:SITTOGGLE,children:sitT==="sit"?"Sit down":"Stand up"}),
         PATCHSTOP()&&T("button",{className:"taxi24",onClick:()=>{setTravelMode("taxi");GU(!0)},children:"Take taxi"}),
-        PATCHSTOP()&&T("button",{onClick:()=>{setTravelMode(PATCHSTOP()?.mode==="combi"?"combi":"bus");GU(!0)},children:"Combi · Bus"})
+        PATCHSTOP()&&T("button",{onClick:()=>{setTravelMode("combi");GU(!0)},children:"Combi"}),
+        PATCHSTOP()&&T("button",{onClick:()=>{setTravelMode("bus");GU(!0)},children:"Bus"})
       ]}),`);
     change('window.__sitT=b};','window.__sitT!==b&&setSitT(b?"sit":null);window.__sitT=b};');
     change('U7(i*13+j*7+k)<0.72','k!==0&&U7(i*13+j*7+k)<0.72');
@@ -145,7 +174,7 @@
     .city-actions23{display:flex;gap:6px;justify-content:center;position:fixed;left:50%;transform:translateX(-50%);bottom:26%;width:max-content;max-width:96vw;z-index:1000;pointer-events:auto;padding-bottom:4px}
     .city-actions23 button{background:#104f45;color:#fff;border-radius:14px;border:2px solid #a2f3d8;padding:10px 15px;font-size:15px;font-weight:800;min-height:44px;box-shadow:0 3px 8px #0004}
     .city-actions23 button.taxi24{background:#ffcf43;color:#182532;border-color:#fff0ad}
-    @media(max-width:760px){.city-actions23{flex-wrap:wrap}.city-actions23 button{padding:6px 8px;font-size:12px;min-height:38px}}
+    @media(max-width:760px){.city-actions23{flex-wrap:wrap;gap:4px}.city-actions23 button{padding:6px 7px;font-size:12px;min-height:44px}}
     </style></head>`);
   }
   // Keep model size and collision scale together. Never substitute a miniature for a full car.
