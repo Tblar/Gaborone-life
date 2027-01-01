@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botswana Trivia — All to Know About Botswana</title>
+
+  <!-- Google Fonts: Fraunces (Editorial Serif), Plus Jakarta Sans (Body), IBM Plex Mono (Badges/Stats) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --paper: #F5F2EB;
+      --surface: #FCFBF8;
+      --surface-hover: #FFFFFF;
+      --ink: #161616;
+      --stone: #5C5A55;
+      --hairline: #DDD6C8;
+      --bwblue: #3B82B6;
+      --bwblue-dark: #2B6590;
+      --bwblue-soft: rgba(59, 130, 182, 0.11);
+      --terracotta: #C45B33;
+      --terracotta-soft: rgba(196, 91, 51, 0.11);
+      --sage: #2D6A4F;
+      --sage-soft: rgba(45, 106, 79, 0.11);
+      --radius: 6px;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== SUBTLE BOTSWANA FLAG BAR ==================== */
+    .flag-bar {
+      display: grid;
+      grid-template-columns: 9fr 1fr 4fr 1fr 9fr;
+      height: 5px;
+      width: 100%;
+    }
+    .flag-blue { background-color: var(--bwblue); }
+    .flag-white { background-color: #FFFFFF; }
+    .flag-black { background-color: var(--ink); }
+
+    /* ==================== HEADER & NAVIGATION ==================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(252, 251, 248, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--stone);
+      border-left: 1px solid var(--hairline);
+      padding-left: 12px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper);
+      padding: 4px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--stone);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+
+    .nav-tab.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--surface);
+    }
+
+    .stat-chip strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== TYPOGRAPHY & CARDS ==================== */
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--bwblue);
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ==================== BUTTONS ==================== */
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--bwblue);
+      outline-offset: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+    .btn-primary:hover {
+      background: var(--bwblue-dark);
+    }
+
+    .btn-blue {
+      background: var(--bwblue);
+      color: #FFFFFF;
+    }
+    .btn-blue:hover {
+      background: var(--bwblue-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--stone);
+      padding: 8px 12px;
+    }
+    .btn-ghost:hover {
+      color: var(--ink);
+    }
+
+    /* ==================== TRIVIA SETUP SCREEN ==================== */
+    .setup-hero {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .setup-hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.18;
+      max-width: 720px;
+    }
+
+    .setup-hero p {
+      margin: 10px 0 0;
+      color: var(--stone);
+      max-width: 650px;
+      font-size: 0.96rem;
+    }
+
+    .setup-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--stone);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--stone);
+    }
+
+    .pill-btn.active .pill-count {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--surface);
+    }
+
+    .setup-controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--stone);
+      cursor: pointer;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .segmented button:last-child {
+      border-right: none;
+    }
+
+    .segmented button.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      background: var(--hairline);
+      border-radius: 999px;
+      transition: background-color 150ms ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 150ms ease;
+    }
+
+    .toggle-row input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-row input:checked + .toggle-switch {
+      background: var(--bwblue);
+    }
+
+    .toggle-row input:checked + .toggle-switch::after {
+      transform: translateX(18px);
+    }
+
+    .setup-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--stone);
+    }
+
+    /* ==================== ACTIVE QUIZ SCREEN ==================== */
+    .quiz-shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--stone);
+    }
+
+    .quiz-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .metric-badge {
+      padding: 4px 9px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .metric-badge.timer-warn {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--hairline);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--bwblue);
+      width: 0%;
+      transition: width 220ms ease;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cat-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--bwblue-soft);
+      color: var(--bwblue-dark);
+      font-weight: 500;
+    }
+
+    .question-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      line-height: 1.32;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--stone);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--ink);
+    }
+    .option-btn.correct .option-key {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .option-btn.wrong {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--ink);
+    }
+    .option-btn.wrong .option-key {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    .explanation-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--bwblue);
+      background: var(--paper);
+    }
+
+    .explanation-box.is-correct {
+      border-left-color: var(--sage);
+    }
+
+    .explanation-box.is-wrong {
+      border-left-color: var(--terracotta);
+    }
+
+    .explanation-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .explanation-box.is-correct .explanation-label { color: var(--sage); }
+    .explanation-box.is-wrong .explanation-label { color: var(--terracotta); }
+
+    .explanation-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .quiz-actions {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==================== SUMMARY SCREEN ==================== */
+    .summary-shell {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .rank-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 20px;
+    }
+
+    .rank-title {
+      font-size: 1.75rem;
+      margin-top: 4px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .summary-stat-box {
+      padding: 14px 16px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+    }
+
+    .summary-stat-box .label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--stone);
+      display: block;
+    }
+
+    .summary-stat-box .val {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .missed-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .missed-item {
+      padding: 16px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .missed-q {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0 0 8px;
+    }
+
+    .missed-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .missed-wrong { color: var(--terracotta); }
+    .missed-right { color: var(--sage); font-weight: 500; }
+
+    /* ==================== ALMANAC VIEW ==================== */
+    .almanac-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+
+    .almanac-search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .almanac-search {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      color: var(--ink);
+    }
+
+    .almanac-section {
+      margin-bottom: 36px;
+    }
+
+    .almanac-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .almanac-section-head h2 {
+      font-size: 1.35rem;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--stone);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .fact-note {
+      font-size: 0.8rem;
+      color: var(--stone);
+      margin-top: 3px;
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.88rem;
+      color: var(--bwblue-dark);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .almanac-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .almanac-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+    }
+
+    .almanac-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--stone);
+    }
+
+    .almanac-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .glossary-item {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .glossary-term {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .glossary-def {
+      font-size: 0.84rem;
+      color: var(--stone);
+      margin-top: 3px;
+    }
+
+    /* ==================== FOOTER & TOAST ==================== */
+    footer {
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--stone);
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      .brand-sub { display: none; }
+      .header-inner { padding: 10px 16px; }
+      .header-stats { width: 100%; justify-content: flex-start; }
+      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Botswana Flag Stripe -->
+  <div class="flag-bar" aria-hidden="true">
+    <div class="flag-blue"></div>
+    <div class="flag-white"></div>
+    <div class="flag-black"></div>
+    <div class="flag-white"></div>
+    <div class="flag-blue"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="header-inner">
+      <a href="../index.html" style="color:inherit;font-weight:700;text-decoration:none;padding:10px 0">← Games</a>
+      <a href="#top" class="brand" onclick="switchView('trivia'); return false;">
+        <span class="brand-title">Botswana Trivia</span>
+        <span class="brand-sub">All to know about Botswana</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Main views">
+        <button id="tabTrivia" class="nav-tab active" type="button" onclick="switchView('trivia')">Play Trivia</button>
+        <button id="tabAlmanac" class="nav-tab" type="button" onclick="switchView('almanac')">Botswana Almanac</button>
+      </nav>
+
+      <div class="header-stats">
+        <span class="stat-chip">Best: <strong id="hdrBestScore">0%</strong></span>
+        <span class="stat-chip">Mastered: <strong id="hdrMastered">0/42</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== VIEW 1: PLAY TRIVIA ==================== -->
+    <section id="viewTrivia">
+
+      <!-- 1A: Setup Screen -->
+      <div id="triviaSetup">
+        <div class="setup-hero">
+          <span class="eyebrow">42 Verified Questions · 6 Categories</span>
+          <h1>Test your knowledge of Botswana — from the Okavango to the Kgotla.</h1>
+          <p>Choose a topic, pick your session length, and learn the context behind every answer. Your best score and mastered questions are saved locally in your browser.</p>
+        </div>
+
+        <div class="card">
+          <span class="setup-section-label">1. Choose Topic</span>
+          <div id="categoryPills" class="pill-grid" role="group" aria-label="Trivia categories">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="setup-controls-row">
+            <div>
+              <span class="setup-section-label">2. Session Length</span>
+              <div class="segmented" role="group" aria-label="Session length">
+                <button type="button" class="active" data-len="10" onclick="setSessionLength(10, this)">10 Questions</button>
+                <button type="button" data-len="20" onclick="setSessionLength(20, this)">20 Questions</button>
+                <button type="button" data-len="all" onclick="setSessionLength('all', this)">All Questions</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="setup-section-label">3. Pacing</span>
+              <label class="toggle-row">
+                <input id="timerToggle" type="checkbox" />
+                <span class="toggle-switch"></span>
+                <span style="font-size: 0.88rem; font-weight: 500;">20-second timer per question</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setup-footer">
+            <span class="shortcut-hint">Shortcuts: Keys [1–4] to answer · [Enter] for next</span>
+            <button type="button" class="btn btn-primary" onclick="startQuiz()">Start Trivia Round &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: Active Quiz Screen -->
+      <div id="triviaActive" class="quiz-shell hidden">
+        <div class="quiz-topbar">
+          <span id="quizCounter">Question 1 of 10</span>
+          <div class="quiz-metrics">
+            <span id="quizTimerBadge" class="metric-badge hidden">20s</span>
+            <span class="metric-badge">Streak: <strong id="quizStreak">0</strong></span>
+            <span class="metric-badge">Score: <strong id="quizScore">0</strong></span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="quizProgressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="card">
+          <div class="question-meta">
+            <span id="questionCatTag" class="cat-tag">Category</span>
+            <button type="button" class="btn btn-ghost mono" style="font-size: 0.74rem;" onclick="quitQuiz()">Quit Round</button>
+          </div>
+
+          <h2 id="questionText" class="question-text"></h2>
+
+          <div id="optionsContainer" class="options-list">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="explanationBox" class="explanation-box hidden">
+            <span id="explanationLabel" class="explanation-label">Context / Did You Know</span>
+            <p id="explanationText" class="explanation-text"></p>
+          </div>
+
+          <div class="quiz-actions">
+            <span class="shortcut-hint" id="quizHintText">Press 1–4 to select an answer</span>
+            <button id="nextBtn" type="button" class="btn btn-blue hidden" onclick="nextQuestion()">Next Question &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C: End-of-Round Summary Screen -->
+      <div id="triviaSummary" class="summary-shell hidden">
+        <div class="card">
+          <div class="rank-banner">
+            <div>
+              <span class="eyebrow">Round Complete · Your Rank</span>
+              <h2 id="summaryRank" class="rank-title">Kalahari Guide</h2>
+              <p id="summaryRankDesc" style="margin: 6px 0 0; color: var(--stone); font-size: 0.92rem;"></p>
+            </div>
+          </div>
+
+          <div class="summary-stats">
+            <div class="summary-stat-box">
+              <span class="label">Score</span>
+              <span id="sumScore" class="val">0 / 10</span>
+            </div>
+            <div class="summary-stat-box">
+              <span class="label">Accuracy</span>
+              <span id="sumAccuracy" class="val">0%</span>
+            </div>
+            <div class="summary-stat-box">
+              <span class="label">Best Streak</span>
+              <span id="sumStreak" class="val">0</span>
+            </div>
+            <div class="summary-stat-box">
+              <span class="label">Total Mastered</span>
+              <span id="sumMastered" class="val">0 / 42</span>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary" onclick="startQuiz()">Play Again</button>
+            <button type="button" class="btn btn-outline" onclick="copyResults()">Copy Result</button>
+            <button type="button" class="btn btn-outline" onclick="backToSetup()">Change Topics</button>
+            <button type="button" class="btn btn-ghost" onclick="switchView('almanac')">Study in Almanac &rarr;</button>
+          </div>
+
+          <div id="missedSection" class="hidden" style="border-top: 1px solid var(--hairline); padding-top: 20px;">
+            <h3 style="font-size: 1.15rem;">Review Missed Questions</h3>
+            <div id="missedList" class="missed-list"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW 2: BOTSWANA ALMANAC ==================== -->
+    <section id="viewAlmanac" class="hidden">
+      <div class="almanac-header">
+        <div>
+          <span class="eyebrow">Reference Guide</span>
+          <h1 style="font-size: clamp(1.65rem, 3vw, 2.2rem);">Botswana Almanac — All to Know</h1>
+        </div>
+        <div class="almanac-search-wrap">
+          <input
+            id="almanacSearch"
+            class="almanac-search"
+            type="text"
+            placeholder="Filter facts, places, Setswana, food..."
+            oninput="filterAlmanac(this.value)"
+          />
+        </div>
+      </div>
+
+      <div id="almanacEmpty" class="card hidden" style="margin-bottom: 24px;">
+        <p style="margin: 0; color: var(--stone);">No matching entries in the Almanac. Try clearing your search filter.</p>
+      </div>
+
+      <!-- Section 1: Fast Facts -->
+      <div class="almanac-section" data-section>
+        <div class="almanac-section-head">
+          <h2>Fast Facts</h2>
+          <span class="mono" style="font-size: 0.72rem; color: var(--stone);">Republic of Botswana</span>
+        </div>
+        <div class="facts-grid" id="almanacFastFacts"></div>
+      </div>
+
+      <!-- Section 2: Key Historical Timeline -->
+      <div class="almanac-section" data-section>
+        <div class="almanac-section-head">
+          <h2>Key Historical Timeline</h2>
+          <span class="mono" style="font-size: 0.72rem; color: var(--stone);">1885 — Present</span>
+        </div>
+        <div class="timeline-list" id="almanacTimeline"></div>
+      </div>
+
+      <!-- Section 3: Geography & UNESCO Wonders -->
+      <div class="almanac-section" data-section>
+        <div class="almanac-section-head">
+          <h2>Geography &amp; UNESCO Wonders</h2>
+          <span class="mono" style="font-size: 0.72rem; color: var(--stone);">Southern Africa</span>
+        </div>
+        <div class="two-col-grid" id="almanacGeo"></div>
+      </div>
+
+      <!-- Section 4: Culture & Essential Setswana Glossary -->
+      <div class="almanac-section" data-section>
+        <div class="almanac-section-head">
+          <h2>Culture &amp; Essential Setswana</h2>
+          <span class="mono" style="font-size: 0.72rem; color: var(--stone);">Language &amp; Tradition</span>
+        </div>
+        <div class="glossary-grid" id="almanacGlossary"></div>
+      </div>
+
+      <!-- Section 5: Traditional Food & Drink -->
+      <div class="almanac-section" data-section>
+        <div class="almanac-section-head">
+          <h2>Traditional Food &amp; Drink</h2>
+          <span class="mono" style="font-size: 0.72rem; color: var(--stone);">Botswana Kitchen</span>
+        </div>
+        <div class="two-col-grid" id="almanacFood"></div>
+      </div>
+
+      <!-- Section 6: Wildlife & Economy -->
+      <div class="almanac-section" data-section>
+        <div class="almanac-section-head">
+          <h2>Wildlife, Economy &amp; Modern Milestones</h2>
+          <span class="mono" style="font-size: 0.72rem; color: var(--stone);">Diamonds, Conservation &amp; Sport</span>
+        </div>
+        <div class="two-col-grid" id="almanacEconomy"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Botswana Trivia — Self-contained reference &amp; quiz</span>
+      <span>Pula! · UTC+2 · +267 · .bw</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    // ==================== 1. VERIFIED 42-QUESTION BANK ====================
+    const QUESTIONS = [
+      // ---------- HISTORY & POLITICS (7) ----------
+      {
+        id: 'hp-1',
+        category: 'History & Politics',
+        q: 'On what date did Botswana gain independence from Britain?',
+        options: ['30 September 1966', '18 April 1980', '21 March 1990', '24 October 1964'],
+        answer: 0,
+        explanation: 'Botswana became an independent republic on 30 September 1966, peacefully transitioning from British protection.'
+      },
+      {
+        id: 'hp-2',
+        category: 'History & Politics',
+        q: 'What was Botswana called before independence in 1966?',
+        options: ['Northern Rhodesia', 'Bechuanaland Protectorate', 'South West Africa', 'Basutoland'],
+        answer: 1,
+        explanation: 'From 1885 until independence in 1966, the territory was administered by Britain as the Bechuanaland Protectorate.'
+      },
+      {
+        id: 'hp-3',
+        category: 'History & Politics',
+        q: 'Who served as the first President of Botswana?',
+        options: ['Quett Masire', 'Festus Mogae', 'Sir Seretse Khama', 'Ian Khama'],
+        answer: 2,
+        explanation: 'Sir Seretse Khama led the country to independence and served as Botswana’s first President from 1966 until his death in 1980.'
+      },
+      {
+        id: 'hp-4',
+        category: 'History & Politics',
+        q: 'Who was elected as Botswana’s 6th President in the historic 2024 general election?',
+        options: ['Mokgweetsi Masisi', 'Duma Boko', 'Dumelang Saleshando', 'Slumber Tsogwane'],
+        answer: 1,
+        explanation: 'Duma Boko of the Umbrella for Democratic Change (UDC) became Botswana’s 6th President in November 2024, marking the first peaceful transfer of power from the BDP since 1966.'
+      },
+      {
+        id: 'hp-5',
+        category: 'History & Politics',
+        q: 'Which three chiefs are honored at the Three Dikgosi Monument in Gaborone CBD?',
+        options: [
+          'Khama III, Sebele I, and Bathoen I',
+          'Sechele I, Kgari I, and Gaborone',
+          'Linchwe I, Moremi II, and Letsholathebe',
+          'Khama III, Kgama IV, and Masire'
+        ],
+        answer: 0,
+        explanation: 'In 1895, Dikgosi Khama III, Sebele I, and Bathoen I traveled to Britain to petition Queen Victoria for direct British protection against Cecil Rhodes’s British South Africa Company.'
+      },
+      {
+        id: 'hp-6',
+        category: 'History & Politics',
+        q: 'What distinction does Botswana hold regarding democratic governance in Africa?',
+        options: [
+          'First country to adopt a parliamentary monarchy',
+          'Longest uninterrupted multiparty democracy in Africa',
+          'Only country without a written constitution',
+          'First nation to hold digital-only elections'
+        ],
+        answer: 1,
+        explanation: 'Since 1966, Botswana has held free, regular multiparty elections without interruption, making it Africa’s longest continuous multiparty democracy.'
+      },
+      {
+        id: 'hp-7',
+        category: 'History & Politics',
+        q: 'Which regional organization has its headquarters in Gaborone?',
+        options: ['African Union (AU)', 'ECOWAS', 'Southern African Development Community (SADC)', 'East African Community (EAC)'],
+        answer: 2,
+        explanation: 'Gaborone hosts the headquarters of the Southern African Development Community (SADC), which coordinates regional economic and political integration.'
+      },
+
+      // ---------- GEOGRAPHY & NATURE (7) ----------
+      {
+        id: 'gn-1',
+        category: 'Geography & Nature',
+        q: 'Which four countries share a border with Botswana?',
+        options: [
+          'South Africa, Namibia, Zimbabwe, and Zambia',
+          'South Africa, Namibia, Angola, and Mozambique',
+          'Zimbabwe, Zambia, Malawi, and Namibia',
+          'South Africa, Lesotho, Zimbabwe, and Namibia'
+        ],
+        answer: 0,
+        explanation: 'Landlocked in Southern Africa, Botswana borders South Africa, Namibia, Zimbabwe, and meets Zambia at a short riverine border near Kazungula.'
+      },
+      {
+        id: 'gn-2',
+        category: 'Geography & Nature',
+        q: 'What makes the Kazungula Bridge, opened in 2021, geographically notable?',
+        options: [
+          'It is the longest suspension bridge in Africa',
+          'It connects Botswana and Zambia near the world’s only quadripoint region',
+          'It crosses the Okavango Delta',
+          'It links Gaborone directly to Johannesburg'
+        ],
+        answer: 1,
+        explanation: 'The curved Kazungula Bridge spans the Zambezi River linking Botswana and Zambia right where Botswana, Namibia, Zambia, and Zimbabwe nearly meet.'
+      },
+      {
+        id: 'gn-3',
+        category: 'Geography & Nature',
+        q: 'Roughly what percentage of Botswana’s land area is covered by the Kalahari Desert?',
+        options: ['About 25–30%', 'About 45–50%', 'About 70–80%', 'Over 95%'],
+        answer: 2,
+        explanation: 'The Kalahari—a semi-arid sandy savanna whose name derives from the Tswana word for "great thirst"—covers roughly 70% to 80% of Botswana.'
+      },
+      {
+        id: 'gn-4',
+        category: 'Geography & Nature',
+        q: 'Why is the Okavango Delta, a UNESCO World Heritage site, geographically unique?',
+        options: [
+          'It is the world’s largest inland delta; its river never reaches the ocean',
+          'It is fed entirely by underground hot springs',
+          'It is the highest-altitude wetland on Earth',
+          'It flows northward into the Atlantic Ocean'
+        ],
+        answer: 0,
+        explanation: 'The Okavango River empties into the Kalahari basin rather than the sea, fanning out into seasonal channels and lagoons that form the world’s largest inland delta.'
+      },
+      {
+        id: 'gn-5',
+        category: 'Geography & Nature',
+        q: 'Which UNESCO World Heritage site in Botswana is nicknamed the "Louvre of the Desert"?',
+        options: ['Makgadikgadi Pans', 'Tsodilo Hills', 'Kgale Hill', 'Kubuleng Caves'],
+        answer: 1,
+        explanation: 'Tsodilo Hills holds over 4,500 ancient rock paintings in a small area of the Kalahari, making it one of the highest concentrations of rock art in the world.'
+      },
+      {
+        id: 'gn-6',
+        category: 'Geography & Nature',
+        q: 'What are the Makgadikgadi Pans the remains of?',
+        options: [
+          'An ancient volcanic caldera',
+          'A dried-up prehistoric super-lake (Lake Makgadikgadi)',
+          'A former ocean bay',
+          'A glacial valley'
+        ],
+        answer: 1,
+        explanation: 'One of the largest salt-flat systems on Earth, the Makgadikgadi Pans are the evaporated basin of ancient Lake Makgadikgadi.'
+      },
+      {
+        id: 'gn-7',
+        category: 'Geography & Nature',
+        q: 'Approximately what share of Botswana’s land is protected as national parks and game reserves?',
+        options: ['About 10%', 'About 20%', 'About 38%', 'About 65%'],
+        answer: 2,
+        explanation: 'Around 38% of Botswana’s territory is dedicated to wildlife conservation, including Chobe National Park and the Central Kalahari Game Reserve.'
+      },
+
+      // ---------- CULTURE & SETSWANA (7) ----------
+      {
+        id: 'cs-1',
+        category: 'Culture & Setswana',
+        q: 'What is the literal meaning of the country’s name, "Botswana"?',
+        options: ['Land of Rain', 'Land of the Tswana', 'Home of the Zebra', 'Great Thirst'],
+        answer: 1,
+        explanation: 'Botswana means "Land of the Tswana." A single citizen is a Motswana, and the people collectively are Batswana.'
+      },
+      {
+        id: 'cs-2',
+        category: 'Culture & Setswana',
+        q: 'What does the Botswana national motto "Pula" mean in Setswana?',
+        options: ['Unity', 'Freedom', 'Rain (and blessing)', 'Strength'],
+        answer: 2,
+        explanation: 'In an arid climate, rain is life. "Pula" means rain and is also used as a blessing, cheer, and the name of Botswana’s currency.'
+      },
+      {
+        id: 'cs-3',
+        category: 'Culture & Setswana',
+        q: 'In Botswana’s flag, what do the light blue and the black-and-white stripes symbolize?',
+        options: [
+          'Blue = sky; black & white = diamonds and coal',
+          'Blue = water/rain; black & white = racial harmony',
+          'Blue = Okavango; black & white = night and day',
+          'Blue = peace; black & white = cattle herds'
+        ],
+        answer: 1,
+        explanation: 'The sky-blue field represents water and rain (Pula), while the central black stripe bordered by white symbolizes racial harmony and the zebra.'
+      },
+      {
+        id: 'cs-4',
+        category: 'Culture & Setswana',
+        q: 'What is a "Kgotla" in traditional Botswana society?',
+        options: [
+          'A ceremonial harvest dance',
+          'A traditional community assembly and public meeting place',
+          'A clay granary for storing sorghum',
+          'A seasonal cattle post'
+        ],
+        answer: 1,
+        explanation: 'The Kgotla is a traditional village forum presided over by a Kgosi (chief), where community members practice Therisanyo (consultation) and consensus-building.'
+      },
+      {
+        id: 'cs-5',
+        category: 'Culture & Setswana',
+        q: 'Which Setswana concept describes humanity, respect, and compassion toward others?',
+        options: ['Botho', 'Mabele', 'Kgotla', 'Thebe'],
+        answer: 0,
+        explanation: 'Botho—Botswana’s equivalent of Ubuntu—embodies respect, courtesy, and the idea that a person is a person through other people.'
+      },
+      {
+        id: 'cs-6',
+        category: 'Culture & Setswana',
+        q: 'If someone greets you with "Dumela, le kae?" and you want to say "Thank you", which Setswana phrase do you use?',
+        options: ['Ke a leboga', 'Pula fela', 'Go siame', 'Tsamaya sentle'],
+        answer: 0,
+        explanation: '"Dumela" means hello, "Le kae?" means how are you (plural/respectful), and "Ke a leboga" means thank you.'
+      },
+      {
+        id: 'cs-7',
+        category: 'Culture & Setswana',
+        q: 'What is the title of Botswana’s national anthem?',
+        options: ['Nkosi Sikelel’ iAfrika', 'Fatshe leno la rona', 'Pula ya Botswana', 'Gaborone ke legae'],
+        answer: 1,
+        explanation: '"Fatshe leno la rona" ("Blessed Be This Noble Land") was written and composed by Kgalemang Tumediso Motsete.'
+      },
+
+      // ---------- FOOD & DRINK (7) ----------
+      {
+        id: 'fd-1',
+        category: 'Food & Drink',
+        q: 'How is Botswana’s national dish, Seswaa, traditionally prepared?',
+        options: [
+          'Grilled over mopane coals with chili marinade',
+          'Slow-boiled beef or goat with salt in a three-legged iron pot, then pounded until shredded',
+          'Deep-fried strips of sun-dried venison',
+          'Baked in clay with pumpkin leaves'
+        ],
+        answer: 1,
+        explanation: 'Seswaa (or chotlho) is slow-cooked in a three-legged pot (potjie) with just water and salt until tender, then pounded into tender shreds.'
+      },
+      {
+        id: 'fd-2',
+        category: 'Food & Drink',
+        q: 'What is "Phane", a popular high-protein traditional delicacy in Botswana?',
+        options: [
+          'Roasted groundnuts',
+          'Mopane worms (emperor moth caterpillars)',
+          'Smoked Okavango bream',
+          'Wild Kalahari truffles'
+        ],
+        answer: 1,
+        explanation: 'Phane are edible mopane worms harvested from mopane trees, typically dried and then stewed with onions and tomatoes or eaten crispy.'
+      },
+      {
+        id: 'fd-3',
+        category: 'Food & Drink',
+        q: 'What gives "Bogobe jwa lerotse" its distinctive sweet flavor and golden color?',
+        options: ['Honey and turmeric', 'Lerotse (a yellow melon)', 'Sweet potato', 'Baobab fruit pulp'],
+        answer: 1,
+        explanation: 'Bogobe jwa lerotse is a beloved sorghum porridge cooked with lerotse, a mild yellow melon, often served at weddings and celebrations.'
+      },
+      {
+        id: 'fd-4',
+        category: 'Food & Drink',
+        q: 'What is "Ting" in Botswana cuisine?',
+        options: [
+          'A spiced ginger beer',
+          'Fermented sour sorghum porridge',
+          'A fried dough pastry',
+          'A beef and peanut stew'
+        ],
+        answer: 1,
+        explanation: 'Ting is a tangy, fermented sorghum porridge made by letting sorghum meal ferment in warm water before cooking; it pairs closely with seswaa.'
+      },
+      {
+        id: 'fd-5',
+        category: 'Food & Drink',
+        q: 'Which traditional dish consists of cooked goat, sheep, or beef tripe and intestines?',
+        options: ['Serobe', 'Dikgobe', 'Magwinya', 'Morogo'],
+        answer: 0,
+        explanation: 'Serobe is a flavorful tripe dish frequently served alongside bogobe or ting at family gatherings and weddings.'
+      },
+      {
+        id: 'fd-6',
+        category: 'Food & Drink',
+        q: 'What are the two main ingredients in "Dikgobe"?',
+        options: ['Rice and lentils', 'Samp (crushed maize) and beans', 'Sorghum and milk', 'Millet and pumpkin'],
+        answer: 1,
+        explanation: 'Dikgobe is a hearty, comforting staple made by slow-simmering samp (dried, cracked maize kernels) together with beans.'
+      },
+      {
+        id: 'fd-7',
+        category: 'Food & Drink',
+        q: 'What are "Magwinya" (often sold fresh at street stalls and bakeries across Botswana)?',
+        options: [
+          'Grilled beef skewers',
+          'Deep-fried sweet dough balls (fat cakes / vetkoek)',
+          'Steamed sorghum dumplings',
+          'Sun-dried melon slices'
+        ],
+        answer: 1,
+        explanation: 'Magwinya are golden, fluffy fried dough cakes—an everyday breakfast or snack across Gaborone, Francistown, and beyond.'
+      },
+
+      // ---------- ECONOMY & LANDMARKS (7) ----------
+      {
+        id: 'el-1',
+        category: 'Economy & Landmarks',
+        q: 'In what year did Botswana introduce the Pula currency, replacing the South African Rand?',
+        options: ['1966', '1971', '1976', '1982'],
+        answer: 2,
+        explanation: 'Botswana launched the Pula (subdivided into 100 Thebe, meaning "shield") on 23 August 1976, a decade after independence.'
+      },
+      {
+        id: 'el-2',
+        category: 'Economy & Landmarks',
+        q: 'Which mine in Botswana is widely recognized as the richest diamond mine in the world by value?',
+        options: ['Orapa Mine', 'Jwaneng Mine', 'Letlhakane Mine', 'Damtshaa Mine'],
+        answer: 1,
+        explanation: 'Jwaneng Mine—often called the "Prince of Mines"—produces high-value gem diamonds and is the richest diamond mine globally by value.'
+      },
+      {
+        id: 'el-3',
+        category: 'Economy & Landmarks',
+        q: 'Which Botswana diamond mine is the largest by surface area?',
+        options: ['Jwaneng Mine', 'Orapa Mine', 'Karowe Mine', 'Lerala Mine'],
+        answer: 1,
+        explanation: 'Opened in 1971, Orapa Mine is the world’s largest diamond mine by area and helped transform Botswana’s post-independence economy.'
+      },
+      {
+        id: 'el-4',
+        category: 'Economy & Landmarks',
+        q: 'Who was the capital city of Gaborone named after?',
+        options: [
+          'A British colonial governor',
+          'Kgosi Gaborone of the Batlokwa people',
+          'The river running through the city',
+          'A 19th-century explorer'
+        ],
+        answer: 1,
+        explanation: 'Gaborone is named after Kgosi Gaborone, the Batlokwa chief who settled his people nearby in the late 19th century.'
+      },
+      {
+        id: 'el-5',
+        category: 'Economy & Landmarks',
+        q: 'Besides diamonds and tourism, which traditional agricultural sector has historically been a pillar of Botswana’s economy?',
+        options: ['Coffee plantations', 'Beef and cattle ranching', 'Cocoa farming', 'Tea exports'],
+        answer: 1,
+        explanation: 'Cattle ranching is central to Botswana’s economy and heritage; historically, the nation has often had more cattle than people.'
+      },
+      {
+        id: 'el-6',
+        category: 'Economy & Landmarks',
+        q: 'What are Botswana’s international telephone calling code and internet country-code top-level domain?',
+        options: ['+267 and .bw', '+263 and .bt', '+264 and .bw', '+27 and .bo'],
+        answer: 0,
+        explanation: 'Botswana uses the international dialing code +267, the internet domain .bw, and operates on Central Africa Time (UTC+2).'
+      },
+      {
+        id: 'el-7',
+        category: 'Economy & Landmarks',
+        q: 'What are Botswana’s official national animal and national bird?',
+        options: [
+          'African Elephant and African Fish Eagle',
+          'Plains Zebra and Kori Bustard',
+          'Lion and Lilac-breasted Roller',
+          'Giraffe and Secretarybird'
+        ],
+        answer: 1,
+        explanation: 'The Plains Zebra (featured on the coat of arms) is Botswana’s national animal, and the Kori Bustard—one of the world’s heaviest flying birds—is the national bird.'
+      },
+
+      // ---------- SPORTS & MODERN BW (7) ----------
+      {
+        id: 'sm-1',
+        category: 'Sports & Modern BW',
+        q: 'Who won Botswana’s first-ever Olympic gold medal at the Paris 2024 Games?',
+        options: ['Isaac Makwala', 'Letsile Tebogo', 'Amantle Montsho', 'Bayapo Ndori'],
+        answer: 1,
+        explanation: 'Sprinter Letsile Tebogo won the men’s 200m final at Paris 2024 in an African record 19.46 seconds, earning Botswana’s first Olympic gold medal.'
+      },
+      {
+        id: 'sm-2',
+        category: 'Sports & Modern BW',
+        q: 'Who won Botswana’s very first Olympic medal (a silver in the 800m at London 2012)?',
+        options: ['Nijel Amos', 'Letsile Tebogo', 'Baboloki Thebe', 'Kabelo Kgosiemang'],
+        answer: 0,
+        explanation: 'Nijel Amos ran 1:41.73 in the men’s 800m at London 2012 to claim silver and deliver Botswana’s first Olympic medal.'
+      },
+      {
+        id: 'sm-3',
+        category: 'Sports & Modern BW',
+        q: 'What is the nickname of Botswana’s men’s national football team?',
+        options: ['The Kalahari Lions', 'The Zebras', 'The Blue Elephants', 'The Dikgosi'],
+        answer: 1,
+        explanation: 'Botswana’s national football team is affectionately known as "The Zebras" (Dipitse), wearing sky-blue, black, and white.'
+      },
+      {
+        id: 'sm-4',
+        category: 'Sports & Modern BW',
+        q: 'Which park in northern Botswana is famous for hosting the largest concentration of African elephants on Earth?',
+        options: ['Chobe National Park', 'Gemsbok National Park', 'Khama Rhino Sanctuary', 'Mokolodi Nature Reserve'],
+        answer: 0,
+        explanation: 'Botswana is home to over 130,000 African elephants—the world’s largest population—with huge herds gathering along the Chobe River.'
+      },
+      {
+        id: 'sm-5',
+        category: 'Sports & Modern BW',
+        q: 'What are the official language and the national language of Botswana?',
+        options: [
+          'Setswana is official; Kalanga is national',
+          'English is the official language; Setswana is the national language',
+          'English and Afrikaans are both official',
+          'Setswana is the sole official language'
+        ],
+        answer: 1,
+        explanation: 'English is Botswana’s official language for government and business, while Setswana is the national language spoken by the vast majority of citizens alongside Kalanga, San click languages, and others.'
+      },
+      {
+        id: 'sm-6',
+        category: 'Sports & Modern BW',
+        q: 'How many principal Tswana tribes (merafe) are traditionally recognized in Botswana’s Ntlo ya Dikgosi framework?',
+        options: ['4', '6', '8', '12'],
+        answer: 2,
+        explanation: 'Eight principal Tswana tribes are historically recognized: Bakgatla, Bakwena, Balete, Bangwato, Bangwaketse, Barolong, Batawana, and Batlokwa.'
+      },
+      {
+        id: 'sm-7',
+        category: 'Sports & Modern BW',
+        q: 'In addition to the Big Five, Botswana’s Okavango and Linyanti regions are a vital stronghold for which endangered predator?',
+        options: ['Ethiopian Wolf', 'African Wild Dog (Painted Wolf)', 'Snow Leopard', 'Barbary Lion'],
+        answer: 1,
+        explanation: 'Botswana’s vast protected wilderness supports one of Africa’s healthiest populations of endangered African wild dogs (Lycaon pictus).'
+      }
+    ];
+
+    const CATEGORIES = [
+      'All Topics',
+      'History & Politics',
+      'Geography & Nature',
+      'Culture & Setswana',
+      'Food & Drink',
+      'Economy & Landmarks',
+      'Sports & Modern BW'
+    ];
+
+    // ==================== 2. BOTSWANA ALMANAC DATA ====================
+    const ALMANAC = {
+      fastFacts: [
+        { label: 'Official Name', value: 'Republic of Botswana', note: 'Meaning "Land of the Tswana"' },
+        { label: 'Capital City', value: 'Gaborone', note: 'Named after Kgosi Gaborone; SADC HQ' },
+        { label: 'Independence', value: '30 September 1966', note: 'Formerly Bechuanaland Protectorate' },
+        { label: 'Currency', value: 'Pula (BWP) & 100 Thebe', note: 'Introduced 1976; Pula = rain, Thebe = shield' },
+        { label: 'Languages', value: 'English & Setswana', note: 'Official: English · National: Setswana (+ Kalanga, San)' },
+        { label: 'National Motto', value: 'Pula', note: 'Rain / Blessing' },
+        { label: 'National Symbols', value: 'Plains Zebra & Kori Bustard', note: 'Anthem: "Fatshe leno la rona"' },
+        { label: 'Calling / Web / Time', value: '+267 · .bw · UTC+2', note: 'Central Africa Time (CAT)' },
+        { label: 'People', value: 'Motswana (sg) / Batswana (pl)', note: '8 principal Tswana tribes + diverse communities' },
+        { label: 'Current President', value: 'Duma Boko (6th)', note: 'Elected Nov 2024 (UDC); 1st President: Sir Seretse Khama' }
+      ],
+      timeline: [
+        { year: '1885', title: 'Bechuanaland Protectorate Established', desc: 'Britain establishes a protectorate over the Tswana territories in Southern Africa.' },
+        { year: '1895', title: 'Three Dikgosi Journey to Britain', desc: 'Khama III, Sebele I, and Bathoen I petition Queen Victoria to keep Bechuanaland under direct British protection rather than Cecil Rhodes’s company.' },
+        { year: '1966', title: 'Independence (30 September)', desc: 'Botswana becomes an independent republic with Sir Seretse Khama as its first President.' },
+        { year: '1971', title: 'Orapa Diamond Mine Opens', desc: 'Commercial diamond mining begins, fueling rapid investment in schools, clinics, and roads.' },
+        { year: '1976', title: 'The Pula Replaces the Rand', desc: 'Botswana launches its own sovereign currency, the Pula (100 Thebe), on 23 August.' },
+        { year: '2012', title: 'First Olympic Medal', desc: 'Nijel Amos wins silver in the men’s 800m at the London Olympic Games.' },
+        { year: '2021', title: 'Kazungula Bridge Opens', desc: 'A landmark curved rail-and-road bridge across the Zambezi links Botswana and Zambia near the quadripoint.' },
+        { year: '2024', title: 'First Olympic Gold & Historic Election', desc: 'Letsile Tebogo wins 200m gold at Paris 2024; in November, Duma Boko (UDC) becomes Botswana’s 6th President.' }
+      ],
+      geography: [
+        { tag: 'UNESCO World Heritage', title: 'Okavango Delta', desc: 'The world’s largest inland delta. Fed by the Okavango River, its waters fan out into the Kalahari basin and never reach the ocean.' },
+        { tag: 'UNESCO World Heritage', title: 'Tsodilo Hills', desc: 'Nicknamed the "Louvre of the Desert," this sacred quartzite range contains over 4,500 ancient rock paintings and Botswana’s highest point.' },
+        { tag: 'Semi-Arid Savanna', title: 'Kalahari Desert', desc: 'Covers 70–80% of Botswana. Its name stems from the Tswana word for "great thirst," yet it supports rich wildlife in the Central Kalahari Game Reserve.' },
+        { tag: 'Salt Flats', title: 'Makgadikgadi Pans', desc: 'One of the largest salt-pan complexes on Earth, formed from the evaporation of prehistoric Lake Makgadikgadi.' },
+        { tag: 'Borders & Quadripoint', title: 'Landlocked Crossroads', desc: 'Borders South Africa, Namibia, Zimbabwe, and Zambia—meeting at the famous Kazungula quadripoint region.' },
+        { tag: 'Protected Land', title: 'Chobe & Conservation', desc: 'Around 38% of Botswana is protected as parks and reserves, anchored by Chobe National Park and its vast elephant herds.' }
+      ],
+      glossary: [
+        { term: 'Botho', def: 'Humanity, respect, courtesy, and compassion—a foundational Botswana value.' },
+        { term: 'Therisanyo', def: 'Consultation and consensus-building before making community decisions.' },
+        { term: 'Kgotla', def: 'Traditional public assembly and community court led by a chief.' },
+        { term: 'Kgosi (pl. Dikgosi)', def: 'Traditional chief or leader of a community (morafe).' },
+        { term: 'Dumela', def: 'Hello / Greetings (universal Setswana greeting).' },
+        { term: 'Le kae?', def: 'How are you? (respectful / plural form).' },
+        { term: 'Ke a leboga', def: 'Thank you.' },
+        { term: 'Pula', def: 'Rain, blessing, cheer, and the national currency.' }
+      ],
+      food: [
+        { tag: 'National Dish', title: 'Seswaa', desc: 'Beef or goat slow-boiled with salt in a three-legged iron pot until tender, then pounded into shreds.' },
+        { tag: 'Staple Porridge', title: 'Bogobe jwa lerotse', desc: 'Sorghum (mabele) porridge simmered with yellow lerotse melon for a subtly sweet flavor.' },
+        { tag: 'Fermented Staple', title: 'Ting', desc: 'Tangy, fermented sour sorghum porridge—a classic accompaniment to seswaa and stews.' },
+        { tag: 'Local Delicacy', title: 'Phane', desc: 'Mopane worms harvested from mopane trees, dried and cooked with tomatoes and onions or eaten crisp.' },
+        { tag: 'Traditional Feast', title: 'Serobe', desc: 'Seasoned tripe and intestines, commonly prepared for weddings and family celebrations.' },
+        { tag: 'Everyday Comfort', title: 'Dikgobe & Magwinya', desc: 'Dikgobe is slow-cooked samp (crushed maize) and beans; Magwinya are golden fried dough cakes (fat cakes).' }
+      ],
+      economy: [
+        { tag: 'Diamonds', title: 'World Leader by Value', desc: 'Botswana is the world’s leading diamond producer by value, anchored by Jwaneng (richest) and Orapa (largest by area).' },
+        { tag: 'Wildlife', title: '130,000+ Elephants', desc: 'Home to the largest African elephant population on Earth, plus the Big Five and endangered African wild dogs.' },
+        { tag: 'Agriculture', title: 'Beef & Cattle Heritage', desc: 'Cattle ranching is a historic economic pillar; Botswana has long been known for having more cattle than people.' },
+        { tag: 'Governance & Sport', title: 'Democracy & Athletics', desc: 'Africa’s longest uninterrupted multiparty democracy, home to the Botswana Zebras and Olympic champion Letsile Tebogo.' }
+      ]
+    };
+
+    // ==================== 3. PERSISTENT STATE (localStorage) ====================
+    const STORAGE_KEY = 'bw_trivia_state_v1';
+    let savedStats = { bestAccuracy: 0, masteredIds: [] };
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.bestAccuracy === 'number') savedStats.bestAccuracy = parsed.bestAccuracy;
+        if (Array.isArray(parsed.masteredIds)) savedStats.masteredIds = parsed.masteredIds;
+      }
+    } catch (e) {
+      // Fallback if localStorage is unavailable
+    }
+
+    function persistStats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStats));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('hdrBestScore').textContent = `${savedStats.bestAccuracy}%`;
+      document.getElementById('hdrMastered').textContent = `${savedStats.masteredIds.length}/${QUESTIONS.length}`;
+    }
+
+    // ==================== 4. QUIZ RUNTIME STATE ====================
+    let selectedCategory = 'All Topics';
+    let sessionLength = 10;
+    let quizQueue = [];
+    let currentIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let bestRoundStreak = 0;
+    let answered = false;
+    let missedQuestions = [];
+    let timerEnabled = false;
+    let timeLeft = 20;
+    let timerInterval = null;
+
+    // ==================== 5. VIEW SWITCHING ====================
+    function switchView(view) {
+      const isTrivia = view === 'trivia';
+      document.getElementById('viewTrivia').classList.toggle('hidden', !isTrivia);
+      document.getElementById('viewAlmanac').classList.toggle('hidden', isTrivia);
+      document.getElementById('tabTrivia').classList.toggle('active', isTrivia);
+      document.getElementById('tabAlmanac').classList.toggle('active', !isTrivia);
+      if (!isTrivia) stopTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 6. TRIVIA SETUP ====================
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const count = cat === 'All Topics'
+          ? QUESTIONS.length
+          : QUESTIONS.filter((q) => q.category === cat).length;
+        const active = selectedCategory === cat ? 'active' : '';
+        return `
+          <button type="button" class="pill-btn ${active}" onclick="selectCategory('${cat}')">
+            <span>${cat}</span>
+            <span class="pill-count">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryPills();
+    }
+
+    function setSessionLength(len, btn) {
+      sessionLength = len;
+      document.querySelectorAll('.segmented button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ==================== 7. QUIZ ENGINE ====================
+    function startQuiz() {
+      const pool = selectedCategory === 'All Topics'
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.category === selectedCategory);
+
+      const shuffled = shuffleArray(pool);
+      quizQueue = sessionLength === 'all' ? shuffled : shuffled.slice(0, Math.min(sessionLength, shuffled.length));
+
+      currentIndex = 0;
+      score = 0;
+      streak = 0;
+      bestRoundStreak = 0;
+      missedQuestions = [];
+      timerEnabled = document.getElementById('timerToggle').checked;
+
+      document.getElementById('triviaSetup').classList.add('hidden');
+      document.getElementById('triviaSummary').classList.add('hidden');
+      document.getElementById('triviaActive').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      answered = false;
+      const item = quizQueue[currentIndex];
+      const total = quizQueue.length;
+
+      document.getElementById('quizCounter').textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById('quizStreak').textContent = streak;
+      document.getElementById('quizScore').textContent = score;
+      document.getElementById('quizProgressFill').style.width = `${(currentIndex / total) * 100}%`;
+      document.getElementById('questionCatTag').textContent = item.category;
+      document.getElementById('questionText').textContent = item.q;
+
+      const optionsEl = document.getElementById('optionsContainer');
+      optionsEl.innerHTML = item.options.map((opt, idx) => `
+        <button type="button" class="option-btn" data-idx="${idx}" onclick="handleAnswer(${idx})">
+          <span class="option-key">${idx + 1}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('explanationBox').classList.add('hidden');
+      document.getElementById('nextBtn').classList.add('hidden');
+      document.getElementById('quizHintText').textContent = 'Press 1–4 to select an answer';
+
+      const timerBadge = document.getElementById('quizTimerBadge');
+      if (timerEnabled) {
+        timeLeft = 20;
+        timerBadge.textContent = `${timeLeft}s`;
+        timerBadge.classList.remove('hidden', 'timer-warn');
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          timerBadge.textContent = `${timeLeft}s`;
+          if (timeLeft <= 5) timerBadge.classList.add('timer-warn');
+          if (timeLeft <= 0) {
+            stopTimer();
+            handleAnswer(-1); // Time expired
+          }
+        }, 1000);
+      } else {
+        timerBadge.classList.add('hidden');
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+      stopTimer();
+
+      const item = quizQueue[currentIndex];
+      const isCorrect = selectedIdx === item.answer;
+      const buttons = document.querySelectorAll('#optionsContainer .option-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIdx) {
+          btn.classList.add('wrong');
+        } else {
+          btn.classList.add('dimmed');
+        }
+      });
+
+      const expBox = document.getElementById('explanationBox');
+      const expLabel = document.getElementById('explanationLabel');
+      expBox.classList.remove('hidden', 'is-correct', 'is-wrong');
+
+      if (isCorrect) {
+        score++;
+        streak++;
+        if (streak > bestRoundStreak) bestRoundStreak = streak;
+        if (!savedStats.masteredIds.includes(item.id)) {
+          savedStats.masteredIds.push(item.id);
+          persistStats();
+        }
+        expBox.classList.add('is-correct');
+        expLabel.textContent = 'Correct · Context / Did You Know';
+      } else {
+        streak = 0;
+        missedQuestions.push({
+          q: item.q,
+          yourAnswer: selectedIdx === -1 ? 'Time expired' : item.options[selectedIdx],
+          correctAnswer: item.options[item.answer],
+          explanation: item.explanation
+        });
+        expBox.classList.add('is-wrong');
+        expLabel.textContent = selectedIdx === -1 ? 'Time Up · Context / Did You Know' : 'Not Quite · Context / Did You Know';
+      }
+
+      document.getElementById('quizStreak').textContent = streak;
+      document.getElementById('quizScore').textContent = score;
+      document.getElementById('explanationText').textContent = item.explanation;
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.textContent = currentIndex + 1 >= quizQueue.length ? 'View Summary →' : 'Next Question →';
+      nextBtn.classList.remove('hidden');
+      document.getElementById('quizHintText').textContent = 'Press Enter to continue';
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      currentIndex++;
+      if (currentIndex >= quizQueue.length) {
+        showSummary();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function quitQuiz() {
+      stopTimer();
+      backToSetup();
+    }
+
+    function backToSetup() {
+      document.getElementById('triviaActive').classList.add('hidden');
+      document.getElementById('triviaSummary').classList.add('hidden');
+      document.getElementById('triviaSetup').classList.remove('hidden');
+    }
+
+    function getRank(accuracy) {
+      if (accuracy >= 90) return { title: 'Kgosi ya Kitsiso', desc: 'Chief of Knowledge — an outstanding command of Botswana’s history, culture, and geography.' };
+      if (accuracy >= 70) return { title: 'Kalahari Guide', desc: 'Sharp local knowledge across Botswana’s landmarks, heritage, and modern milestones.' };
+      if (accuracy >= 45) return { title: 'Gaborone Local', desc: 'Solid foundation! Explore the Botswana Almanac to master the remaining details.' };
+      return { title: 'Moeng (Visitor)', desc: 'Dumela! A great starting point — browse the Almanac and try another round.' };
+    }
+
+    function showSummary() {
+      stopTimer();
+      const total = quizQueue.length;
+      const accuracy = Math.round((score / total) * 100);
+      if (accuracy > savedStats.bestAccuracy) {
+        savedStats.bestAccuracy = accuracy;
+        persistStats();
+      }
+
+      const rank = getRank(accuracy);
+      document.getElementById('summaryRank').textContent = rank.title;
+      document.getElementById('summaryRankDesc').textContent = rank.desc;
+      document.getElementById('sumScore').textContent = `${score} / ${total}`;
+      document.getElementById('sumAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('sumStreak').textContent = bestRoundStreak;
+      document.getElementById('sumMastered').textContent = `${savedStats.masteredIds.length} / ${QUESTIONS.length}`;
+
+      const missedSection = document.getElementById('missedSection');
+      const missedList = document.getElementById('missedList');
+      if (missedQuestions.length > 0) {
+        missedSection.classList.remove('hidden');
+        missedList.innerHTML = missedQuestions.map((m) => `
+          <div class="missed-item">
+            <p class="missed-q">${m.q}</p>
+            <div class="missed-meta">
+              <span class="missed-wrong">Your answer: ${m.yourAnswer}</span>
+              <span class="missed-right">Correct: ${m.correctAnswer}</span>
+            </div>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--stone);">${m.explanation}</p>
+          </div>
+        `).join('');
+      } else {
+        missedSection.classList.add('hidden');
+      }
+
+      document.getElementById('triviaActive').classList.add('hidden');
+      document.getElementById('triviaSummary').classList.remove('hidden');
+    }
+
+    function copyResults() {
+      const total = quizQueue.length;
+      const accuracy = Math.round((score / total) * 100);
+      const rank = getRank(accuracy).title;
+      const text = `Botswana Trivia (${selectedCategory}) — ${score}/${total} (${accuracy}%) · Streak: ${bestRoundStreak} · Rank: ${rank}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Result copied to clipboard');
+    }
+
+    // Keyboard shortcuts: 1-4 to answer, Enter for next
+    document.addEventListener('keydown', (e) => {
+      const quizVisible = !document.getElementById('triviaActive').classList.contains('hidden');
+      const triviaViewVisible = !document.getElementById('viewTrivia').classList.contains('hidden');
+      if (!quizVisible || !triviaViewVisible) return;
+
+      if (!answered && ['1', '2', '3', '4'].includes(e.key)) {
+        handleAnswer(Number(e.key) - 1);
+      } else if (answered && e.key === 'Enter') {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // ==================== 8. ALMANAC RENDERING & SEARCH ====================
+    function renderAlmanac() {
+      document.getElementById('almanacFastFacts').innerHTML = ALMANAC.fastFacts.map((f) => `
+        <div class="fact-card" data-searchable="${(f.label + ' ' + f.value + ' ' + f.note).toLowerCase()}">
+          <span class="fact-label">${f.label}</span>
+          <div class="fact-value">${f.value}</div>
+          <div class="fact-note">${f.note}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('almanacTimeline').innerHTML = ALMANAC.timeline.map((t) => `
+        <div class="timeline-item" data-searchable="${(t.year + ' ' + t.title + ' ' + t.desc).toLowerCase()}">
+          <div class="timeline-year">${t.year}</div>
+          <div>
+            <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">${t.title}</strong>
+            <span style="font-size: 0.88rem; color: var(--stone);">${t.desc}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const renderCards = (items) => items.map((c) => `
+        <article class="almanac-card" data-searchable="${(c.tag + ' ' + c.title + ' ' + c.desc).toLowerCase()}">
+          <span class="almanac-tag">${c.tag}</span>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+        </article>
+      `).join('');
+
+      document.getElementById('almanacGeo').innerHTML = renderCards(ALMANAC.geography);
+      document.getElementById('almanacFood').innerHTML = renderCards(ALMANAC.food);
+      document.getElementById('almanacEconomy').innerHTML = renderCards(ALMANAC.economy);
+
+      document.getElementById('almanacGlossary').innerHTML = ALMANAC.glossary.map((g) => `
+        <div class="glossary-item" data-searchable="${(g.term + ' ' + g.def).toLowerCase()}">
+          <div class="glossary-term">${g.term}</div>
+          <div class="glossary-def">${g.def}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterAlmanac(query) {
+      const q = query.trim().toLowerCase();
+      let totalVisible = 0;
+
+      document.querySelectorAll('#viewAlmanac [data-section]').forEach((sec) => {
+        const items = sec.querySelectorAll('[data-searchable]');
+        let sectionMatches = 0;
+        items.forEach((el) => {
+          const match = !q || el.getAttribute('data-searchable').includes(q);
+          el.classList.toggle('hidden', !match);
+          if (match) sectionMatches++;
+        });
+        sec.classList.toggle('hidden', sectionMatches === 0);
+        totalVisible += sectionMatches;
+      });
+
+      document.getElementById('almanacEmpty').classList.toggle('hidden', totalVisible > 0);
+    }
+
+    // ==================== 9. TOAST & INIT ====================
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    updateHeaderStats();
+    renderCategoryPills();
+    renderAlmanac();
+  </script>
+</body>
+</html>
