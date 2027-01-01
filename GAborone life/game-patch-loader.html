@@ -4,7 +4,7 @@
 <body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing the city and rare character encounters.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./city-lite.html">Play 2D Taxi Lite</a><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=drive16">Previous version</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="stops23",params=new URLSearchParams(location.search);
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="walk24",params=new URLSearchParams(location.search);
  const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the previous version."},9000);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
@@ -43,7 +43,7 @@
     const change=(a,b)=>{if(!updated.includes(a))throw Error("City interaction missing: "+a.slice(0,36));updated=updated.replace(a,()=>b)};
     change('desk(x,q),OFP(x,q+2.5','desk(x,q),ri===1&&ci===2?null:OFP(x,q+2.5');
     change('SEATS=[{x:-78','SEATS=[{site:"office",x:OFX,z:OFZ+9.5,y:1.325,r:Math.PI,floor:.1},{x:-78');
-    change('let b=null,bd=3.4;SEATS.forEach','let b=null,bd=4.25;SEATS.forEach');
+    change('let b=null,bd=3.4;SEATS.forEach','let b=null,bd=window.__sitT?5.5:5;SEATS.forEach');
     change('Math.abs((JMP.y+1)-(s2.y||0))<2.4','Math.abs(JMP.y-seatFloor(s2))<1.9');
     change('let s=oW(16775920,{minibus:!0,taxi:!0});s.group.position.set(S,0,v)','let s=oW(16775920,{taxi:true,style:"sedan"});s.group.position.set(S,0,v)');
     change('C("Travel is paid. Walk to a landmark or transport stop to book.")',`{
@@ -56,22 +56,62 @@
     change('window.__seatExit=(st)=>{for','window.__seatExit=(st)=>{if(st.approach)return st.approach;for');
     change('sitT&&Y7===null&&T("button",{onClick:SITTOGGLE,children:sitT==="sit"?"Sit down":"Stand up"}),','');
     change('PATCHSTOP()&&T("button",{onClick:()=>GU(!0),children:"Paid Taxi / Combi / Bus"}),','');
-    change('n("div",{className:"gc-action-dock",children:[',`n("div",{className:"gc-action-dock",children:[
-      !shift&&Y7===null&&(sitT||PATCHSTOP())&&n("div",{className:"city-actions23",children:[
+    change('AW&&T("div",{className:"gabz-toast",role:"status",children:AW},AW),',`AW&&T("div",{className:"gabz-toast",role:"status",children:AW},AW),
+      y&&!fade&&!pickOpen&&!voiceOpen&&!jobOpen&&!EL&&!clothOpen&&!eM&&!QL&&!$L&&!JL&&!HU&&!r0&&Y7===null&&(sitT||PATCHSTOP())&&n("div",{className:"city-actions23",children:[
         sitT&&T("button",{onClick:SITTOGGLE,children:sitT==="sit"?"Sit down":"Stand up"}),
-        !window.__sit&&PATCHSTOP()&&T("button",{onClick:()=>{setTravelMode(PATCHSTOP()?.mode||"taxi");GU(!0)},children:"Taxi · Combi · Bus"})
+        PATCHSTOP()&&T("button",{className:"taxi24",onClick:()=>{setTravelMode("taxi");GU(!0)},children:"Take taxi"}),
+        PATCHSTOP()&&T("button",{onClick:()=>{setTravelMode(PATCHSTOP()?.mode==="combi"?"combi":"bus");GU(!0)},children:"Combi · Bus"})
       ]}),`);
+    change('window.__sitT=b};','window.__sitT!==b&&setSitT(b?"sit":null);window.__sitT=b};');
+    change('U7(i*13+j*7+k)<0.72','k!==0&&U7(i*13+j*7+k)<0.72');
+    change('M0.x+=(v0*G0+F1*H0)*d0,M0.z+=(n0*G0+R1*H0)*d0;if(!window.__interior&&!window.__sit)for(let car of [...vU,...sW])carBlock(M0,car);',`if(!window.__sit){
+      const dx=(v0*G0+F1*H0)*d0,dz=(n0*G0+R1*H0)*d0;
+      const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.18)),range=steps*.18+3;
+      const solids=[],vehicles=[];
+      function solid(x,z,w,d){
+        if(Math.abs(x-M0.x)<w+range&&Math.abs(z-M0.z)<d+range)solids.push({x,z,w,d})
+      }
+      function person(g){if(g?.visible&&Math.abs(g.position.y-JMP.y)<2)solid(g.position.x,g.position.z,.73,.73)}
+      if(dx||dz){
+        for(const b of I1)if(JMP.y<(b.h??99)-.15)solid(b.x,b.z,b.hw+.9,b.hd+.9);
+        for(const b of SEATS)if((b.site||null)===(window.__interior?window.__site:null)&&JMP.y<seatFloor(b)+.65)solid(b.x,b.z,1,1);
+        for(const a of DKA)if(a.site===(window.__interior?window.__site:null))person(a.p?.g);
+        if(!window.__interior){
+          for(const t of TREEPOS)if(t.a.visible)solid(t.x,t.z,.87,.87);
+          for(const t of nM)solid(t.x,t.z,.67,.67);
+          for(const a of hU)person(a.group);
+          for(const a of CRW)person(a.g);
+        }
+      }
+      if(!window.__interior)vehicles.push(...vU,...sW,PC,...TAXIG.map(group=>({group})));
+      // Slide along each face. A player already overlapping can back out.
+      function slide(axis,other,delta){
+        if(!delta)return;
+        const start=M0[axis],dir=Math.sign(delta);
+        let end=start+delta;
+        for(const b of solids){
+          if(Math.abs(M0[other]-b[other])>=(axis==="x"?b.d:b.w)-1e-6)continue;
+          const face=b[axis]-dir*(axis==="x"?b.w:b.d);
+          if((start-face)*dir<=1e-6&&(end-face)*dir>0)end=face
+        }
+        M0[axis]=end
+      }
+      for(let i=0;i<steps;i++){
+        slide("x","z",dx/steps);slide("z","x",dz/steps);
+        for(const car of vehicles)carBlock(M0,car)
+      }
+    }`);
     change('function PATCHSTOP(){let p=$.current;if(window.__interior||Y7!==null)return false;return nM.some(d=>Math.hypot(p.x-d.x,p.z-d.z)<12)||(window.__EN||[]).some(e=>["bus","minibus"].includes(e.kind)&&Math.hypot(p.x-e.x,p.z-e.z)<6)}',`function PATCHSTOP(){
       if(window.__interior||window.__sit||Y7!==null)return null;
       const p=$.current;let nearest=null,dist=Infinity;
       for(const d of [...(window.__stops23||[]),...nM]){
         const delta=Math.hypot(p.x-d.x,p.z-d.z);
-        if(delta<(d.mode?8:12)&&delta<dist){nearest=d;dist=delta}
+        if(delta<(d.mode==="taxi"?11:d.mode?8:12)&&delta<dist){nearest=d;dist=delta}
       }
       return nearest
     }`);
     change('if(PATCHSTOP())GU(!0);','if(PATCHSTOP()){setTravelMode(PATCHSTOP()?.mode||"taxi");GU(!0)}');
-    change('let DKSTOP=(bx,bz,dx,dz,kind,col,sd)=>{','window.__stops23=[];let DKSTOP=(bx,bz,dx,dz,kind,col,sd)=>{');
+    change('let DKSTOP=(bx,bz,dx,dz,kind,col,sd)=>{','window.__stops23=[{x:-18,z:-70,mode:"taxi"}];let DKSTOP=(bx,bz,dx,dz,kind,col,sd)=>{');
     change('let n=2+(sd%2),face=th+Math.PI;',`let n=2+(sd%2),face=th+Math.PI;
       window.__stops23.push({x:sx,z:sz,mode:bus?"bus":"combi"});
       const [seatX,seatZ]=WL(sx,sz,th,-1.15,.7);
@@ -102,9 +142,9 @@
       }
     }`);
     change('</head>',`<style>
-    .city-actions23{display:flex;gap:6px;justify-content:center;position:sticky;top:0;z-index:4;pointer-events:auto;padding-bottom:4px}
+    .city-actions23{display:flex;gap:6px;justify-content:center;position:fixed;left:50%;transform:translateX(-50%);bottom:26%;width:max-content;max-width:96vw;z-index:1000;pointer-events:auto;padding-bottom:4px}
     .city-actions23 button{background:#104f45;color:#fff;border-radius:14px;border:2px solid #a2f3d8;padding:10px 15px;font-size:15px;font-weight:800;min-height:44px;box-shadow:0 3px 8px #0004}
-    .city-actions23 button+button{background:#164f83}
+    .city-actions23 button.taxi24{background:#ffcf43;color:#182532;border-color:#fff0ad}
     @media(max-width:760px){.city-actions23{flex-wrap:wrap}.city-actions23 button{padding:6px 8px;font-size:12px;min-height:38px}}
     </style></head>`);
   }
