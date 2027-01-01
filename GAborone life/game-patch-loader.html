@@ -37,6 +37,30 @@
   if(!apply("gabzSeatTree15","GABZ SEAT AND TREE 15:"))throw Error("Sitting and vegetation update unavailable");
   if(!apply("gabzVehiclesXP16","GABZ VEHICLES AND XP 16:"))throw Error("Vehicle and wallet update unavailable");
   if(!apply("gabzRareNPC17","GABZ RARE NPC 17:"))throw Error("Rare NPC update unavailable");
+  // Only the concert lead changes. Keep original performer until the optional module succeeds.
+  const stage21=`
+  let vocalist21=null,pending21=false,closed21=false,failed21=false;
+  function concert21(v,on,d){
+    if(closed21||failed21||d>80||!Y.current)return;
+    if(!vocalist21&&!pending21){
+      pending21=true;
+      import("./main-mall-singer.js?v=21").then(({makeSinger})=>{
+        if(closed21)return;
+        const lead=makeSinger({V8,u1,b1,TY,S1,rJ,r,t0,d1,RLmobile},window.__ctx?.());
+        const mount=new b1();mount.position.set(KX+.5,.6,KZ);mount.scale.setScalar(1.25);mount.rotation.y=Math.PI/2;
+        mount.add(lead.group);z.add(mount);vocalist21={lead,mount};AR.group.visible=false;
+      }).catch(e=>{failed21=true;console.warn("Using original concert singer",e)});
+    }
+    if(vocalist21)try{vocalist21.lead.update(v,on&&CSS.cur===CM,CM)}catch(e){
+      failed21=true;AR.group.visible=true;vocalist21.mount.visible=false;
+    }
+  }
+  `;
+  if(updated.includes("let AR=RF(16727170")&&updated.includes("DJU(v,on,d);if(d>80||!AR.group.visible)return;")){
+    updated=updated.replace("let AR=RF(16727170",()=>stage21+"let AR=RF(16727170")
+    .replace("DJU(v,on,d);if(d>80||!AR.group.visible)return;","DJU(v,on,d);concert21(v,on,d);if(d>80)return;")
+    .replace("rare17.closed=true;rareDrop17();","closed21=true;vocalist21?.lead.dispose();rare17.closed=true;rareDrop17();");
+  }
   // Mount the interface synchronously even if React's scheduled task is delayed.
   const mount='sM.createRoot(document.getElementById("root")).render(T(oM.default.StrictMode,{children:T(Bk,{})}));';
   updated=updated.replace(mount,()=> 'const mountCity20=()=>{'+mount+'};typeof MD().flushSync==="function"?MD().flushSync(mountCity20):mountCity20();');
