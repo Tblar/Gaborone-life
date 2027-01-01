@@ -24,7 +24,10 @@ export function makeSinger({V8,u1,b1,TY,S1,rJ,r,t0,d1,RLmobile},ctx){
   const mic=new b1(),metal=new S1({color:0x20232c}),grille=new S1({color:0xe5bb68});
   mic.add(new r(new t0(.046,.046,.27),metal));
   const tip=new r(new d1(.055,12,8),grille);tip.position.z=-.135;mic.add(tip);
-  mic.position.set(.05,.244,.30);mic.rotation.x=.42;head.add(mic);
+  // Palm center in the right forearm's local coordinates.
+  mic.name="Handheld microphone";mic.position.set(.135,-.342,.008);elbR.add(mic);
+  const axis=mic.position.clone().set(0,0,-1),target=axis.clone();
+  let lift=0,previous=performance.now();
   let track,source,analyser,buf,stream,prev=0,avg=0,last=-2,period=.5,offset=0,hit=0,attempt=0;
   function reset(audio){
     source?.disconnect();stream?.getTracks().forEach(t=>t.stop());
@@ -71,7 +74,13 @@ export function makeSinger({V8,u1,b1,TY,S1,rJ,r,t0,d1,RLmobile},ctx){
     head.rotation.set(.055*hit,-.2*sway,-.05*sway);
     legL.rotation.x=-.19*left;legR.rotation.x=-.19*right;
     shL.rotation.x=.38*left;shR.rotation.x=.38*right;
-    armR.rotation.set(-1.18,0,.04);elbR.rotation.set(-1.26,0,-.54);
+    const now=performance.now(),dt=Math.min(.1,(now-previous)/1000);previous=now;
+    lift+=((active?1:0)-lift)*(1-Math.exp(-dt*7));
+    armR.rotation.set(-.24-lift*(1.04+.033*sway),0,.05);
+    elbR.rotation.set(-.46-lift*1.39,0,-.24-lift*.74);
+    // Aim the grille toward the mouth without attaching the handle to the face.
+    target.set(0,.158,.165);head.localToWorld(target);elbR.worldToLocal(target);
+    target.sub(mic.position).normalize();mic.quaternion.setFromUnitVectors(axis,target);
     armL.rotation.set(-.22-.32*left,0,active?-(move===1?2.36+.32*sway:move===2?1.3+.42*sway:.28+.27*bounce):-.12);
     elbL.rotation.x=-.26-.46*bounce;
   }

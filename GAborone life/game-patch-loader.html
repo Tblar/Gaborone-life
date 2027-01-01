@@ -4,7 +4,7 @@
 <body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing the city and rare character encounters.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./city-lite.html">Play 2D Taxi Lite</a><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=drive16">Previous version</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="city20",params=new URLSearchParams(location.search);
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="stage22",params=new URLSearchParams(location.search);
  const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the previous version."},9000);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
@@ -38,13 +38,36 @@
   if(!apply("gabzVehiclesXP16","GABZ VEHICLES AND XP 16:"))throw Error("Vehicle and wallet update unavailable");
   if(!apply("gabzRareNPC17","GABZ RARE NPC 17:"))throw Error("Rare NPC update unavailable");
   // Only the concert lead changes. Keep original performer until the optional module succeeds.
+  // Keep model size and collision scale together. Never substitute a miniature for a full car.
+  updated=updated.replace("j.scale.setScalar(1.25);j.userData.tall","j.scale.setScalar(big?1.25:hatch?1.64:1.56);j.userData.tall")
+    .replace('j.scale.setScalar(1.25);j.userData={vehicleType:"police pickup"','j.scale.setScalar(1.50);j.userData={vehicleType:"police pickup"')
+    .replace('car.scale.multiplyScalar((car.userData.tall?3.5:2.6)/height)', 'car.scale.setScalar(Math.max(car.scale.x*(car.userData.tall?3.5:2.6)/height,car.userData.tall?1.34:car.userData.vehicleType==="hatch"?1.64:car.userData.isPolice?1.5:1.56))')
+    .replace("const box=BBX(body);if(!(box.mx.y>.25&&box.mx.y<7))continue;",`const box=BBX(body);
+      const length22=box.mx.z-box.mn.z,width22=box.mx.x-box.mn.x;
+      if(!(box.mx.y>=1.20&&box.mx.y<7&&width22>=1.51&&length22>=.87*(hit.front+hit.back)))continue;
+      if(name==="bus"&&length22<7)continue;`)
+    .replace(/phoneView\.matches\?`Dumela, [^`]*`:`[^`]*walking tires you out!`/i,()=> '`Dumela, ${X6.current.name}! Follow a pink marker.`')
+    .replace('C("Pedestrian collision! Drive carefully.")','if(car===sW[w.current])C("Pedestrian collision! Drive carefully.")')
+    .replace('setTimeout(()=>C(""),4500)','setTimeout(()=>C(""),3200)')
+    .replace('window.__copNear=best?best.p:null;', 'window.__copNear=best&&bd<4?best.p:null;')
+    .replace('onClick:COPHELP,children:"Ask the officer for help"', 'onClick:COPHELP,className:"officer22",title:"Ask the officer for help","aria-label":"Ask the officer for help",children:T("span",{children:"Ask the officer for help"})')
+    .replace('</head>',`<style>
+      @keyframes clear22{from{opacity:1}to{opacity:0;visibility:hidden}}
+      body .gabz-toast{animation:clear22 .28s 2.85s forwards!important;pointer-events:none!important;max-width:min(92vw,540px)!important}
+      .officer22:before{content:"👮";font-size:19px}
+      .officer22 span{margin-left:6px;animation:shrink22 .2s 3s forwards}
+      @keyframes shrink22{to{font-size:0;margin:0;visibility:hidden}}
+      body .gc-action-buttons button.officer22:only-child{width:fit-content!important;min-width:42px!important;flex:none!important;margin:auto}
+      body .gc-action-dock:has(.gc-action-buttons > .officer22:only-child){background:transparent!important;box-shadow:none!important}
+      canvas[aria-label="Minimap of the explorable city"]+p{animation:clear22 .25s 6s forwards}
+    </style></head>`);
   const stage21=`
   let vocalist21=null,pending21=false,closed21=false,failed21=false;
   function concert21(v,on,d){
     if(closed21||failed21||d>80||!Y.current)return;
     if(!vocalist21&&!pending21){
       pending21=true;
-      import("./main-mall-singer.js?v=21").then(({makeSinger})=>{
+      import("./main-mall-singer.js?v=22").then(({makeSinger})=>{
         if(closed21)return;
         const lead=makeSinger({V8,u1,b1,TY,S1,rJ,r,t0,d1,RLmobile},window.__ctx?.());
         const mount=new b1();mount.position.set(KX+.5,.6,KZ);mount.scale.setScalar(1.25);mount.rotation.y=Math.PI/2;
