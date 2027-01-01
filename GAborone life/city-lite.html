@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gaborone Life · Taxi Lite</title>
+<style>
+*{box-sizing:border-box}body{background:#0a242b;color:#fff;font:16px system-ui;margin:0}main{margin:auto;width:min(96%,760px);padding:12px 0}header,footer,section{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(19px,4vw,28px);margin:0}small,a{color:#a5e4df}section{background:#174049;padding:12px;border-radius:14px;margin:12px 0}strong{color:#ffda78;white-space:nowrap}canvas{display:block;width:100%;border-radius:16px;max-height:54dvh;object-fit:contain}nav{display:grid;grid-template-columns:repeat(3,62px);gap:5px;justify-content:center;margin:12px auto}button{border:none;background:#285761;color:white;font:bold 23px system-ui;height:46px;border-radius:12px;touch-action:none;user-select:none}button:active{background:#228f86}button:first-child{grid-column:2}button:nth-child(2){grid-column:1}footer{font-size:14px}p{margin:6px 0;font-size:14px;color:#c1dadd;text-align:center}
+</style>
+<main><header><div><small>GABORONE LIFE</small><h1>Taxi Lite</h1></div><a href="./games/">All games</a></header>
+<section><b id="mission" aria-live="polite"></b><strong id="cash"></strong></section>
+<canvas width="1000" height="720" aria-label="Taxi map. Drive the yellow taxi along the roads to the highlighted stop."></canvas>
+<nav aria-label="Drive one block"><button aria-label="North">↑</button><button aria-label="West">←</button><button aria-label="South">↓</button><button aria-label="East">→</button></nav>
+<p>Tap an arrow or use WASD. Reach the glowing stop to pick up or drop off a rider.</p>
+<footer><small>Solo · Separate taxi save</small><a href="./game-patch-loader.html?v=city20&amp;quality=low">Try 3D again</a></footer></main>
+<script>
+const c=document.querySelector('canvas').getContext('2d'),places=['Block 8','Airport Junction','UB','Main Mall','Marina','CBD','Rail Park','Game City','Kgale Hill'],stops=[0,4,14,12,7,11,16,18,15],dirs=[[0,-1],[-1,0],[0,1],[1,0]],key='gabzTaxiLite1';
+let state={pos:11,goal:0,rider:false,pula:0},angle=0,from=11,start=-1000;
+try{let s=JSON.parse(localStorage.getItem(key));if(s&&Number.isInteger(s.pos)&&s.pos>=0&&s.pos<20&&places[s.goal]&&Number.isSafeInteger(s.pula))state=s}catch{}
+from=state.pos;
+function hud(){document.querySelector('#mission').textContent=(state.rider?'Drop off at ':'Pick up at ')+places[state.goal];document.querySelector('#cash').textContent='P '+state.pula}
+const X=i=>100+i%5*200,Y=i=>90+Math.floor(i/5)*180;
+function drive(i){
+ let now=performance.now();if(now-start<185)return;
+ let [dx,dy]=dirs[i],x=state.pos%5+dx,y=Math.floor(state.pos/5)+dy;if(x<0||y<0||x>4||y>3)return;
+ from=state.pos;state.pos=y*5+x;angle=Math.atan2(dy,dx);start=now;
+ if(state.pos===stops[state.goal]){if(state.rider)state.pula+=25;state.rider=!state.rider;state.goal=(state.goal+1+Math.floor(Math.random()*8))%9;hud()}
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{}
+}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>drive(i));
+onkeydown=e=>{let i=['arrowup','arrowleft','arrowdown','arrowright','w','a','s','d'].indexOf(e.key.toLowerCase());if(i>=0){e.preventDefault();drive(i%4)}};
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function frame(t){
+ rect(0,0,1000,720,'#89ba88');
+ for(let i=0;i<20;i++){let x=X(i),y=Y(i);
+ if(i%5<4&&i<15){for(let k=0;k<4;k++){let a=x+42+k%2*65,b=y+39+Math.floor(k/2)*56;rect(a+6,b+7,48,36,'#527d64');rect(a,b,48,36,'#fbe2b2');rect(a,b,48,26,['#c57550','#5396aa','#db9a60'][(k+i)%3]);rect(a+8,b+26,12,10,'#345567')}
+ for(let j=0;j<6;j++)dot(x+28+j*27,y+125+Math.sin(i+j)*6,10,'#397956')}
+ }
+ for(let k=0;k<5;k++)rect(X(k)-26,0,52,720,'#324752');
+ for(let k=0;k<4;k++)rect(0,Y(k*5)-26,1000,52,'#324752');
+ for(let i=0;i<20;i++){let x=X(i),y=Y(i);for(let j=35;j<165;j+=30){rect(x+j,y,15,3,'#eee5c3');rect(x,y+j,3,14,'#eee5c3')}}
+ c.font='bold 21px system-ui';c.textAlign='center';
+ stops.forEach((v,i)=>{let x=X(v),y=Y(v),w=c.measureText(places[i]).width+20,active=i===state.goal;
+ if(active){dot(x,y,34+6*Math.sin(t/270),'#ffe16699');dot(x,y,22,'#ffcf40');dot(x,y,12,'#11424c')}
+ rect(x-w/2,y-71,w,32,active?'#ffda66':'#13333ded');c.fillStyle=active?'#112a34':'white';c.fillText(places[i],x,y-47)});
+ let u=Math.min(1,(t-start)/185);c.save();c.translate(X(from)*(1-u)+X(state.pos)*u,Y(from)*(1-u)+Y(state.pos)*u);c.rotate(angle);
+ rect(-27,-17,54,34,'#10222e');rect(-29,-14,58,28,'#ffc331');rect(-18,-12,34,24,'#193441');rect(-10,-12,19,24,'#ffdf61');rect(24,-12,5,7,'white');rect(24,5,5,7,'white');c.restore();requestAnimationFrame(frame)}
+hud();requestAnimationFrame(frame)
+</script></html>

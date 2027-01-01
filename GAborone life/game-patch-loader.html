@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Gaborone Life</title>
 <style>html,body{margin:0;min-height:100%;background:#132f2b;color:#f2f4ef;font:16px/1.5 system-ui,sans-serif}body{display:grid;place-items:center;min-height:100vh}main{width:min(420px,85vw);text-align:center;padding:24px;border:1px solid #57756b;border-radius:18px;background:#1b3935}h1{font-size:27px;margin:0 0 12px}p{opacity:.94}a{display:inline-block;color:#a7d9e9;padding:7px 10px}button{background:#2d6c79;color:white;font:inherit;padding:9px 15px;border:0;border-radius:8px;cursor:pointer}.bar{height:5px;background:#45625b;border-radius:5px;overflow:hidden;margin:18px 0}.bar:before{content:"";display:block;width:35%;height:100%;background:#9ed6e0;animation:load 1.6s ease-in-out infinite alternate}@keyframes load{from{transform:translateX(-40%)}to{transform:translateX(220%)}}</style></head>
-<body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing the city and rare character encounters.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=drive16">Previous version</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
+<body><main><h1>Gaborone Life</h1><p id="status" role="status" aria-live="polite">Loading the city…</p><div class="bar" id="progress"></div><p id="hint">Preparing the city and rare character encounters.</p><button onclick="location.href=location.pathname+'?v=city4&quality=low&retry='+Date.now()">Lightweight graphics</button><br><a href="./city-lite.html">Play 2D Taxi Lite</a><br><a href="./games/index.html">Back to games</a> <a href="./game.html?v=drive16">Previous version</a><noscript><p>Enable JavaScript to play the 3D game.</p></noscript></main>
 <script>
 (async function(){
- const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="rare17-20261227",params=new URLSearchParams(location.search);
+ const status=document.getElementById("status"),hint=document.getElementById("hint"),progress=document.getElementById("progress"),build="city20",params=new URLSearchParams(location.search);
  const slow=setTimeout(()=>{status.textContent="Still downloading the game…";hint.textContent="If the connection is slow, use lightweight graphics or open the previous version."},9000);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  const loadScript=(name)=>new Promise(resolve=>{const el=document.createElement("script");let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);resolve(ok)};const wait=setTimeout(()=>{el.remove();finish(false)},16000);el.onload=()=>finish(true);el.onerror=()=>finish(false);el.src="./"+name+"?v="+build;document.head.append(el)});
@@ -37,8 +37,16 @@
   if(!apply("gabzSeatTree15","GABZ SEAT AND TREE 15:"))throw Error("Sitting and vegetation update unavailable");
   if(!apply("gabzVehiclesXP16","GABZ VEHICLES AND XP 16:"))throw Error("Vehicle and wallet update unavailable");
   if(!apply("gabzRareNPC17","GABZ RARE NPC 17:"))throw Error("Rare NPC update unavailable");
+  // Mount the interface synchronously even if React's scheduled task is delayed.
+  const mount='sM.createRoot(document.getElementById("root")).render(T(oM.default.StrictMode,{children:T(Bk,{})}));';
+  updated=updated.replace(mount,()=> 'const mountCity20=()=>{'+mount+'};typeof MD().flushSync==="function"?MD().flushSync(mountCity20):mountCity20();');
+  const rescue='<script>(function(){let finished=false;function fallback(){if(!finished){finished=true;location.replace("./city-lite.html")}}window.cityFallback20=fallback;const timer=setTimeout(fallback,45000);window.cityReady20=function(){finished=true;clearTimeout(timer)}})();<'+ '/script>';
+  updated=updated.replace(/<head[^>]*>/i,tag=>tag+rescue)
+    .replace('function fail(reason){done=false;', 'function fail(reason){if(!done&&window.cityFallback20){window.cityFallback20();return}done=false;')
+    .replace('done=true;timers.forEach(clearTimeout);panel.remove()', 'done=true;window.cityReady20();timers.forEach(clearTimeout);panel.remove()')
+    .replace('<a id="gabz-boot-lite"', '<a href="./city-lite.html">Play 2D Taxi Lite</a> <a id="gabz-boot-lite"');
   clearTimeout(timer);clearTimeout(slow);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{document.open();document.write(updated);document.close()}));
- }catch(error){clearTimeout(timer);clearTimeout(slow);progress.hidden=true;console.error("Gaborone Life loading",error);status.textContent="The game could not finish loading.";hint.textContent="Try lightweight graphics or open the previous version. Check your connection and reload if needed."}
+ }catch(error){clearTimeout(timer);clearTimeout(slow);location.replace("./city-lite.html");progress.hidden=true;console.error("Gaborone Life loading",error);status.textContent="The game could not finish loading.";hint.textContent="Try lightweight graphics or open the previous version. Check your connection and reload if needed."}
 })();
 </script></body></html>
